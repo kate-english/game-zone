@@ -2003,7 +2003,7 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 </div>
 
 <div class="tab-panel" id="tab-skins">
-  <div class="section-header"><div class="section-icon">🎨</div><div class="section-title"><h2>Skins</h2><p>Finish trainings to open new players</p></div></div>
+  <div class="section-header"><div class="section-icon">🎨</div><div class="section-title"><h2>Skins</h2><p>Reach new levels to open new players</p></div></div>
   <div id="skinBox"></div>
 </div>
 
@@ -2094,7 +2094,7 @@ function norm(s){return String(s).toLowerCase().replace(/[’`]/g,"'").replace(/
 const TABS=['bird','runner','snake','house','blitz','fix','algo','rules'];
 function showTab(id){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nav-pill').forEach(function(p){p.classList.remove('active');});$('tab-'+id).classList.add('active');const np=document.querySelector('.nav-pill[data-tab="'+id+'"]');if(np)np.classList.add('active');window.scrollTo(0,0);}
 let total=0;try{total=parseInt(localStorage.getItem('gym-naumov-total')||'0',10)||0;}catch(e){}
-function addScore(){total++;try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}gzPoint();}
+function addScore(){total++;try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}gzPoint();if(window.lvlCheck)lvlCheck();}
 const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','verb + -ing'],['t2','Task 2 questions']];
 const topic={bird:'all',runner:'all',fix:'all'};
 function chips(game){
@@ -2971,6 +2971,7 @@ function gzSpeak(n){
   const d=today(),wasDone=isDone(d);
   d.pts+=n;d.speak=(d.speak||0)+n;d.games.speak=(d.games.speak||0)+n;
   total+=n;try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}
+  lvlCheck();
   gzSave();gzBadge();if(!wasDone&&isDone(d))gzCelebrate();
 }
 function gzSpeakConfirm(k,pend){
@@ -3014,9 +3015,7 @@ function teachRender(){
 function addMiss(wrong,right){const d=today();d.miss.push([wrong||'',right||'']);if(d.miss.length>40)d.miss.shift();gzSave();}
 function gzBadge(){const d=today();$('gymScore').textContent='Today '+d.pts+' / '+GOAL_POINTS+(isDone(d)?' ✓':'');}
 function gzCelebrate(){
-  const n=doneCount(),sk=SKINS.filter(function(x){return x[2]===n;});
   let m='🎉 Training done! '+GOAL_POINTS+' points today.';
-  if(sk.length)m+=' New skin: '+sk.map(function(x){return x[1];}).join(' ')+' (see 🎨 Skins)';
   const t=document.createElement('div');t.textContent=m;
   t.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#3aa655;color:#fff;font-weight:800;padding:12px 20px;border-radius:16px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:90vw;text-align:center;font-family:Jost,sans-serif';
   document.body.appendChild(t);setTimeout(function(){t.remove();},5000);
@@ -3049,7 +3048,7 @@ function todayRender(){
   $('todayCard').className='today-card'+(ok?' done':'');
   $('todayCard').innerHTML='<div class="tc-top"><div class="tc-lab">'+(ok?'✓ Today\'s training is done!':'Today\'s training')+'</div><div class="tc-num">'+d.pts+' <small>/ '+GOAL_POINTS+' points</small></div></div>'+
     '<div class="gz-bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="tc-sub">⏱ '+min+' min in the games'+(GOAL_MINUTES?' (goal '+GOAL_MINUTES+')':'')+' · This week: <b>'+wk+'</b> training'+(wk===1?'':'s')+(ok?' · Open 📋 My report and send Kate a screenshot':'')+'</div>'+weekHTML();
+    '<div class="tc-sub">⏱ '+min+' min in the games'+(GOAL_MINUTES?' (goal '+GOAL_MINUTES+')':'')+' · This week: <b>'+wk+'</b> training'+(wk===1?'':'s')+(ok?' · Open 📋 My report and send Kate a screenshot':'')+'</div>'+weekHTML()+'<div style="border-top:1px solid #e7edf3;margin-top:12px;padding-top:10px">'+lvlHTML()+'</div>';
   gzBadge();
 }
 
@@ -3064,7 +3063,7 @@ function repData(){
 function repOpen(){repRender();appGo('report');}
 function repRender(){
   const r=repData(),d=r.d,ok=isDone(d);
-  let h='<div class="rep-card"><div class="rep-date">📅 '+esc(r.date)+'</div>'+
+  let h='<div class="rep-card"><div class="rep-date">📅 '+esc(r.date)+'</div><div class="tc-sub">'+(avatarNow()||'⭐')+' Level '+levelOf(total)+' · '+total+' points in total</div>'+
     '<span class="rep-ok '+(ok?'y':'n')+'">'+(ok?'✓ Training done':'Not done yet: goal '+esc(goalText()))+'</span>'+
     '<div class="rep-big"><div><b>'+d.pts+'</b><span>points today (goal '+GOAL_POINTS+')</span></div><div><b>'+r.min+'</b><span>minutes in the games</span></div><div><b>'+d.miss.length+'</b><span>mistakes to look at</span></div></div>';
   h+='<div class="rep-h">🎮 Games today</div>'+(r.games.length?'<ul class="rep-list">'+r.games.map(function(g){return '<li>'+esc(g[0])+': <b>'+g[1]+'</b>'+'</li>';}).join('')+'</ul>':'<div class="hint">No points yet today.</div>');
@@ -3081,7 +3080,7 @@ function repRender(){
 }
 function repText(){
   const r=repData(),d=r.d;
-  let t='Game Zone · Tolya · '+r.date+'\n'+(isDone(d)?'✓ Training done':'Not done yet')+'\nPoints: '+d.pts+' / '+GOAL_POINTS+' · Time: '+r.min+' min\n';
+  let t='Game Zone · Tolya · '+r.date+'\nLevel '+levelOf(total)+' ('+total+' points in total)\n'+(isDone(d)?'✓ Training done':'Not done yet')+'\nPoints: '+d.pts+' / '+GOAL_POINTS+' · Time: '+r.min+' min\n';
   if(r.games.length)t+='Games: '+r.games.map(function(g){return g[0]+' '+g[1];}).join(', ')+'\n';
   const ms=d.miss.slice(-8);if(ms.length)t+='To remember:\n'+ms.map(function(m){return '- '+(m[0]?m[0]+' → ':'')+m[1];}).join('\n')+'\n';
   t+='This week: '+weekKeys().filter(function(k){return isDone(GZ.days[k]);}).length+' training(s)';
@@ -3095,18 +3094,39 @@ function repCopy(){
 function repFallback(t){$('repFb').innerHTML='<div class="feedback show">Copy this text:</div><textarea style="width:100%;height:160px">'+esc(t)+'</textarea>';}
 
 /* skins: open by finished trainings */
-const SKINS=[['bird','',0,'Classic'],['bird','🐤',1,'Chick'],['bird','🦜',3,'Parrot'],['bird','🦅',6,'Eagle'],['bird','🐉',10,'Dragon'],['bird','🚀',15,'Rocket'],
-             ['run','',0,'Classic'],['run','🛹',2,'Skater'],['run','🚴',4,'Bike'],['run','🥷',8,'Ninja'],['run','🦸',12,'Hero'],['run','🏎️',20,'Racer']];
-function skinNow(t){const e=GZ.skin&&GZ.skin[t];if(!e)return '';const sk=SKINS.filter(function(x){return x[0]===t&&x[1]===e;})[0];return sk&&doneCount()>=sk[2]?e:'';}
+/* ═══ Levels (all-time points) and one player for the whole Game Zone ═══ */
+const LEVELS=[0,30,80,150,250,400,600,850,1150,1500];
+function lvlMin(n){return n<=LEVELS.length?LEVELS[n-1]:LEVELS[LEVELS.length-1]+(n-LEVELS.length)*400;}
+function levelOf(t){let n=1;while(t>=lvlMin(n+1))n++;return n;}
+const AVATARS=[['',1,'Classic'],['🦊',2,'Fox'],['🐼',3,'Panda'],['🦁',4,'Lion'],['🥷',5,'Ninja'],['🦸',6,'Hero'],['🐉',7,'Dragon'],['🦅',8,'Eagle'],['🚀',9,'Rocket'],['👑',10,'King']];
+function avatarNow(){const e=GZ.avatar||'';const a=AVATARS.filter(function(x){return x[0]===e;})[0];return a&&levelOf(total)>=a[1]?e:'';}
+function skinNow(t){return avatarNow();}
+function homeTitle(){const a=avatarNow();return (a?a+' ':'')+'Game Zone · <span>Tolya</span>';}
+function lvlHTML(){
+  const n=levelOf(total),lo=lvlMin(n),hi=lvlMin(n+1),pct=Math.round((total-lo)/(hi-lo)*100);
+  return '<div class="tc-top" style="margin-top:2px"><div class="tc-lab">'+(avatarNow()||'⭐')+' Level '+n+'</div><div class="tc-sub"><b>'+total+'</b> / '+hi+' points to Level '+(n+1)+'</div></div><div class="gz-bar" style="height:10px"><i style="width:'+pct+'%;background:linear-gradient(90deg,#2E6FB0,#7fb3e6)"></i></div>';
+}
+function lvlCheck(){
+  const n=levelOf(total);
+  if(GZ.lvl===undefined){GZ.lvl=n;gzSave();return;}
+  if(n>GZ.lvl){
+    const news=AVATARS.filter(function(x){return x[1]>GZ.lvl&&x[1]<=n;});GZ.lvl=n;gzSave();
+    gzToast('🎉 Level '+n+'!'+(news.length?' New player: '+news.map(function(x){return x[0]+' '+x[2];}).join(', ')+' (see 🎨 Skins)':''),'#2E6FB0');
+  }
+}
+function gzToast(m,bg){
+  const t=document.createElement('div');t.textContent=m;
+  t.style.cssText='position:fixed;left:50%;top:110px;transform:translateX(-50%);background:'+(bg||'#3aa655')+';color:#fff;font-weight:800;padding:12px 20px;border-radius:16px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:90vw;text-align:center;font-family:Jost,sans-serif';
+  document.body.appendChild(t);setTimeout(function(){t.remove();},5000);
+}
 function skOpen(){skRender();appGo('skins');}
 function skRender(){
-  const n=doneCount();
-  const part=function(t,title){return '<div class="task-card"><div class="task-label">'+title+'</div><div class="skins">'+SKINS.filter(function(x){return x[0]===t;}).map(function(x){
-    const open=n>=x[2],on=(GZ.skin[t]||'')===x[1];
-    return '<button type="button" class="skin'+(on?' on':'')+(open?'':' lock')+'" onclick="'+(open?'skPick(\''+t+'\',\''+x[1]+'\')':'')+'"><span class="em">'+(x[1]||(t==='bird'?'🟡':'🏃'))+'</span>'+esc(x[3])+'<small>'+(open?(on?'✓ chosen':'tap to choose'):'🔒 '+x[2]+' training'+(x[2]===1?'':'s'))+'</small></button>';}).join('')+'</div></div>';};
-  $('skinBox').innerHTML='<div class="today-card"><div class="tc-lab">Finished trainings: '+n+'</div><div class="tc-sub">One training = '+esc(goalText())+' in one day.</div></div>'+part('bird','🐦 Flying bird')+part('run','🏃 Jumping runner');
+  const n=levelOf(total),cur=GZ.avatar||'';
+  $('skinBox').innerHTML='<div class="today-card">'+lvlHTML()+'<div class="tc-sub" style="margin-top:6px">Every new level opens a new player. Your player flies in Flying bird and runs in Jumping runner.</div></div>'+
+    '<div class="task-card"><div class="skins">'+AVATARS.map(function(x){const open=n>=x[1],on=cur===x[0];
+      return '<button type="button" class="skin'+(on?' on':'')+(open?'':' lock')+'" onclick="'+(open?'skPick(\''+x[0]+'\')':'')+'"><span class="em">'+(x[0]||'🟡')+'</span>'+esc(x[2])+'<small>'+(open?(on?'✓ chosen':'tap to choose'):'🔒 Level '+x[1])+'</small></button>';}).join('')+'</div></div>';
 }
-function skPick(t,e){GZ.skin[t]=e;gzSave();skRender();}
+function skPick(e){GZ.avatar=e;gzSave();skRender();$('appTitle').innerHTML=homeTitle();}
 
 function howRender(){
   $('howBox').innerHTML='<ul class="rep-list" style="font-size:1.02rem">'+
@@ -3115,15 +3135,15 @@ function howRender(){
     '<li>You get points only for <b>correct answers</b> (first try).</li>'+
     '<li>When you finish, open <b>📋 My report</b> and send Kate a screenshot (or tap <b>Copy result</b>).</li>'+
     '<li><b>🎙 Task 2 · speaking</b>: 1 recorded answer = 1 point. Send the round file to Kate.</li>'+
-    '<li>Finished trainings open <b>new skins</b> for the bird and the runner.</li>'+
+    '<li>All your points add up to <b>levels</b>. Every new level opens a <b>new player</b> (🎨 Skins).</li>'+
     '<li>Exam games: <b>📞 Task 2 · writing</b>, <b>🎙 Task 2 · speaking</b> and <b>🔤 Verb form</b>.</li></ul>';
 }
 function gzInit(){
-  today();gzSave();todayRender();howRender();
+  today();gzSave();lvlCheck();todayRender();howRender();$('appTitle').innerHTML=homeTitle();
   const _go=appGo;
-  appGo=function(id,noPush){_go(id,noPush);if(PLAY_TABS.indexOf(id)<0)$('appTitle').innerHTML='Game Zone · <span>Tolya</span>';if(id==='home')todayRender();};
+  appGo=function(id,noPush){_go(id,noPush);if(PLAY_TABS.indexOf(id)<0)$('appTitle').innerHTML=homeTitle();if(id==='home')todayRender();};
   const _back=appBack;
-  appBack=function(){_back();if(PLAY_TABS.indexOf(APP.cur)<0)$('appTitle').innerHTML='Game Zone · <span>Tolya</span>';if(APP.cur==='home')todayRender();if(APP.cur==='report')repRender();};
+  appBack=function(){_back();if(PLAY_TABS.indexOf(APP.cur)<0)$('appTitle').innerHTML=homeTitle();if(APP.cur==='home')todayRender();if(APP.cur==='report')repRender();};
   $('backBtn').style.visibility='hidden';
   t2Chips();
 }
