@@ -1844,6 +1844,9 @@ body.teacher .t-bar{display:flex}
 #tab-speak .timer{height:120px;border-radius:0;background:none;overflow:visible;max-width:none}
 #chipsBird,#chipsRunner,#chipsFix{display:none}
 .hs-ans{width:100%;font-size:1.05rem;margin-top:6px}
+/* phones: no zoom on fast double taps */
+html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
+#bfFlyBtn,#bfCv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body data-theme="lagoon">
@@ -1888,7 +1891,7 @@ body.teacher .t-bar{display:flex}
       <div class="sn-msg" id="bfMsg"></div>
       <div class="btn-row" style="justify-content:center">
         <button type="button" class="check-btn" onclick="bfStart()">Start</button>
-        <button type="button" class="check-btn" onclick="bfFlap()">↑ Fly</button>
+        <button type="button" class="check-btn" id="bfFlyBtn" onclick="bfFlap()">↑ Fly</button>
         <button type="button" class="reset-btn" id="bfPauseBtn" onclick="bfPause()">Pause</button>
         <select class="gap-input" id="bfSpeed" onchange="bfSetSpeed(this.value)" aria-label="Speed"><option value="1.8">Slow</option><option value="2.4" selected>Normal</option><option value="3.1">Fast</option></select>
       </div>
@@ -3625,5 +3628,9 @@ if(location.hash==='#speak'){appPlay('speak','all');}
   try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;window.speechSynthesis.speak(u);}}catch(e){}
   try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);if(c.resume)c.resume();}}catch(e){}}
   ['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,true);});})();
+
+/* Fly button: on touch screens fly at once and stop the browser's double-tap zoom */
+(function(){const b=$('bfFlyBtn');if(b)b.addEventListener('touchstart',function(e){e.preventDefault();bfFlap();},{passive:false});
+  const c=$('bfCv');if(c){c.addEventListener('touchstart',function(e){e.preventDefault();},{passive:false});c.addEventListener('pointerdown',function(e){e.preventDefault();bfFlap();});}})();
 </script>
 </body></html>
