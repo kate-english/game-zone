@@ -221,7 +221,7 @@ function newRec(onDone,own){
 function stamp(){const d=new Date();const p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes());}
 
 function start(){
-  beep(0); if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}
+  beep(0); if(hasTTS){try{speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0);}catch(e){}}
   const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder;
   const go=function(){LIST=pick(N);cur=0;clips=[];sessUrl=null;$('startCard').classList.add('hide');$('endCard').classList.add('hide');$('runCard').classList.remove('hide');
     if(MIC){sessRec=newRec(function(u,e){sessUrl=u;sessExt=e;showEnd();});if(sessRec)$('recDot').classList.remove('hide');}
@@ -334,6 +334,12 @@ function confDo(){
 function again(){ptsTotal();$('endCard').classList.add('hide');$('startCard').classList.remove('hide');hist();window.scrollTo(0,0);}
 function hist(){try{const h=JSON.parse(localStorage.getItem(KEY)||'[]');$('hist').innerHTML=h.length?'<div class="hint" style="margin-top:16px">Rounds done: <b>'+h.length+'</b> (last: '+esc(h[h.length-1].d)+')</div>':'';}catch(e){}}
 hist();ptsTotal();
+
+/* phones (iOS Safari / Chrome): sound must be switched on by the first tap */
+(function(){let un=false;function unlock(){if(un)return;un=true;
+  try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;window.speechSynthesis.speak(u);}}catch(e){}
+  try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);if(c.resume)c.resume();}}catch(e){}}
+  ['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,true);});})();
 </script>
 </body>
 </html>

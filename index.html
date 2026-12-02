@@ -2100,7 +2100,7 @@ function chips(game){
 function setTopic(g,t){topic[g]=t;chips(g);({bird:bfStart,runner:jmStart,fix:fxStart})[g]();}
 
 
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+function speak(t){try{const ss=window.speechSynthesis,busy=ss.speaking||ss.pending;const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;(window.__gzu=window.__gzu||[]).push(u);if(window.__gzu.length>10)window.__gzu.shift();if(busy){ss.cancel();setTimeout(function(){if(ss.paused)ss.resume();ss.speak(u);},150);}else{if(ss.paused)ss.resume();ss.speak(u);}}catch(e){}}
 const S={st:{}};function persist(){}
 
 /* ═══ Flying bird ═══ */
@@ -3457,7 +3457,7 @@ function newRec(onDone,own){
 function stamp(){const d=new Date();const p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes());}
 
 function start(){
-  beep(0); if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}
+  beep(0); if(hasTTS){try{speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0);}catch(e){}}
   const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder;
   const go=function(){LIST=pick(N);cur=0;clips=[];sessUrl=null;$('startCard').classList.add('hide');$('endCard').classList.add('hide');$('runCard').classList.remove('hide');
     if(MIC){sessRec=newRec(function(u,e){sessUrl=u;sessExt=e;showEnd();});if(sessRec)$('recDot').classList.remove('hide');}
@@ -3580,5 +3580,11 @@ chips('bird');chips('runner');chips('fix');
 bfDraw();jmDraw();skInit();blRender();hsBuild();hsRender();fxStart();alStart();rulesRender();
 gzInit();$('backBtn').style.visibility='hidden';
 
+
+/* phones (iOS Safari / Chrome): sound must be switched on by the first tap */
+(function(){let un=false;function unlock(){if(un)return;un=true;
+  try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;window.speechSynthesis.speak(u);}}catch(e){}
+  try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);if(c.resume)c.resume();}}catch(e){}}
+  ['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,true);});})();
 </script>
 </body></html>
