@@ -3410,6 +3410,43 @@ function qLeft(){const Q=qGet();return BANK.length-Q.done.length;}
 
 /* voice */
 const hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+/* iPhone / iPad: iOS mutes the voice while the microphone is on.
+   So on iOS the microphone is on only while he answers, and the round file is glued from the answers (WAV). */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]ios=1/.test(location.search);
+let MICOK=false;
+function micOff(){try{if(MIC){MIC.getTracks().forEach(function(t){t.stop();});}}catch(e){}MIC=null;$('recDot').classList.add('hide');}
+function micOn(cb){try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){MIC=s;cb();}).catch(function(){});}catch(e){}}
+function wavMerge(urls,done){
+  const C=window.AudioContext||window.webkitAudioContext;if(!C){done(null);return;}
+  const ctx=new C(),RATE=16000,parts=[];let k=0;
+  function nextOne(){
+    if(k>=urls.length){
+      const gap=Math.round(RATE*0.8);let len=0;parts.forEach(function(p){len+=p.length+gap;});
+      const buf=new ArrayBuffer(44+len*2),v=new DataView(buf);
+      const w=function(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+      w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+      let o=44;parts.forEach(function(p){for(let i=0;i<p.length;i++){const x=Math.max(-1,Math.min(1,p[i]));v.setInt16(o,x<0?x*0x8000:x*0x7fff,true);o+=2;}o+=gap*2;});
+      try{ctx.close();}catch(e){}
+      done(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));return;
+    }
+    fetch(urls[k]).then(function(r){return r.arrayBuffer();}).then(function(ab){
+      ctx.decodeAudioData(ab,function(b){const d=b.getChannelData(0),ratio=b.sampleRate/RATE,n=Math.floor(d.length/ratio),out=new Float32Array(n);
+        for(let i=0;i<n;i++)out[i]=d[Math.floor(i*ratio)];parts.push(out);k++;nextOne();},function(){k++;nextOne();});
+    }).catch(function(){k++;nextOne();});
+  }
+  nextOne();
+}
+function iosMerge(){
+  const cs=clips.slice(0,LIST.length).filter(Boolean);if(!cs.length)return;
+  $('allRow').innerHTML='<span class="hint">Making one file of the whole round…</span>';
+  wavMerge(cs.map(function(c){return c.url;}),function(u){
+    if(!u){$('allRow').innerHTML='<span class="hint">Download your answers one by one below.</span>';return;}
+    sessUrl=u;sessExt='wav';
+    $('allRow').innerHTML='<audio controls src="'+u+'" style="width:100%;max-width:460px"></audio><a class="btn sm" download="tolya-task2-'+stamp()+'.wav" href="'+u+'">⬇ Download the whole round</a>';
+  });
+}
+
 function voice(localOnly){try{const vs=window.speechSynthesis.getVoices();const gb=function(v){return /^en[-_]GB/i.test(v.lang);},en=function(v){return /^en/i.test(v.lang);};
   if(localOnly)return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||null;
   return vs.find(function(v){return gb(v)&&/natural/i.test(v.name);})||vs.find(function(v){return gb(v)&&/google/i.test(v.name);})||vs.find(function(v){return gb(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;}catch(e){return null;}}
@@ -3426,7 +3463,7 @@ function say(text,cb){
     if(n>=parts.length){fin();return;}
     const u=new SpeechSynthesisUtterance(parts[n]);const v=voice(!useVoice);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.92;
     const t0=Date.now();
-    u.onend=function(){if(id!==SAYID)return;if(Date.now()-t0<250&&parts[n].length>15&&!retried){retried=true;speakPart(false);return;}n++;speakPart(useVoice);};
+    u.onend=function(){if(id!==SAYID)return;if(!IOS&&Date.now()-t0<250&&parts[n].length>15&&!retried){retried=true;speakPart(false);return;}n++;speakPart(useVoice);};
     u.onerror=function(e){if(e&&e.error==='interrupted'||id!==SAYID)return;try{console.warn('TTS error',e&&e.error);}catch(_){}
       if(!retried){retried=true;speakPart(false);}else{n++;speakPart(useVoice);}};
     (window.__utts=window.__utts||[]).push(u);if(window.__utts.length>20)window.__utts.shift();
@@ -3460,11 +3497,11 @@ function start(){
   beep(0); if(hasTTS){try{speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0);}catch(e){}}
   const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder;
   const go=function(){LIST=pick(N);cur=0;clips=[];sessUrl=null;$('startCard').classList.add('hide');$('endCard').classList.add('hide');$('runCard').classList.remove('hide');
-    if(MIC){sessRec=newRec(function(u,e){sessUrl=u;sessExt=e;showEnd();});if(sessRec)$('recDot').classList.remove('hide');}
+    if(MIC&&!IOS){sessRec=newRec(function(u,e){sessUrl=u;sessExt=e;showEnd();});if(sessRec)$('recDot').classList.remove('hide');}
     next();};
   if(!ok){note('This browser cannot record. You can still practise: answer aloud.');go();return;}
   if(MIC&&MIC.getAudioTracks().some(function(t){return t.readyState==='live';})){go();return;}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){MIC=s;go();}).catch(function(){note('The microphone is blocked. Allow it in the browser (the icon in the address bar) and press Start again. Or practise without a recording.');MIC=null;$('micNote').insertAdjacentHTML('beforeend',' <button type="button" class="btn alt sm" onclick="SP.noMicGo()">Practise without recording</button>');});
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){MIC=s;MICOK=true;go();}).catch(function(){note('The microphone is blocked. Allow it in the browser (the icon in the address bar) and press Start again. Or practise without a recording.');MIC=null;$('micNote').insertAdjacentHTML('beforeend',' <button type="button" class="btn alt sm" onclick="SP.noMicGo()">Practise without recording</button>');});
   SP.noMicGo=go;
 }
 function note(t){const n=$('micNote');n.textContent=t;n.classList.remove('hide');}
@@ -3485,6 +3522,7 @@ function waitPause(fn){if(paused){setTimeout(function(){waitPause(fn);},300);}el
 function listen(){
   if(phase==='done')return;
   phase='listen';
+  if(IOS)micOff();
   stage('<div style="font-size:2.4rem">🎧</div><div class="big think">Listen…</div><div class="mid">Remember the base and the meaning.</div>');
   const i=cur;say(LIST[i][1],function(){if(cur===i&&phase==='listen')setTimeout(answer,400);});
 }
@@ -3492,7 +3530,8 @@ function answer(){
   if(phase==='done')return;
   phase='answer';tLeft=ANSWER;beep(2);
   const i=cur;
-  if(MIC){clipRec=newRec(function(u,e){clips[i]={url:u,ext:e};},true);}
+  if(IOS){if(MICOK)micOn(function(){if(cur===i&&phase==='answer'){clipRec=newRec(function(u,e){clips[i]={url:u,ext:e};},false);if(clipRec)$('recDot').classList.remove('hide');}else micOff();});}
+  else if(MIC){clipRec=newRec(function(u,e){clips[i]={url:u,ext:e};},true);}
   draw();clearInterval(timer);
   timer=setInterval(function(){if(paused)return;tLeft--;if(tLeft<=0){clearInterval(timer);endQ();return;}draw();},1000);
 }
@@ -3508,6 +3547,7 @@ function draw(){
 function endQ(){
   if(phase!=='answer')return;phase='end';clearInterval(timer);beep(1);
   if(clipRec&&clipRec.state!=='inactive')clipRec.stop();
+  if(IOS)setTimeout(function(){if(phase!=='answer')micOff();},600);
   stage('<div class="big">Time.</div><div class="mid">Next question…</div>');
   cur++;setTimeout(function(){waitPause(next);},2200);
 }
@@ -3530,12 +3570,13 @@ function finish(){
   phase='done';ROUND={id:Date.now(),pts:0,added:false};
   if(LIST.length)qMarkDone(LIST);$('runCard').classList.add('hide');$('recDot').classList.add('hide');
   try{const h=JSON.parse(localStorage.getItem(KEY)||'[]');if(LIST.length)h.push({d:new Date().toLocaleString(),n:LIST.length});localStorage.setItem(KEY,JSON.stringify(h));}catch(e){}
-  if(sessRec&&sessRec.state!=='inactive'){sessRec.stop();}else showEnd();
+  if(sessRec&&sessRec.state!=='inactive'){sessRec.stop();}else if(IOS){setTimeout(function(){micOff();showEnd();},900);}else showEnd();
 }
 function showEnd(){
   $('endCard').classList.remove('hide');
   ROUND.pts=clips.slice(0,LIST.length).filter(Boolean).length;ptsRender();
   $('allRow').innerHTML=sessUrl?'<audio controls src="'+sessUrl+'" style="width:100%;max-width:460px"></audio><a class="btn sm" download="tolya-task2-'+stamp()+'.'+sessExt+'" href="'+sessUrl+'">⬇ Download the whole round</a>':'<span class="hint">No recording in this round.</span>';
+  if(IOS&&!sessUrl)iosMerge();
   setTimeout(function(){
     ROUND.pts=clips.slice(0,LIST.length).filter(Boolean).length;ptsRender();
     $('resList').innerHTML=LIST.map(function(q,i){const c=clips[i];return '<div class="res"><div class="q">'+(i+1)+'. '+esc(q[1])+'</div><div class="hint" style="margin-top:2px">'+(q[0]==='g'?'general':'special')+' · '+q[2]+'</div>'+(c?'<audio controls src="'+c.url+'"></audio><a download="tolya-task2-q'+(i+1)+'.'+c.ext+'" href="'+c.url+'">⬇</a>':'')+'</div>';}).join('');
