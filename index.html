@@ -1847,6 +1847,14 @@ body.teacher .t-bar{display:flex}
 /* phones: no zoom on fast double taps */
 html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 #bfFlyBtn,#bfCv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.player-card{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#132430,#2E6FB0);color:#fff;border-radius:22px;padding:14px 18px;margin:6px 0 12px;cursor:pointer;box-shadow:0 8px 22px rgba(19,36,48,.18)}
+.pc-av{font-size:3.2rem;line-height:1;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);border-radius:50%;flex:none}
+.pc-main{flex:1;min-width:0}
+.pc-lv{font-family:'Jost','Segoe UI',sans-serif;font-weight:900;font-size:1.5rem}
+.pc-lv small{font-weight:700;font-size:.95rem;opacity:.8;margin-left:6px}
+.pc-bar{height:10px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin:6px 0 4px}
+.pc-bar i{display:block;height:100%;background:#FFC24B;border-radius:8px}
+.pc-sub{font-size:.82rem;opacity:.9}
 </style>
 </head>
 <body data-theme="lagoon">
@@ -1860,6 +1868,7 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 
 
 <div class="tab-panel active" id="tab-home">
+  <div class="player-card" id="playerCard" onclick="skOpen()" role="button" tabindex="0"></div>
   <div class="today-card" id="todayCard"></div>
   <div class="home-hero"><div class="home-q">What do you want to do?</div></div>
   <div class="home-tiles">
@@ -3048,8 +3057,16 @@ function todayRender(){
   $('todayCard').className='today-card'+(ok?' done':'');
   $('todayCard').innerHTML='<div class="tc-top"><div class="tc-lab">'+(ok?'✓ Today\'s training is done!':'Today\'s training')+'</div><div class="tc-num">'+d.pts+' <small>/ '+GOAL_POINTS+' points</small></div></div>'+
     '<div class="gz-bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="tc-sub">⏱ '+min+' min in the games'+(GOAL_MINUTES?' (goal '+GOAL_MINUTES+')':'')+' · This week: <b>'+wk+'</b> training'+(wk===1?'':'s')+(ok?' · Open 📋 My report and send Kate a screenshot':'')+'</div>'+weekHTML()+'<div style="border-top:1px solid #e7edf3;margin-top:12px;padding-top:10px">'+lvlHTML()+'</div>';
+    '<div class="tc-sub">⏱ '+min+' min in the games'+(GOAL_MINUTES?' (goal '+GOAL_MINUTES+')':'')+' · This week: <b>'+wk+'</b> training'+(wk===1?'':'s')+(ok?' · Open 📋 My report and send Kate a screenshot':'')+'</div>'+weekHTML();
+  playerRender();
   gzBadge();
+}
+function playerRender(){
+  const n=levelOf(total),lo=lvlMin(n),hi=lvlMin(n+1),pct=Math.round((total-lo)/(hi-lo)*100);
+  const cur=AVATARS.filter(function(x){return x[0]===(avatarNow());})[0]||AVATARS[0];
+  const nx=AVATARS.filter(function(x){return x[1]>n;})[0];
+  $('playerCard').innerHTML='<div class="pc-av">'+(cur[0]||'🟡')+'</div><div class="pc-main"><div class="pc-lv">Level '+n+'<small>'+esc(cur[2])+'</small></div>'+
+    '<div class="pc-bar"><i style="width:'+pct+'%"></i></div><div class="pc-sub">'+total+' / '+hi+' points to Level '+(n+1)+(nx?' · next player: '+nx[0]+' '+esc(nx[2]):'')+' · 🎨 tap to see all</div></div>';
 }
 
 /* report */
@@ -3110,7 +3127,7 @@ function lvlCheck(){
   const n=levelOf(total);
   if(GZ.lvl===undefined){GZ.lvl=n;gzSave();return;}
   if(n>GZ.lvl){
-    const news=AVATARS.filter(function(x){return x[1]>GZ.lvl&&x[1]<=n;});GZ.lvl=n;gzSave();
+    const news=AVATARS.filter(function(x){return x[1]>GZ.lvl&&x[1]<=n;});GZ.lvl=n;if(news.length)GZ.avatar=news[news.length-1][0];gzSave();if($('playerCard'))playerRender();if(APP.cur==='home'||PLAY_TABS.indexOf(APP.cur)<0)$('appTitle').innerHTML=homeTitle();
     gzToast('🎉 Level '+n+'!'+(news.length?' New player: '+news.map(function(x){return x[0]+' '+x[2];}).join(', ')+' (see 🎨 Skins)':''),'#2E6FB0');
   }
 }
