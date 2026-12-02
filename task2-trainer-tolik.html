@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 2 trainer · Tolya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#2E6FB0;--dark:#132430;--accent:#FFC24B;--coral:#F26D5B;--sky:#BFE3F2;--muted:#5f6b78;--ok:#3aa655;--bad:#d8453a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',sans-serif;background:#eef1f5;color:var(--dark);min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;background:
+ radial-gradient(38% 46% at 14% 16%,rgba(255,194,75,.55),transparent 62%),
+ radial-gradient(42% 52% at 88% 12%,rgba(191,227,242,.8),transparent 62%),
+ radial-gradient(48% 58% at 82% 86%,rgba(46,111,176,.45),transparent 62%),
+ radial-gradient(44% 54% at 8% 92%,rgba(242,109,91,.45),transparent 62%)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:'Jost',sans-serif;font-size:2rem;font-weight:800}
+h1 span{color:var(--primary)}
+.sub{color:var(--muted);margin-top:4px}
+.card{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);border-radius:20px;box-shadow:0 10px 34px rgba(19,36,48,.10);padding:24px;margin-top:20px;backdrop-filter:blur(14px)}
+.lbl{font-family:'Jost';font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-weight:700}
+ol.how{margin:12px 0 0 20px;line-height:1.75}
+.btn{font-family:'Jost';font-weight:700;font-size:1.05rem;border:none;border-radius:999px;padding:12px 24px;background:var(--dark);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--dark);border:1.5px solid rgba(19,36,48,.18)}
+.btn.sm{font-size:.9rem;padding:8px 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.seg{display:flex;gap:6px}
+.seg button{font-family:'Jost';font-weight:600;border:1.5px solid rgba(19,36,48,.18);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+.seg button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.hint{color:var(--muted);font-size:.9rem;margin-top:8px}
+.note{background:rgba(255,194,75,.18);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qn{font-family:'Jost';font-weight:700;color:var(--muted)}
+.rec{font-size:.85rem;font-weight:700;color:var(--bad);display:flex;align-items:center;gap:6px}
+.rec i{width:10px;height:10px;border-radius:50%;background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.stage{text-align:center;padding:26px 0 10px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-family:'Jost';font-weight:800;font-size:2rem;line-height:1.2}
+.mid{font-family:'Jost';font-weight:600;font-size:1.3rem;margin-top:12px;line-height:1.4}
+.go{color:var(--ok)}
+.think{color:var(--primary)}
+.timer{position:relative;width:120px;height:120px;margin:0 auto 14px}
+.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Jost';font-size:2rem}
+.steps{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.steps span{font-size:.85rem;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(19,36,48,.06);color:var(--muted)}
+.steps span.on{background:var(--primary);color:#fff}
+.res{border-top:1px solid rgba(19,36,48,.1);padding:12px 0}
+.res:first-child{border-top:none}
+.res .q{font-weight:700}
+.res audio{width:100%;max-width:420px;margin-top:6px;height:36px}
+.res a{font-size:.85rem;margin-left:8px;color:var(--primary)}
+label.ck{display:flex;gap:10px;align-items:flex-start;margin-top:8px;cursor:pointer}
+label.ck input{margin-top:4px;width:18px;height:18px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:.92rem}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(19,36,48,.08)}
+.hide{display:none}
+.k3-pts{margin-top:16px;background:rgba(255,194,75,.22);border:1.5px solid #FFC24B;border-radius:14px;padding:12px 16px}
+.k3-pts:empty{display:none}
+.k3-pts .n{font-family:'Jost';font-weight:800;font-size:1.6rem;color:#132430}
+.k3-pts .btn{margin-top:10px}
+.k3-unc{display:inline-block;font-size:.8rem;font-weight:700;background:#fff;border:1.5px dashed #F26D5B;color:#c2412f;border-radius:999px;padding:1px 10px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Task 2 trainer · <span>Tolya</span></h1>
+  <div class="sub">ОГЭ, task 2: the telephone survey. General and special questions.</div>
+
+  <!-- START -->
+  <div class="card" id="startCard">
+    <div class="lbl">How it works</div>
+    <ol class="how">
+      <li>You only <b>listen</b> to the question. There is no text.</li>
+      <li>A signal 🔔, then you have <b>40 seconds</b>.</li>
+      <li>Seconds 0–13: <b>think</b>. General? Special? A subject + a verb. Don’t speak yet.</li>
+      <li>Second 13: <b>start speaking</b>. Don’t hurry.</li>
+      <li>At the end: listen to yourself and send the recording to Kate.</li>
+      <li>⭐ 1 star for every answer with a recording. Kate confirms your stars at the lesson.</li>
+    </ol>
+    <div class="row"><span class="hint" style="margin:0">Questions:</span>
+      <div class="seg" id="nSeg"><button type="button" data-n="3" onclick="setN(3)">3</button><button type="button" data-n="6" onclick="setN(6)" class="on">6</button><button type="button" data-n="10" onclick="setN(10)">10</button></div>
+    </div>
+    <div class="row"><button type="button" class="btn" onclick="start()">🎙 Turn on the microphone and start</button></div>
+    <div class="hint">The browser asks for the microphone once, for the whole round. Use headphones if you can.</div>
+    <div class="note hide" id="micNote"></div>
+    <div class="k3-pts" id="ptsTotal"></div><div id="hist"></div>
+  </div>
+
+  <!-- RUN -->
+  <div class="card hide" id="runCard">
+    <div class="top"><div class="qn" id="qn"></div><div class="rec hide" id="recDot"><i></i>Recording</div></div>
+    <div class="stage" id="stage"></div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn alt sm" id="pauseBtn" onclick="togglePause()">⏸ Pause</button><button type="button" class="btn alt sm" onclick="stopRound()">■ Stop here</button></div>
+    <div class="hint" style="text-align:center">Stop here: the round ends now. Your answers so far are saved.</div>
+  </div>
+
+  <!-- END -->
+  <div class="card hide" id="endCard">
+    <div class="lbl">Round finished</div>
+    <div class="big" style="font-size:1.5rem;margin-top:6px">Well done! Now listen to yourself.</div>
+    <div class="row" id="allRow"></div>
+    <div class="hint">Send this one file to Kate. It has the whole round.</div>
+    <div class="k3-pts" id="ptsBox"></div>
+    <div style="margin-top:18px" id="resList"></div>
+    <div class="card" style="margin-top:18px;background:rgba(255,255,255,.5)">
+      <div class="lbl">Check yourself</div>
+      <label class="ck"><input type="checkbox"> <span>I started with <b>I + helper</b> or <b>the base</b> of the question.</span></label>
+      <label class="ck"><input type="checkbox"> <span>After a short answer I said <b>one more sentence</b> (with the same subject).</span></label>
+      <label class="ck"><input type="checkbox"> <span>In special questions I gave <b>information + a detail</b>.</span></label>
+      <label class="ck"><input type="checkbox"> <span>I waited and <b>did not hurry</b>.</span></label>
+    </div>
+    <div class="row"><button type="button" class="btn" onclick="again()">↻ New round</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* Questions: only from the РЕШУ ОГЭ task 2 bank, Present Simple */
+const BANK=[
+ ['g','Do you use the Internet when you do your homework? What for?','11044/5'],
+ ['g','Do you and your friends care about ecological problems? Why?','1518/4'],
+ ['g','Do you think it’s right that mobile phones are not allowed at some schools?','1530/5'],
+ ['g','Do you find learning English easy or difficult? Why?','1536/4'],
+ ['g','Do you prefer TV or the internet? Why?','1539/5'],
+ ['g','Do you think school uniform is necessary or not? Why do you think so?','1500/5'],
+ ['s','What time do you usually go to bed in the evening?','1548/1'],
+ ['s','How often do you go to the cinema?','1503/1'],
+ ['s','Who usually does the shopping in your family?','1509/1'],
+ ['s','What is your favourite season?','1515/1'],
+ ['s','What sport do you do regularly?','1524/3'],
+ ['s','What do you usually use your mobile phone for?','1530/3'],
+ ['s','How much time do you spend on the Internet every day?','1533/2'],
+ ['s','What TV programs are popular in your family?','1539/4'],
+ ['s','Why are shopping centers so popular nowadays?','1509/4'],
+ ['s','What means of transport do you use to get to school?','5831/4'],
+ ['s','Where do you usually spend your summer holidays?','1515/2'],
+ ['s','What do you do to help your parents about the house?','1527/5'],
+ ['s','What sort of music do you usually listen to?','1725/2']
+];
+const ANSWER=40, SPEAK_AT=13, THINK_END=10;
+const KEY='tolik-task2-trainer';
+let N=6, LIST=[], cur=0, paused=false, timer=null, tLeft=0, phase='', clips=[], MIC=null, sessRec=null, sessChunks=[], sessUrl=null, sessExt='webm', clipRec=null;
+
+function setN(n){N=n;document.querySelectorAll('#nSeg button').forEach(function(b){b.classList.toggle('on',+b.dataset.n===n);});}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+const QKEY='tolik-task2-cycle';
+function qGet(){try{const o=JSON.parse(localStorage.getItem(QKEY)||'{"done":[],"cycle":1}');o.done=o.done.filter(function(id){return BANK.some(function(q){return q[2]===id;});});return o;}catch(e){return {done:[],cycle:1};}}
+let NEWC=[];
+function take(pool,n){
+  const g=shuffle(pool.filter(function(q){return q[0]==='g';})), s=shuffle(pool.filter(function(q){return q[0]==='s';}));
+  let ng=Math.min(n===10?4:Math.round(n/3),g.length);let ns=Math.min(n-ng,s.length);ng=Math.min(g.length,n-ns);
+  return g.slice(0,ng).concat(s.slice(0,ns));
+}
+function pick(n){
+  const Q=qGet();const avail=BANK.filter(function(q){return Q.done.indexOf(q[2])<0;});
+  let out=take(avail,Math.min(n,avail.length));NEWC=[];
+  if(out.length<n){const rest=take(BANK.filter(function(q){return out.indexOf(q)<0;}),n-out.length);NEWC=rest.map(function(q){return q[2];});out=out.concat(rest);}
+  return shuffle(out);
+}
+function qMarkDone(list){
+  const Q=qGet();
+  list.forEach(function(q){if(NEWC.indexOf(q[2])<0&&Q.done.indexOf(q[2])<0)Q.done.push(q[2]);});
+  if(Q.done.length>=BANK.length){Q.done=list.filter(function(q){return NEWC.indexOf(q[2])>=0;}).map(function(q){return q[2];});Q.cycle++;}
+  try{localStorage.setItem(QKEY,JSON.stringify(Q));}catch(e){}
+}
+function qLeft(){const Q=qGet();return BANK.length-Q.done.length;}
+
+/* voice */
+const hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+function voice(localOnly){try{const vs=window.speechSynthesis.getVoices();const gb=function(v){return /^en[-_]GB/i.test(v.lang);},en=function(v){return /^en/i.test(v.lang);};
+  if(localOnly)return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||null;
+  return vs.find(function(v){return gb(v)&&/natural/i.test(v.name);})||vs.find(function(v){return gb(v)&&/google/i.test(v.name);})||vs.find(function(v){return gb(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;}catch(e){return null;}}
+let SAYID=0;
+function say(text,cb){
+  let done=false,guard=null,keep=null;const id=++SAYID;
+  function fin(){if(done)return;done=true;clearTimeout(guard);clearInterval(keep);if(cb)cb();}
+  if(!hasTTS){fin();return;}
+  const ss=window.speechSynthesis;
+  const parts=[String(text).replace(/’/g,"'")];
+  let n=0,retried=false;
+  function speakPart(useVoice){
+    if(id!==SAYID){fin();return;}
+    if(n>=parts.length){fin();return;}
+    const u=new SpeechSynthesisUtterance(parts[n]);const v=voice(!useVoice);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.92;
+    const t0=Date.now();
+    u.onend=function(){if(id!==SAYID)return;if(Date.now()-t0<250&&parts[n].length>15&&!retried){retried=true;speakPart(false);return;}n++;speakPart(useVoice);};
+    u.onerror=function(e){if(e&&e.error==='interrupted'||id!==SAYID)return;try{console.warn('TTS error',e&&e.error);}catch(_){}
+      if(!retried){retried=true;speakPart(false);}else{n++;speakPart(useVoice);}};
+    (window.__utts=window.__utts||[]).push(u);if(window.__utts.length>20)window.__utts.shift();
+    try{if(ss.paused)ss.resume();ss.speak(u);}catch(e){fin();}
+  }
+  try{
+    const busy=ss.speaking||ss.pending;ss.cancel();
+    setTimeout(function(){speakPart(true);},busy?250:60);
+    guard=setTimeout(fin,6000+text.length*150);
+  }catch(e){fin();}
+}
+if(hasTTS){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){};}catch(e){}}
+let actx=null;
+function beep(times){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C();}if(!actx)return;if(actx.state==='suspended')actx.resume();const t=actx.currentTime;for(let k=0;k<(times||1);k++){const d=k*0.25,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.4,t+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.2);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+0.21);}}catch(e){}}
+
+/* recording: one microphone permission for the whole round */
+function mime(){let m='';['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].some(function(x){if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x)){m=x;return true;}return false;});return m;}
+function extOf(t){return /mp4/.test(t)?'m4a':(/ogg/.test(t)?'ogg':'webm');}
+function newRec(onDone,own){
+  try{
+  const src=own?MIC.clone():MIC;
+  const m=mime();const mr=m?new MediaRecorder(src,{mimeType:m}):new MediaRecorder(src);const ch=[];
+  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
+  mr.onstop=function(){const type=mr.mimeType||m||'audio/webm';const b=new Blob(ch,{type:type});onDone(URL.createObjectURL(b),extOf(type));};
+  mr.start(1000);return mr;
+  }catch(e){return null;}
+}
+function stamp(){const d=new Date();const p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes());}
+
+function start(){
+  beep(0); if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}
+  const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder;
+  const go=function(){LIST=pick(N);cur=0;clips=[];sessUrl=null;$('startCard').classList.add('hide');$('endCard').classList.add('hide');$('runCard').classList.remove('hide');
+    if(MIC){sessRec=newRec(function(u,e){sessUrl=u;sessExt=e;showEnd();});if(sessRec)$('recDot').classList.remove('hide');}
+    next();};
+  if(!ok){note('This browser cannot record. You can still practise: answer aloud.');go();return;}
+  if(MIC&&MIC.getAudioTracks().some(function(t){return t.readyState==='live';})){go();return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){MIC=s;go();}).catch(function(){note('The microphone is blocked. Allow it in the browser (the icon in the address bar) and press Start again. Or practise without a recording.');MIC=null;$('micNote').insertAdjacentHTML('beforeend',' <button type="button" class="btn alt sm" onclick="noMicGo()">Practise without recording</button>');});
+  window.noMicGo=go;
+}
+function note(t){const n=$('micNote');n.textContent=t;n.classList.remove('hide');}
+
+function stage(h){$('stage').innerHTML=h;}
+function ring(left){const r=52,c=2*Math.PI*r,f=left/ANSWER;const col=(ANSWER-left)<SPEAK_AT?'#2E6FB0':'#3aa655';
+  return '<div class="timer"><svg width="120" height="120"><circle cx="60" cy="60" r="'+r+'" stroke="rgba(19,36,48,.1)" stroke-width="9" fill="none"/><circle cx="60" cy="60" r="'+r+'" stroke="'+col+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-f))+'"/></svg><b>'+left+'</b></div>';}
+
+function next(){
+  if(phase==='done')return;
+  if(cur>=LIST.length){finish();return;}
+  $('qn').textContent='Question '+(cur+1)+' of '+LIST.length;
+  phase='pre';
+  stage('<div style="font-size:2.4rem">🎧</div><div class="big think">Listen.</div><div class="mid">Remember <b>the base</b> and <b>the meaning</b> of the question.</div>');
+  setTimeout(function(){waitPause(listen);},2600);
+}
+function waitPause(fn){if(paused){setTimeout(function(){waitPause(fn);},300);}else fn();}
+function listen(){
+  if(phase==='done')return;
+  phase='listen';
+  stage('<div style="font-size:2.4rem">🎧</div><div class="big think">Listen…</div><div class="mid">Remember the base and the meaning.</div>');
+  const i=cur;say(LIST[i][1],function(){if(cur===i&&phase==='listen')setTimeout(answer,400);});
+}
+function answer(){
+  if(phase==='done')return;
+  phase='answer';tLeft=ANSWER;beep(2);
+  const i=cur;
+  if(MIC){clipRec=newRec(function(u,e){clips[i]={url:u,ext:e};},true);}
+  draw();clearInterval(timer);
+  timer=setInterval(function(){if(paused)return;tLeft--;if(tLeft<=0){clearInterval(timer);endQ();return;}draw();},1000);
+}
+function draw(){
+  const t=ANSWER-tLeft;let h=ring(tLeft);
+  if(t<SPEAK_AT){
+    h+='<div class="big think">Think.</div><div class="mid">General? Special?</div><div class="mid"><b>a subject + a verb !!!</b></div>';
+  }else{
+    h+='<div class="big go">Start speaking.</div><div class="mid">Don’t hurry.</div>'+(t>=SPEAK_AT&&t<SPEAK_AT+1?'':'')+'<div class="row" style="justify-content:center"><button type="button" class="btn alt sm" onclick="endQ()">I’ve finished → next</button></div>';
+  }
+  stage(h);
+}
+function endQ(){
+  if(phase!=='answer')return;phase='end';clearInterval(timer);beep(1);
+  if(clipRec&&clipRec.state!=='inactive')clipRec.stop();
+  stage('<div class="big">Time.</div><div class="mid">Next question…</div>');
+  cur++;setTimeout(function(){waitPause(next);},2200);
+}
+function togglePause(){
+  paused=!paused;$('pauseBtn').textContent=paused?'▶ Continue':'⏸ Pause';
+  if(sessRec){try{paused?sessRec.pause():sessRec.resume();}catch(e){}}
+  if(clipRec&&clipRec.state!=='inactive'){try{paused?clipRec.pause():clipRec.resume();}catch(e){}}
+}
+function stopRound(){
+  if(phase==='done')return;
+  SAYID++;try{speechSynthesis.cancel();}catch(e){}
+  clearInterval(timer);
+  if(paused){paused=false;$('pauseBtn').textContent='⏸ Pause';try{if(sessRec)sessRec.resume();}catch(e){}}
+  const answered=(phase==='answer'||phase==='end')?cur+(phase==='answer'?1:0):cur;
+  if(phase==='answer'&&clipRec&&clipRec.state!=='inactive'){try{clipRec.resume();}catch(e){}clipRec.stop();}
+  LIST=LIST.slice(0,Math.max(answered,0));
+  finish();
+}
+function finish(){
+  phase='done';ROUND={id:Date.now(),pts:0,added:false};
+  if(LIST.length)qMarkDone(LIST);$('runCard').classList.add('hide');$('recDot').classList.add('hide');
+  try{const h=JSON.parse(localStorage.getItem(KEY)||'[]');if(LIST.length)h.push({d:new Date().toLocaleString(),n:LIST.length});localStorage.setItem(KEY,JSON.stringify(h));}catch(e){}
+  if(sessRec&&sessRec.state!=='inactive'){sessRec.stop();}else showEnd();
+}
+function showEnd(){
+  $('endCard').classList.remove('hide');
+  ROUND.pts=clips.slice(0,LIST.length).filter(Boolean).length;ptsRender();
+  $('allRow').innerHTML=sessUrl?'<audio controls src="'+sessUrl+'" style="width:100%;max-width:460px"></audio><a class="btn sm" download="tolya-task2-'+stamp()+'.'+sessExt+'" href="'+sessUrl+'">⬇ Download the whole round</a>':'<span class="hint">No recording in this round.</span>';
+  setTimeout(function(){
+    ROUND.pts=clips.slice(0,LIST.length).filter(Boolean).length;ptsRender();
+    $('resList').innerHTML=LIST.map(function(q,i){const c=clips[i];return '<div class="res"><div class="q">'+(i+1)+'. '+esc(q[1])+'</div><div class="hint" style="margin-top:2px">'+(q[0]==='g'?'general':'special')+' · '+q[2]+'</div>'+(c?'<audio controls src="'+c.url+'"></audio><a download="tolya-task2-q'+(i+1)+'.'+c.ext+'" href="'+c.url+'">⬇</a>':'')+'</div>';}).join('');
+  },300);
+  window.scrollTo(0,0);
+}
+let ROUND={id:0,pts:0,added:false};
+const PKEY='tolik-task2-stars';
+function ptsGet(){try{return JSON.parse(localStorage.getItem(PKEY)||'{"conf":0,"pend":0,"rounds":[]}');}catch(e){return {conf:0,pend:0,rounds:[]};}}
+function ptsSave(P){try{localStorage.setItem(PKEY,JSON.stringify(P));}catch(e){}}
+function ptsRender(){
+  const b=$('ptsBox');if(!b)return;
+  if(!ROUND.pts){b.innerHTML='⭐ No recorded answers in this round, so no stars.';return;}
+  if(!ROUND.added){const P=ptsGet();P.pend+=ROUND.pts;P.rounds.push({d:new Date().toLocaleString(),pts:ROUND.pts});ptsSave(P);ROUND.added=true;}
+  b.innerHTML='<div>⭐ This round: <span class="n">+'+ROUND.pts+'</span> star'+(ROUND.pts>1?'s':'')+' <span class="k3-unc">not confirmed yet</span></div><div class="hint" style="margin-top:4px">1 star for every answer with a recording. Send the round to Kate. Kate confirms your stars at the lesson.</div>';
+}
+function ptsTotal(){
+  const P=ptsGet();
+  $('ptsTotal').innerHTML='<div>⭐ Confirmed stars: <span class="n">'+P.conf+'</span>'+(P.pend?' &nbsp;·&nbsp; <span class="k3-unc">not confirmed: '+P.pend+'</span>':'')+'</div>'+
+   '<div class="hint" style="margin-top:4px">'+qLeft()+' of '+BANK.length+' questions left in the full list. No repeats until you finish the list.</div>'+
+   (P.pend?'<div id="confBox"><button type="button" class="btn alt sm" style="margin-top:10px" onclick="confOpen()">🔒 Kate: confirm stars</button></div>':'');
+}
+function confOpen(){
+  const P=ptsGet();
+  $('confBox').innerHTML='<div class="row" style="margin-top:10px"><input type="password" id="confPw" inputmode="numeric" placeholder="Password" style="padding:8px 12px;border-radius:10px;border:1.5px solid rgba(19,36,48,.2);width:120px"> <span>Confirm</span> <input type="number" id="confN" min="0" max="'+P.pend+'" value="'+P.pend+'" style="padding:8px;border-radius:10px;border:1.5px solid rgba(19,36,48,.2);width:70px"> <span>of '+P.pend+'</span> <button type="button" class="btn sm" onclick="confDo()">Confirm</button></div><div class="hint" id="confMsg">The stars you do not confirm are removed.</div>';
+}
+function confDo(){
+  if($('confPw').value!=='0211'){$('confMsg').textContent='Wrong password.';return;}
+  const P=ptsGet();let k=Math.max(0,Math.min(P.pend,parseInt($('confN').value,10)||0));
+  P.conf+=k;P.pend=0;ptsSave(P);ptsTotal();
+}
+function again(){ptsTotal();$('endCard').classList.add('hide');$('startCard').classList.remove('hide');hist();window.scrollTo(0,0);}
+function hist(){try{const h=JSON.parse(localStorage.getItem(KEY)||'[]');$('hist').innerHTML=h.length?'<div class="hint" style="margin-top:16px">Rounds done: <b>'+h.length+'</b> (last: '+esc(h[h.length-1].d)+')</div>':'';}catch(e){}}
+hist();ptsTotal();
+</script>
+</body>
+</html>
