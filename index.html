@@ -2032,7 +2032,7 @@ body.teacher .t-bar{display:flex}
       <li>Seconds 0–13: <b>think</b>. General? Special? A subject + a verb. Don’t speak yet.</li>
       <li>Second 13: <b>start speaking</b>. Don’t hurry.</li>
       <li>At the end: listen to yourself and send the recording to Kate.</li>
-      <li>⭐ 1 star for every answer with a recording = <b>1 Game Zone point</b> today. Kate confirms your stars at the lesson.</li>
+      <li>🎮 1 answer with a recording = <b>1 Game Zone point</b>.</li>
     </ol>
     <div class="row"><span class="hint" style="margin:0">Questions:</span>
       <div class="seg" id="nSeg"><button type="button" data-n="1" onclick="SP.setN(1)">1</button><button type="button" data-n="3" onclick="SP.setN(3)">3</button><button type="button" data-n="6" onclick="SP.setN(6)" class="on">6</button><button type="button" data-n="10" onclick="SP.setN(10)">10</button></div>
@@ -3064,7 +3064,7 @@ function repRender(){
   let h='<div class="rep-card"><div class="rep-date">📅 '+esc(r.date)+'</div>'+
     '<span class="rep-ok '+(ok?'y':'n')+'">'+(ok?'✓ Training done':'Not done yet: goal '+esc(goalText()))+'</span>'+
     '<div class="rep-big"><div><b>'+d.pts+'</b><span>points today (goal '+GOAL_POINTS+')</span></div><div><b>'+r.min+'</b><span>minutes in the games</span></div><div><b>'+d.miss.length+'</b><span>mistakes to look at</span></div></div>';
-  h+='<div class="rep-h">🎮 Games today</div>'+(r.games.length?'<ul class="rep-list">'+r.games.map(function(g){return '<li>'+esc(g[0])+': <b>'+g[1]+'</b>'+(g[0]==='Task 2 · speaking'?' <span class="rep-ok n" style="font-size:.75rem;padding:1px 8px">Kate confirms</span>':'')+'</li>';}).join('')+'</ul>':'<div class="hint">No points yet today.</div>');
+  h+='<div class="rep-h">🎮 Games today</div>'+(r.games.length?'<ul class="rep-list">'+r.games.map(function(g){return '<li>'+esc(g[0])+': <b>'+g[1]+'</b>'+'</li>';}).join('')+'</ul>':'<div class="hint">No points yet today.</div>');
   const ms=d.miss.slice(-8);
   h+='<div class="rep-h">🔁 To remember</div>'+(ms.length?'<ul class="rep-list">'+ms.map(function(m){return '<li>'+(m[0]?'<span class="w">'+esc(m[0])+'</span> → ':'')+'<span class="r">'+esc(m[1])+'</span></li>';}).join('')+'</ul>':'<div class="hint">No mistakes today. 👍</div>');
   h+='<div class="rep-h">📆 This week</div>'+weekHTML()+'</div>';
@@ -3111,7 +3111,7 @@ function howRender(){
     '<li>One training = <b>'+esc(goalText())+'</b>. Any games, any topics.</li>'+
     '<li>You get points only for <b>correct answers</b> (first try).</li>'+
     '<li>When you finish, open <b>📋 My report</b> and send Kate a screenshot (or tap <b>Copy result</b>).</li>'+
-    '<li><b>🎙 Task 2 · speaking</b>: 1 recorded answer = 1 point. Send the round to Kate, she confirms it at the lesson.</li>'+
+    '<li><b>🎙 Task 2 · speaking</b>: 1 recorded answer = 1 point. Send the round file to Kate.</li>'+
     '<li>Finished trainings open <b>new skins</b> for the bird and the runner.</li>'+
     '<li>Exam games: <b>📞 Task 2 · writing</b>, <b>🎙 Task 2 · speaking</b> and <b>🔤 Verb form</b>.</li></ul>';
 }
@@ -3589,15 +3589,12 @@ function ptsGet(){try{return JSON.parse(localStorage.getItem(PKEY)||'{"conf":0,"
 function ptsSave(P){try{localStorage.setItem(PKEY,JSON.stringify(P));}catch(e){}}
 function ptsRender(){
   const b=$('ptsBox');if(!b)return;
-  if(!ROUND.pts){b.innerHTML='⭐ No recorded answers in this round, so no stars.';return;}
-  if(!ROUND.added){const P=ptsGet();P.pend+=ROUND.pts;if(window.gzSpeak)gzSpeak(ROUND.pts);P.rounds.push({d:new Date().toLocaleString(),pts:ROUND.pts});ptsSave(P);ROUND.added=true;}
-  b.innerHTML='<div>⭐ This round: <span class="n">+'+ROUND.pts+'</span> star'+(ROUND.pts>1?'s':'')+' <span class="k3-unc">not confirmed yet</span></div><div class="hint" style="margin-top:4px">1 star for every answer with a recording. Send the round to Kate. Kate confirms your stars at the lesson.</div>';
+  if(!ROUND.pts){b.innerHTML='🎮 No recorded answers in this round, so no points.';return;}
+  if(!ROUND.added){if(window.gzSpeak)gzSpeak(ROUND.pts);ROUND.added=true;}
+  b.innerHTML='<div>🎮 This round: <span class="n">+'+ROUND.pts+'</span> point'+(ROUND.pts>1?'s':'')+'</div><div class="hint" style="margin-top:4px">1 answer with a recording = 1 point. Send the round file to Kate.</div>';
 }
 function ptsTotal(){
-  const P=ptsGet();
-  $('ptsTotal').innerHTML='<div>⭐ Confirmed stars: <span class="n">'+P.conf+'</span>'+(P.pend?' &nbsp;·&nbsp; <span class="k3-unc">not confirmed: '+P.pend+'</span>':'')+'</div>'+
-   '<div class="hint" style="margin-top:4px">'+qLeft()+' of '+BANK.length+' questions left in the full list. No repeats until you finish the list.</div>'+
-   (P.pend?'<div id="confBox"><button type="button" class="btn alt sm" style="margin-top:10px" onclick="SP.confOpen()">🔒 Kate: confirm stars</button></div>':'');
+  $('ptsTotal').innerHTML='<div class="hint" style="margin:0">'+qLeft()+' of '+BANK.length+' questions left in the full list. No repeats until you finish the list.</div>';
 }
 function confOpen(){
   const P=ptsGet();
@@ -3620,6 +3617,7 @@ SP.running=function(){return phase!==''&&phase!=='done';};
 chips('bird');chips('runner');chips('fix');
 bfDraw();jmDraw();skInit();blRender();hsBuild();hsRender();fxStart();alStart();rulesRender();
 gzInit();$('backBtn').style.visibility='hidden';
+if(location.hash==='#speak'){appPlay('speak','all');}
 
 
 /* phones (iOS Safari / Chrome): sound must be switched on by the first tap */
