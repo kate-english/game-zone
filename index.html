@@ -1855,6 +1855,10 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 .pc-bar{height:10px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin:6px 0 4px}
 .pc-bar i{display:block;height:100%;background:#FFC24B;border-radius:8px}
 .pc-sub{font-size:.82rem;opacity:.9}
+.rep-det{border:1px solid #e7edf3;border-radius:12px;padding:8px 12px;margin:6px 0;background:#fafcfe}
+.rep-det summary{cursor:pointer}
+.rep-det ol{margin-top:6px}
+.rep-det li{margin-bottom:6px}
 </style>
 </head>
 <body data-theme="lagoon">
@@ -2174,7 +2178,7 @@ function bfTick(){
 function bfResolve(k){
   const it=BF.items[BF.i],w=BF.wall;
   const ok=((k===0)===w.topOk);
-  if(BF.tries===0)gzItem('bird',it[0],ok);
+  if(BF.tries===0){gzItem('bird',it[0],ok);gzAns('bird',it[0],k===0?w.top:w.bot,ok,bfFull(it[0],it[1]));}
   if(ok){
     BF.hold=true;if(BF.tries===0){BF.first++;addScore();}
     $('bfScore').textContent='First try: '+BF.first;
@@ -2273,7 +2277,7 @@ function jmSubmit(){
   if(JM.mode!=='run')return;
   const it=JM.items[JM.i];const v=jmNorm($('jmIn').value);
   if(!v)return;
-  if(JM.tries===0)gzItem('runner',it[1],it[2].indexOf(v)>-1);
+  if(JM.tries===0){gzItem('runner',it[1],it[2].indexOf(v)>-1);gzAns('runner',it[1],$('jmIn').value,it[2].indexOf(v)>-1,jmWord(it[2][0]));}
   if(it[2].indexOf(v)>-1){
     if(JM.tries===0){JM.first++;addScore();}
     $('jmScore').textContent='First try: '+JM.first;
@@ -2416,7 +2420,7 @@ function skTick(){
   if(fi<0){SK.snake.pop();skDraw();return;}
   const f=SK.food[fi],r=SKR[SK.i];
   if(skCorrect(f.label)){
-    gzItem('snake',SK.i+'-'+SK.step,!SK.tried);if(!SK.tried){SK.pts++;addScore();}
+    gzItem('snake',SK.i+'-'+SK.step,!SK.tried);gzAns('snake',r.p+' …',f.label,!SK.tried,f.label);if(!SK.tried){SK.pts++;addScore();}
     skFb('ok',SK.tried?'Right. Next time try the first time.':'+1 point!  '+(SK.step===1?f.label:r.p.charAt(0).toUpperCase()+r.p.slice(1)+' '+f.label));
     SK.tried=false;
     if(SK.step===1)SK.step=2;else{SK.step=1;SK.i++;}
@@ -2536,7 +2540,7 @@ function blRender(){
 function blCheck(){
   if(bl.done)return;const q=bl.list[bl.i],v=$('blIn').value;if(!v.trim())return;
   const good=[q[1],q[2]].map(blNorm).indexOf(blNorm(v))>-1;bl.done=true;$('blIn').disabled=true;
-  gzItem('blitz',q[0],good);if(good){bl.ok++;addScore();}else addMiss(q[0]+' – '+v,q[1]+' / '+q[2]);
+  gzItem('blitz',q[0],good);gzAns('blitz',q[0],v,good,q[1]+' / '+q[2]);if(good){bl.ok++;addScore();}else addMiss(q[0]+' – '+v,q[1]+' / '+q[2]);
   $('blFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+'Question: <b>'+esc(q[0])+'</b><br>'+(good?'Yes! +1':'Not quite. <b>'+esc(q[1])+'</b> or <b>'+esc(q[2])+'</b><br>The question has <b>do / does</b> → do / does; <b>am / is / are</b> → am / is / are.')+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="blNext()">Next →</button></div>';
 }
 function blNext(){bl.i++;blRender();}
@@ -2734,7 +2738,7 @@ function fxHint(){const x=fx.list[fx.i];$('fxFb').innerHTML='<div class="feedbac
 function fxCheck(){
   const x=fx.list[fx.i];if(fx.checked)return;const v=norm($('fxIn').value);
   if(!v){return;}
-  const good=x[2].map(norm).indexOf(v)>-1;fx.checked=true;gzItem('fix',x[1],good);if(good){fx.ok++;addScore();}else{addMiss(x[1],x[2][0]+'.');}
+  const good=x[2].map(norm).indexOf(v)>-1;fx.checked=true;gzItem('fix',x[1],good);gzAns('fix',x[1],$('fxIn').value,good,x[2][0]+'.');if(good){fx.ok++;addScore();}else{addMiss(x[1],x[2][0]+'.');}
   $('fxFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes! ':'Not quite. Correct: <b>'+esc(x[2][0])+'.</b> ')+esc(x[3])+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="fx.checked=false;fx.i++;fxRender()">Next →</button></div>';
 }
 
@@ -2783,7 +2787,7 @@ function alPick(k){
   al.locked=true;
   document.querySelectorAll('#algoBox .option-btn')[k].classList.add(good?'correct':'wrong');
   if(al.step===4){
-    gzItem('algo',x[0],good);if(good){al.ok++;addScore();}else{addMiss(x[0],x[4][0]);}
+    gzItem('algo',x[0],good);gzAns('algo',x[0],o[0],good,x[4][0]);if(good){al.ok++;addScore();}else{addMiss(x[0],x[4][0]);}
     $('alFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes! ':'Not quite. ')+esc(fb)+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="al.i++;al.step=1;al.chain=[];al.locked=false;alRender()">Next sentence →</button></div>';return;
   }
   $('alFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes. ':'Not quite. ')+esc(fb)+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="alNext()">Next step →</button></div>';
@@ -2911,7 +2915,7 @@ function hsAsk(){
 function hsCheck(){
   if(hq.done)return;const v=$('hsIn').value;if(!v.trim())return;hq.done=true;$('hsIn').disabled=true;
   const nv=' '+norm(v).replace(/[.,!?]/g,' ').replace(/'s /g,' is ').replace(/\s+/g,' ')+' ',good=nv.indexOf(' '+norm(hq.key)+' ')>-1;
-  gzItem('house',hq.q,good);if(good)addScore();else addMiss(v,hq.model);
+  gzItem('house',hq.q,good);gzAns('house',hq.q,v,good,hq.model);if(good)addScore();else addMiss(hq.q+' – '+v,hq.model);
   $('hsModel').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes! +1':'Not quite.')+'<br>Question: <b>'+esc(hq.q)+'</b><br>Answer: <b>'+esc(hq.model)+'</b></div><div class="btn-row"><button type="button" class="check-btn" onclick="hsAsk()">Next question →</button></div>';
   speak(hq.model);
 }
@@ -3021,6 +3025,12 @@ function teachRender(){
     '<div class="rep-card"><div class="rep-h" style="margin-top:0">Trainings</div><table class="rep-tbl"><tr><th>Date</th><th>Points</th><th>Min</th><th>Speaking</th><th></th></tr>'+days.map(function(k){const d=GZ.days[k];return '<tr><td>'+k.split('-').reverse().join('.')+'</td><td>'+d.pts+'</td><td>'+Math.floor((d.sec||0)/60)+'</td><td>'+(d.speak||0)+'</td><td>'+(isDone(d)?'✓':'')+'</td></tr>';}).join('')+'</table><div class="hint">Total points: '+total+'</div></div>';
 }
 
+/* every answer of the day, for the report */
+function gzAns(game,prompt,ans,ok,right){
+  const d=today();d.log=d.log||[];d.log.push([game,String(prompt||''),String(ans||''),ok?1:0,String(right||'')]);
+  if(d.log.length>300)d.log.shift();gzSave();
+}
+
 function addMiss(wrong,right){const d=today();d.miss.push([wrong||'',right||'']);if(d.miss.length>40)d.miss.shift();gzSave();}
 function gzBadge(){const d=today();$('gymScore').textContent='Today '+d.pts+' / '+GOAL_POINTS+(isDone(d)?' ✓':'');}
 function gzCelebrate(){
@@ -3086,6 +3096,14 @@ function repRender(){
   h+='<div class="rep-h">🎮 Games today</div>'+(r.games.length?'<ul class="rep-list">'+r.games.map(function(g){return '<li>'+esc(g[0])+': <b>'+g[1]+'</b>'+'</li>';}).join('')+'</ul>':'<div class="hint">No points yet today.</div>');
   const ms=d.miss.slice(-8);
   h+='<div class="rep-h">🔁 To remember</div>'+(ms.length?'<ul class="rep-list">'+ms.map(function(m){return '<li>'+(m[0]?'<span class="w">'+esc(m[0])+'</span> → ':'')+'<span class="r">'+esc(m[1])+'</span></li>';}).join('')+'</ul>':'<div class="hint">No mistakes today. 👍</div>');
+  const lg=d.log||[];
+  if(lg.length){
+    const order=['t2','speak','blitz','house','vf','fix','algo','runner','bird','snake'];
+    h+='<div class="rep-h">📝 All answers today</div>'+order.filter(function(g){return lg.some(function(x){return x[0]===g;});}).map(function(g){
+      const xs=lg.filter(function(x){return x[0]===g;}),okn=xs.filter(function(x){return x[3];}).length;
+      return '<details class="rep-det"><summary><b>'+esc(GNAME[g])+'</b> · '+okn+' / '+xs.length+' ✓</summary><ol class="rep-list">'+xs.map(function(x){
+        return '<li>'+(x[3]?'✓ ':'✗ ')+'<span class="hint">'+esc(x[1])+'</span><br><b>'+esc(x[2]||'—')+'</b>'+(!x[3]&&x[4]?' → <span class="r">'+esc(x[4])+'</span>':'')+'</li>';}).join('')+'</ol></details>';}).join('');
+  }
   h+='<div class="rep-h">📆 This week</div>'+weekHTML()+'</div>';
   if(r.hist.length){
     h+='<div class="rep-card"><div class="rep-h" style="margin-top:0">Earlier trainings</div><table class="rep-tbl"><tr><th>Date</th><th>Points</th><th>Min</th><th></th></tr>'+
@@ -3100,6 +3118,7 @@ function repText(){
   let t='Game Zone · Tolya · '+r.date+'\nLevel '+levelOf(total)+' ('+total+' points in total)\n'+(isDone(d)?'✓ Training done':'Not done yet')+'\nPoints: '+d.pts+' / '+GOAL_POINTS+' · Time: '+r.min+' min\n';
   if(r.games.length)t+='Games: '+r.games.map(function(g){return g[0]+' '+g[1];}).join(', ')+'\n';
   const ms=d.miss.slice(-8);if(ms.length)t+='To remember:\n'+ms.map(function(m){return '- '+(m[0]?m[0]+' → ':'')+m[1];}).join('\n')+'\n';
+  const lg=d.log||[];if(lg.length){t+='All answers:\n'+lg.map(function(x){return (x[3]?'✓ ':'✗ ')+(GNAME[x[0]]||x[0])+': '+x[1]+' → '+(x[2]||'—')+(!x[3]&&x[4]?' (right: '+x[4]+')':'');}).join('\n')+'\n';}
   t+='This week: '+weekKeys().filter(function(k){return isDone(GZ.days[k]);}).length+' training(s)';
   return t;
 }
@@ -3234,9 +3253,13 @@ function t2Check(it,raw,pol){
   while(r.length&&ADV.indexOf(r[0])>-1){if(r[0]==='never')neg=true;r=r.slice(1);}
   const t=r[0]||'',n=r[1]||'',who={'1':'I','3':'he / she / it','pl':'we / you / they'}[it.w];
   const BEs=['am','is','are',"isn't","aren't"];
-  if(it.k==='be'){
+  const beStrict=it.k==='be'&&/like\?$/.test(it.q); // What is he like? / What does he look like? -> must be am / is / are (or has)
+  const DOs=['do','does',"don't","doesn't"];
+  if(it.k==='be'&&(beStrict||BEs.indexOf(t)>-1||DOs.indexOf(t)>-1||t==='has')){
     if(BEs.indexOf(t)>-1){
       const b=t.replace("n't",'');if(b!==BEF[it.w])return {ok:false,msg:who+' → <b>'+BEF[it.w]+'</b>.'};
+      const n2=n==='not'?(r[2]||''):n;
+      if(BARE.indexOf(n2)>-1&&['like','love','hate','look'].indexOf(n2)<0)return {ok:false,msg:'am / is / are + verb? No. Use only the verb: '+esc(subj.join(' '))+' '+(it.w==='3'?s3(n2):n2)+' … or am / is / are + an adjective.'};
       if(t.indexOf("n't")>-1||n==='not')neg=true;
     }else if(t==='has'&&it.has){}
     else if(['do','does',"don't","doesn't"].indexOf(t)>-1)return {ok:false,msg:'The question has <b>am / is / are</b>, so the answer has it too. No do / does.'};
@@ -3305,6 +3328,7 @@ function t2Short(){
   const it=t2.list[t2.i];if(t2.pol!==null)return;const v=$('t2Sh').value;if(!v.trim())return;
   const good=t2.opts.filter(function(x){return x[1];}),hit=good.filter(function(x){return blNorm(x[0])===blNorm(v);})[0];
   t2.max++;$('t2Sh').disabled=true;
+  gzAns('t2',it.q+' (short answer)',v,!!hit,good.map(function(x){return x[0];}).join(' / '));
   if(hit){t2.ok++;addScore();t2.pol=hit[1];t2.short=hit[0];
     $('t2Fb').innerHTML='<div class="feedback show ok">Yes! +1</div><div class="btn-row"><button type="button" class="check-btn" onclick="t2.step=2;t2Render()">Now the sentence →</button></div>';}
   else{addMiss(it.q+' – '+v,good.map(function(x){return x[0];}).join(' / '));
@@ -3315,7 +3339,7 @@ function t2Check2(){
   if(t2.checked)return;const it=t2.list[t2.i],v=$('t2In').value;if(!v.trim())return;
   const r=t2Check(it,v,it.t==='yn'?t2.pol:null);t2.checked=true;t2.max++;
   const model=it.t==='yn'?(t2.pol==='n'?it.m[1]:it.m[0]):it.m;
-  gzItem('t2',it.q,r.ok);if(r.ok){t2.ok++;addScore();}else addMiss(v,model);
+  gzItem('t2',it.q,r.ok);gzAns('t2',it.q+(t2.short?' ('+t2.short+')':''),v,r.ok,r.ok?'':model+' · '+r.msg.replace(/<[^>]+>/g,''));if(r.ok){t2.ok++;addScore();}else addMiss(it.q+' – '+v,model);
   t2Render();$('t2In').value=v;$('t2In').disabled=true;
   $('t2Fb').innerHTML='<div class="feedback show '+(r.ok?'ok':'bad')+'">'+(r.ok?'Good grammar! +1 ':'Not quite. '+r.msg)+'<br>Model: <b>'+esc(model)+'</b></div><div class="btn-row"><button type="button" class="check-btn" onclick="t2Next()">Next question →</button></div>';
 }
@@ -3383,7 +3407,7 @@ function vfCheck(){
   T.lines.forEach(function(L){L[2].forEach(function(ans,j){
     const el=$('vf'+g),v=nn(el.value),good=ans.map(nn).indexOf(v)>-1;all++;
     el.classList.add(good?'ok':'bad');el.disabled=true;
-    gzItem('vf',T.title+'#'+g,good);if(good){ok++;addScore();}else{$('vf'+g+'f').textContent='✓ '+ans[0];addMiss((L[1][j])+': '+(el.value||'—'),ans[0]);}
+    gzItem('vf',T.title+'#'+g,good);(function(){let c=-1;gzAns('vf',L[0].replace(/___/g,function(){c++;return c===j?'('+L[1][j]+')':'…';}),el.value,good,ans[0]);})();if(good){ok++;addScore();}else{$('vf'+g+'f').textContent='✓ '+ans[0];addMiss((L[1][j])+': '+(el.value||'—'),ans[0]);}
     g++;});});
   vf.checked=true;
   $('vfFb').innerHTML='<div class="feedback show '+(ok===all?'ok':'')+'">'+ok+' of '+all+' correct. Check: who is the subject? Routine or now? After like / love / hate / enjoy → -ing.</div><div class="btn-row"><button type="button" class="check-btn" onclick="vf.n++;vfStart()">Next text →</button></div>';
@@ -3630,7 +3654,7 @@ function ptsSave(P){try{localStorage.setItem(PKEY,JSON.stringify(P));}catch(e){}
 function ptsRender(){
   const b=$('ptsBox');if(!b)return;
   if(!ROUND.pts){b.innerHTML='🎮 No recorded answers in this round, so no points.';return;}
-  if(!ROUND.added){if(window.gzSpeak)gzSpeak(ROUND.pts);ROUND.added=true;}
+  if(!ROUND.added){if(window.gzSpeak)gzSpeak(ROUND.pts);ROUND.added=true;if(window.gzAns)LIST.forEach(function(q,i){gzAns('speak',q[1],clips[i]?'🎙 recorded':'— no recording',!!clips[i],'');});}
   b.innerHTML='<div>🎮 This round: <span class="n">+'+ROUND.pts+'</span> point'+(ROUND.pts>1?'s':'')+'</div><div class="hint" style="margin-top:4px">1 answer with a recording = 1 point. Send the round file to Kate.</div>';
 }
 function ptsTotal(){
