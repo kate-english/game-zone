@@ -2118,8 +2118,7 @@ function setTopic(g,t){topic[g]=t;chips(g);({bird:bfStart,runner:jmStart,fix:fxS
 
 /* pick an English voice by hand: without it some phones read English with the system (Russian) voice */
 function gzVoice(){try{const vs=window.speechSynthesis.getVoices()||[];const gb=function(v){return /^en[-_]GB/i.test(v.lang);},en=function(v){return /^en[-_]/i.test(v.lang);};
-  return vs.find(function(v){return gb(v)&&/natural|google/i.test(v.name);})||vs.find(function(v){return gb(v)&&v.localService;})||vs.find(gb)||
-         vs.find(function(v){return /^en[-_]US/i.test(v.lang)&&/natural|google/i.test(v.name);})||vs.find(function(v){return en(v)&&v.localService;})||vs.find(en)||null;}catch(e){return null;}}
+  return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;}catch(e){return null;}}
 try{window.speechSynthesis.getVoices();window.speechSynthesis.addEventListener&&window.speechSynthesis.addEventListener('voiceschanged',function(){});}catch(e){}
 function speak(t){try{const ss=window.speechSynthesis,busy=ss.speaking||ss.pending;const u=new SpeechSynthesisUtterance(t);const v=gzVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.95;(window.__gzu=window.__gzu||[]).push(u);if(window.__gzu.length>10)window.__gzu.shift();if(busy){ss.cancel();setTimeout(function(){if(ss.paused)ss.resume();ss.speak(u);},150);}else{if(ss.paused)ss.resume();ss.speak(u);}}catch(e){}}
 const S={st:{}};function persist(){}
@@ -3518,7 +3517,7 @@ function iosMerge(){
 
 function voice(localOnly){try{const vs=window.speechSynthesis.getVoices();const gb=function(v){return /^en[-_]GB/i.test(v.lang);},en=function(v){return /^en/i.test(v.lang);};
   if(localOnly)return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||null;
-  return vs.find(function(v){return gb(v)&&/natural/i.test(v.name);})||vs.find(function(v){return gb(v)&&/google/i.test(v.name);})||vs.find(function(v){return gb(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;}catch(e){return null;}}
+  return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;}catch(e){return null;}}
 let SAYID=0;
 function say(text,cb){
   let done=false,guard=null,keep=null;const id=++SAYID;
