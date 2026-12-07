@@ -3165,7 +3165,7 @@ function gzToast(m,bg){
 function skOpen(){skRender();appGo('skins');}
 function skRender(){
   const n=levelOf(total),cur=GZ.avatar||'';
-  $('skinBox').innerHTML='<div class="today-card">'+lvlHTML()+'<div class="tc-sub" style="margin-top:6px">Every new level opens a new player. Your player flies in Flying bird and jumps in Sky jump.</div></div>'+
+  $('skinBox').innerHTML='<div class="today-card">'+lvlHTML()+'<div class="tc-sub" style="margin-top:6px">Every new level opens a new player. Your player flies in Flying bird and jumps in Sky jump (Classic = the yellow ball hero).</div></div>'+
     '<div class="task-card"><div class="skins">'+AVATARS.map(function(x){const open=n>=x[1],on=cur===x[0];
       return '<button type="button" class="skin'+(on?' on':'')+(open?'':' lock')+'" onclick="'+(open?'skPick(\''+x[0]+'\')':'')+'"><span class="em">'+(x[0]||'🟡')+'</span>'+esc(x[2])+'<small>'+(open?(on?'✓ chosen':'tap to choose'):'🔒 Level '+x[1])+'</small></button>';}).join('')+'</div></div>';
 }
@@ -3780,10 +3780,46 @@ function sjDraw(){
     c.fillStyle='rgba(0,0,0,.15)';c.fillRect(p.x+4,y+10,SJ.PW-8,3);
     if(n%5===0&&n>0){c.fillStyle='rgba(19,36,48,.55)';c.font='700 11px Jost,sans-serif';c.textAlign='left';c.fillText(sjM(n)+' m',p.x+SJ.PW+6,y+10);}}
   const pos=sjPos();let px=pos.x,py=sy(pos.y);if(SJ.shake>0)px+=Math.sin(SJ.shake*1.7)*5;
-  c.save();c.translate(px,py-18);c.scale(-SJ.face,1);c.fillStyle='#000';c.globalAlpha=1;c.font='38px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(SJ.shake>0?'😵':(skinNow('run')||'🐸'),0,0);c.restore();
+  const av=skinNow('run');
+  if(av){c.save();c.translate(px,py-18);c.scale(-SJ.face,1);c.fillStyle='#000';c.globalAlpha=1;c.font='38px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(SJ.shake>0?'😵':av,0,0);c.restore();}
+  else sjHero(c,px,py,SJ.anim?SJ.anim.t/SJ.anim.dur:-1,SJ.shake>0);
   c.fillStyle='rgba(19,36,48,.75)';c.beginPath();if(c.roundRect)c.roundRect(10,10,104,30,15);else c.rect(10,10,104,30);c.fill();
   c.fillStyle='#fff';c.font='800 16px Jost,sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('⬆ '+hgt+' m',22,26);
   const best=GZ.sjBest||0;if(best){c.fillStyle='rgba(255,255,255,.9)';c.font='700 12px Jost,sans-serif';c.textAlign='right';c.fillText('Best: '+best+' m',W-12,26);}
+}
+
+/* the default Sky jump hero: a glossy 3D-looking ball with eyes (squashes and stretches when it jumps) */
+function sjHero(c,x,y,u,dizzy){
+  const R=22;let sx=1,sy=1;
+  if(u>=0){const k=Math.sin(Math.PI*u);sx=1-.14*k;sy=1+.22*k;if(u<.12){sx=1.18;sy=.82;}}
+  c.save();
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x,y+1,R*.9,4,0,0,7);c.fill();
+  c.translate(x,y-R*sy);c.scale(sx,sy);
+  // feet
+  c.fillStyle='#e0573f';c.beginPath();c.ellipse(-8,R-2,7,4,0,0,7);c.ellipse(8,R-2,7,4,0,0,7);c.fill();
+  // body sphere
+  const g=c.createRadialGradient(-6,-8,3,0,0,R+2);g.addColorStop(0,'#ffe39a');g.addColorStop(.45,'#FFC24B');g.addColorStop(1,'#e08a1e');
+  c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,7);c.fill();
+  c.strokeStyle='rgba(120,60,0,.35)';c.lineWidth=1.2;c.stroke();
+  // shine
+  c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(-7,-9,5,3,-.6,0,7);c.fill();
+  // cheeks
+  c.fillStyle='rgba(242,109,91,.45)';c.beginPath();c.ellipse(-10,4,3.5,2.2,0,0,7);c.ellipse(10,4,3.5,2.2,0,0,7);c.fill();
+  // eyes
+  const look=u>=0?-2:0,f=SJ.face*1.5;
+  [-6,6].forEach(function(ex){
+    c.fillStyle='#fff';c.beginPath();c.ellipse(ex,-2,4.6,5.4,0,0,7);c.fill();
+    if(dizzy){c.strokeStyle='#132430';c.lineWidth=1.6;c.beginPath();c.moveTo(ex-2.5,-4.5);c.lineTo(ex+2.5,.5);c.moveTo(ex+2.5,-4.5);c.lineTo(ex-2.5,.5);c.stroke();}
+    else{c.fillStyle='#132430';c.beginPath();c.arc(ex+f,-1+look,2.6,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex+f+.9,-2+look,.9,0,7);c.fill();}
+  });
+  // mouth
+  c.strokeStyle='#7a3a10';c.lineWidth=1.6;c.beginPath();
+  if(dizzy){c.ellipse(0,8,2.5,2,0,0,7);}else{c.arc(0,6,4.2,.15*Math.PI,.85*Math.PI);}
+  c.stroke();
+  // little sprout on top
+  c.strokeStyle='#3aa655';c.lineWidth=2;c.beginPath();c.moveTo(0,-R+1);c.quadraticCurveTo(2,-R-6,6,-R-7);c.stroke();
+  c.fillStyle='#3aa655';c.beginPath();c.ellipse(7,-R-7,4,2.3,-.4,0,7);c.fill();
+  c.restore();
 }
 function sjEnd(){
   SJ.over=true;const h=sjM(SJ.cur),rec=h>(GZ.sjBest||0);if(rec){GZ.sjBest=h;gzSave();}
