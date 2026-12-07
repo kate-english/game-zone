@@ -3165,7 +3165,7 @@ function gzToast(m,bg){
 function skOpen(){skRender();appGo('skins');}
 function skRender(){
   const n=levelOf(total),cur=GZ.avatar||'';
-  $('skinBox').innerHTML='<div class="today-card">'+lvlHTML()+'<div class="tc-sub" style="margin-top:6px">Every new level opens a new player. Your player flies in Flying bird and jumps in Sky jump (Classic = the yellow ball hero).</div></div>'+
+  $('skinBox').innerHTML='<div class="today-card">'+lvlHTML()+'<div class="tc-sub" style="margin-top:6px">Every new level opens a new player. Your player flies in Flying bird and jumps in Sky jump (Classic = the blocky hero).</div></div>'+
     '<div class="task-card"><div class="skins">'+AVATARS.map(function(x){const open=n>=x[1],on=cur===x[0];
       return '<button type="button" class="skin'+(on?' on':'')+(open?'':' lock')+'" onclick="'+(open?'skPick(\''+x[0]+'\')':'')+'"><span class="em">'+(x[0]||'🟡')+'</span>'+esc(x[2])+'<small>'+(open?(on?'✓ chosen':'tap to choose'):'🔒 Level '+x[1])+'</small></button>';}).join('')+'</div></div>';
 }
@@ -3782,10 +3782,53 @@ function sjDraw(){
   const pos=sjPos();let px=pos.x,py=sy(pos.y);if(SJ.shake>0)px+=Math.sin(SJ.shake*1.7)*5;
   const av=skinNow('run');
   if(av){c.save();c.translate(px,py-18);c.scale(-SJ.face,1);c.fillStyle='#000';c.globalAlpha=1;c.font='38px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(SJ.shake>0?'😵':av,0,0);c.restore();}
-  else sjHero(c,px,py,SJ.anim?SJ.anim.t/SJ.anim.dur:-1,SJ.shake>0);
+  else (SJ_HERO==='blocky'?sjBlocky:sjHero)(c,px,py,SJ.anim?SJ.anim.t/SJ.anim.dur:-1,SJ.shake>0);
   c.fillStyle='rgba(19,36,48,.75)';c.beginPath();if(c.roundRect)c.roundRect(10,10,104,30,15);else c.rect(10,10,104,30);c.fill();
   c.fillStyle='#fff';c.font='800 16px Jost,sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('⬆ '+hgt+' m',22,26);
   const best=GZ.sjBest||0;if(best){c.fillStyle='rgba(255,255,255,.9)';c.font='700 12px Jost,sans-serif';c.textAlign='right';c.fillText('Best: '+best+' m',W-12,26);}
+}
+
+/* Hero for Sky jump. 'blocky' = blocky game-style hero (Tolya); 'ball' = neutral yellow smiley ball (default for other students) */
+const SJ_HERO='blocky';
+function sjBox(c,x,y,w,h,d,col,top,side){ // a 3D-looking block: front face + top face + right side
+  c.fillStyle=top;c.beginPath();c.moveTo(x,y);c.lineTo(x+d,y-d);c.lineTo(x+w+d,y-d);c.lineTo(x+w,y);c.closePath();c.fill();
+  c.fillStyle=side;c.beginPath();c.moveTo(x+w,y);c.lineTo(x+w+d,y-d);c.lineTo(x+w+d,y+h-d);c.lineTo(x+w,y+h);c.closePath();c.fill();
+  c.fillStyle=col;c.fillRect(x,y,w,h);
+  c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1);
+}
+function sjBlocky(c,x,y,u,dizzy){
+  const air=u>=0?Math.sin(Math.PI*u):0,d=4;
+  c.save();
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x,y+1,16,4,0,0,7);c.fill();
+  c.translate(x,y);if(SJ.face<0)c.scale(-1,1);
+  const lift=air*3;
+  // legs (spread in the air)
+  const lg=air*5;
+  sjBox(c,-10-lg,-18-lift,9,18,d,'#2b3a55','#3e5177','#1e2940');
+  sjBox(c,1+lg,-18-lift,9,18,d,'#2b3a55','#3e5177','#1e2940');
+  sjBox(c,-11-lg,-5-lift,11,5,d,'#f5f5f5','#ffffff','#cfcfcf'); // sneakers
+  sjBox(c,0+lg,-5-lift,11,5,d,'#f5f5f5','#ffffff','#cfcfcf');
+  // torso: hoodie
+  sjBox(c,-12,-40-lift,24,23,d,'#F26D5B','#ff9a8b','#c94b3b');
+  c.fillStyle='#fff';c.font='bold 9px Jost,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('T',0,-29-lift);
+  // arms (up when jumping)
+  const up=air>.15;
+  if(up){sjBox(c,-20,-56-lift,8,20,d,'#F26D5B','#ff9a8b','#c94b3b');sjBox(c,12,-56-lift,8,20,d,'#F26D5B','#ff9a8b','#c94b3b');
+         sjBox(c,-20,-61-lift,8,6,d,'#f2c29b','#ffd9b8','#d9a57c');sjBox(c,12,-61-lift,8,6,d,'#f2c29b','#ffd9b8','#d9a57c');}
+  else{sjBox(c,-20,-40-lift,8,18,d,'#F26D5B','#ff9a8b','#c94b3b');sjBox(c,12,-40-lift,8,18,d,'#F26D5B','#ff9a8b','#c94b3b');
+       sjBox(c,-20,-22-lift,8,6,d,'#f2c29b','#ffd9b8','#d9a57c');sjBox(c,12,-22-lift,8,6,d,'#f2c29b','#ffd9b8','#d9a57c');}
+  // head
+  sjBox(c,-11,-62-lift,22,21,d+1,'#f2c29b','#ffd9b8','#d9a57c');
+  // hair / cap
+  sjBox(c,-12,-66-lift,24,7,d+1,'#2E6FB0','#5a93cf','#1f4f82');
+  c.fillStyle='#2E6FB0';c.fillRect(2,-61-lift,13,3); // cap visor
+  // face
+  c.fillStyle='#132430';
+  if(dizzy){c.strokeStyle='#132430';c.lineWidth=1.8;[-5,5].forEach(function(ex){c.beginPath();c.moveTo(ex-2.5,-54-lift);c.lineTo(ex+2.5,-49-lift);c.moveTo(ex+2.5,-54-lift);c.lineTo(ex-2.5,-49-lift);c.stroke();});
+    c.fillRect(-2,-46-lift,4,3);}
+  else{c.fillRect(-7,-54-lift,4,5);c.fillRect(3,-54-lift,4,5);c.fillStyle='#fff';c.fillRect(-6,-54-lift,1.5,1.5);c.fillRect(4,-54-lift,1.5,1.5);
+    c.fillStyle='#132430';c.beginPath();c.moveTo(-5,-46-lift);c.lineTo(5,-46-lift);c.lineTo(3,-43-lift);c.lineTo(-3,-43-lift);c.closePath();c.fill();}
+  c.restore();
 }
 
 /* the default Sky jump hero: a glossy 3D-looking ball with eyes (squashes and stretches when it jumps) */
