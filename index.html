@@ -2864,7 +2864,7 @@ function mmRender(){
   let q=x[0]==='fix'?'<span class="wrong-s">'+esc(x[3])+'</span>':x[0]==='gap'?esc(x[3]).replace('___','<b style="color:var(--primary)">_____</b>'):'<b>'+esc(x[3])+'</b>';
   box.innerHTML='<div class="q-count">'+(mm.i+1)+' / '+mm.list.length+'</div><div class="hint" style="margin-top:6px">'+T[x[0]]+'</div>'+
     (x[2]?'<div class="hint" style="margin-top:8px">'+esc(x[2])+'</div>':'')+
-    '<div class="bl-q" style="font-size:1.25rem;margin:8px 0 10px">'+q+'</div><input class="gap-input" id="mmIn" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%"><div class="btn-row"><button type="button" class="check-btn" onclick="mmCheck()">Check</button><button type="button" class="reset-btn" onclick="mmHint()">Hint</button></div><div id="mmFb"></div>';
+    '<div class="bl-q" style="font-size:1.25rem;margin:8px 0 10px">'+q+'</div><input class="gap-input" id="mmIn" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%"><div class="btn-row"><button type="button" class="check-btn" onclick="mmCheck()">Check</button></div><div id="mmFb"></div>';
   $('mmIn').addEventListener('keydown',function(e){if(e.key==='Enter')mmCheck();});
   setTimeout(function(){try{$('mmIn').focus();}catch(e){}},50);
 }
