@@ -213,7 +213,7 @@ function iosMerge(){
 
 function voice(localOnly){try{const vs=window.speechSynthesis.getVoices();const gb=function(v){return /^en[-_]GB/i.test(v.lang);},en=function(v){return /^en/i.test(v.lang);};
   if(localOnly)return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||null;
-  return vs.find(function(v){return gb(v)&&/natural/i.test(v.name);})||vs.find(function(v){return gb(v)&&/google/i.test(v.name);})||vs.find(function(v){return gb(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;}catch(e){return null;}}
+  return vs.find(function(v){return gb(v)&&v.localService;})||vs.find(function(v){return en(v)&&v.localService;})||vs.find(gb)||vs.find(en)||null;} // local voice first, as in Game Zone (Google online voices sounded strange)catch(e){return null;}}
 let SAYID=0;
 function say(text,cb){
   let done=false,guard=null,keep=null;const id=++SAYID;
