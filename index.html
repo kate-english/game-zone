@@ -2814,17 +2814,25 @@ let mm={list:[],i:0,ok:0,checked:false,back:{}};
 function mmKey(x){return x[0]+':'+x[3];}
 function mmNorm(s,cs){s=String(s).replace(/[’‘`]/g,"'").replace(/[–—]/g,'-').replace(/[.!?,]+\s*$/,'').replace(/\s+/g,' ').trim();
   if(!cs)return s.toLowerCase();return s.charAt(0).toLowerCase()+s.slice(1);}
+/* Order (Kate 08.12): bucket 1 = not solved yet (new, or wrong last time); bucket 2 = solved, but had mistakes before
+   (leaves it after one more right answer in a later round); bucket 3 = learnt. Round = half from 1 + half from 2
+   (the other fills a gap); when 1 and 2 are empty, learnt items repeat, the ones not seen for the longest first. */
+function mmSt(x){GZ.mm=GZ.mm||{};return GZ.mm[mmKey(x)]||{s:1,t:0};}
+function mmSet(x,good){GZ.mm=GZ.mm||{};const o=mmSt(x),k=mmKey(x);let s;
+  if(!good)s=1;else if(o.s===1)s=o.w?2:3;else s=3;
+  GZ.mm[k]={s:s,t:Date.now(),w:o.w||!good?1:0};gzSave();}
 function mmStart(){
-  // never-right items first, then items with mistakes, then the rest
-  const st=(GZ.items&&GZ.items.mm)||{};
-  const score=function(x){const e=st[mmKey(x)];if(!e)return 0;if(!e[1])return 1;return e[0]>e[1]?2:3;};
-  const pool=shuf(MM).sort(function(a,b){return score(a)-score(b);});
-  mm={list:pool.slice(0,MM_N),i:0,ok:0,checked:false,back:{}};mmRender();
+  const b=[1,2,3].map(function(n){return shuf(MM.filter(function(x){return mmSt(x).s===n;}));});
+  b[2].sort(function(p,q){return mmSt(p).t-mmSt(q).t;});
+  let n1=Math.min(b[0].length,Math.ceil(MM_N/2)),n2=Math.min(b[1].length,MM_N-n1);n1=Math.min(b[0].length,MM_N-n2);
+  let list=b[0].slice(0,n1).concat(b[1].slice(0,n2));
+  if(list.length<MM_N)list=list.concat(b[2].slice(0,MM_N-list.length));
+  mm={list:shuf(list),i:0,ok:0,checked:false,back:{}};mmRender();
 }
 function mmRender(){
   const box=$('mmBox');
-  if(mm.i>=mm.list.length){const left=MM.filter(function(x){const e=((GZ.items&&GZ.items.mm)||{})[mmKey(x)];return !e||!e[1];}).length;
-    box.innerHTML='<div class="feedback show ok">'+mm.ok+' right'+(left?'<br>Still to learn: '+left+' of '+MM.length:'<br>You know all of them! 🎉')+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="mmStart()">New round</button></div>';return;}
+  if(mm.i>=mm.list.length){const c=[1,2,3].map(function(n){return MM.filter(function(x){return mmSt(x).s===n;}).length;}),left=c[0]+c[1];
+    box.innerHTML='<div class="feedback show ok">'+mm.ok+' right'+(left?'<br>Learnt: '+c[2]+' of '+MM.length+' · not solved yet: '+c[0]+' · solved after a mistake: '+c[1]:'<br>You know all of them! 🎉')+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="mmStart()">New round</button></div>';return;}
   const x=mm.list[mm.i],T={fix:'✎ Fix the mistake. Type the correct sentence.',ru:'🇷🇺 → 🇬🇧 How do you say it in English?',gap:'Type the missing word(s).'};
   let q=x[0]==='fix'?'<span class="wrong-s">'+esc(x[3])+'</span>':x[0]==='gap'?esc(x[3]).replace('___','<b style="color:var(--primary)">_____</b>'):'<b>'+esc(x[3])+'</b>';
   box.innerHTML='<div class="q-count">'+(mm.i+1)+' / '+mm.list.length+'</div><div class="hint" style="margin-top:6px">'+T[x[0]]+'</div>'+
@@ -2840,7 +2848,7 @@ function mmCheck(){
   const good=x[4].some(function(a){return mmNorm(a,x[6])===v;});
   const caseOnly=!good&&x[6]&&x[4].some(function(a){return mmNorm(a,0)===mmNorm(raw,0);});
   mm.checked=true;const k=mmKey(x),again=mm.back[k];
-  if(!again){gzItem('mm',k,good);gzAns('mm',(x[2]?x[2]+' ':'')+x[3],raw,good,mmShow(x[4][0]));}
+  if(!again){mmSet(x,good);gzItem('mm',k,good);gzAns('mm',(x[2]?x[2]+' ':'')+x[3],raw,good,mmShow(x[4][0]));}
   if(good){mm.ok++;addScore();}
   else{if(!again)addMiss(x[3],mmShow(x[4][0]));if(!again){mm.back[k]=1;mm.list.push(x);}}
   $('mmFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes! ':(caseOnly?'Almost! Check the capital letters. ':'Not quite. ')+'Correct: <b>'+esc(mmShow(x[4][0]))+'</b><br>')+'<small>'+esc(x[5])+'</small>'+(!good&&!again?'<br><small>This one comes back at the end of the round.</small>':'')+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="mm.checked=false;mm.i++;mmRender()">Next →</button></div>';
