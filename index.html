@@ -1885,7 +1885,7 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
     <button type="button" class="big-tile" onclick="appMode('topic')"><span class="bt-ic">📚</span><span class="bt-t">Grammar topic</span><span class="bt-s">Choose what to repeat</span></button>
     <button type="button" class="big-tile alt" onclick="appMode('game')"><span class="bt-ic">🎮</span><span class="bt-t">Game</span><span class="bt-s">Choose what to play</span></button>
   </div>
-  <div class="btn-row home-mini"><button type="button" class="reset-btn" onclick="appPlay('mm','all')">📌 My mistakes</button><button type="button" class="reset-btn" onclick="appSurprise()">🎲 Surprise me</button><button type="button" class="reset-btn" onclick="repOpen()">📋 My report</button><button type="button" class="reset-btn" onclick="skOpen()">🎨 Skins</button><button type="button" class="reset-btn" onclick="appGo('rules')">📘 Rules</button><button type="button" class="reset-btn" onclick="appGo('howto')">❔ How it works</button></div>
+  <div class="btn-row home-mini"><button type="button" class="reset-btn" onclick="appPlay('mm','all')">📌 Fix &amp; learn</button><button type="button" class="reset-btn" onclick="appSurprise()">🎲 Surprise me</button><button type="button" class="reset-btn" onclick="repOpen()">📋 My report</button><button type="button" class="reset-btn" onclick="skOpen()">🎨 Skins</button><button type="button" class="reset-btn" onclick="appGo('rules')">📘 Rules</button><button type="button" class="reset-btn" onclick="appGo('howto')">❔ How it works</button></div>
   <div class="btn-row" style="justify-content:center;margin-top:24px"><button type="button" class="reset-btn" style="opacity:.6;font-size:.8rem" onclick="teachOpen()">🔒 For Kate</button></div>
 </div>
 
@@ -1984,7 +1984,7 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 </div>
 
 <div class="tab-panel" id="tab-mm">
-  <div class="section-header"><div class="section-icon">📌</div><div class="section-title"><h2>My mistakes</h2><p>Your mistakes and new words from the lessons. Type the right English.</p></div></div>
+  <div class="section-header"><div class="section-icon">📌</div><div class="section-title"><h2>Fix &amp; learn</h2><p>Fix your mistakes, learn the new words from the lessons. Type the right English.</p></div></div>
   <div class="task-card"><div id="mmBox"></div></div>
 </div>
 <div class="tab-panel" id="tab-fix">
@@ -2621,7 +2621,7 @@ mm:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff8e6"/><t
 algo:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#eef6fb"/><g fill="#fff" stroke="#2E6FB0" stroke-width="2"><rect x="14" y="14" width="172" height="20" rx="10"/><rect x="14" y="42" width="172" height="20" rx="10"/><rect x="14" y="70" width="172" height="20" rx="10"/></g><g font-family="Jost,sans-serif" font-weight="800" font-size="11" fill="#132430"><text x="26" y="28">1 Action verb?</text><text x="26" y="56">2 Routine or now?</text><text x="26" y="84">3 Who is the subject?</text></g><text x="100" y="110" font-size="16" text-anchor="middle">🧠</text></svg>'
 };
 const GAMES=[
-{id:'mm',name:'My mistakes',ic:'📌',desc:'Your own mistakes and new words from the lessons',topics:[]},
+{id:'mm',name:'Fix & learn',ic:'📌',desc:'Fix your mistakes, learn the new words from the lessons',topics:[]},
 {id:'bird',name:'Flying bird',ic:'🐦',desc:'Fly through the right word',topics:null,filter:true},
 {id:'runner',name:'Sky jump',ic:'🚀',desc:'Open the brackets and jump higher',topics:null,filter:true},
 {id:'snake',name:'Snake',ic:'🐍',desc:'Eat the pronoun, then the verb',topics:['ps']},
@@ -2757,57 +2757,58 @@ function fxCheck(){
 }
 
 
-/* ═══ My mistakes ═══
+/* ═══ Fix & learn (was My mistakes) ═══
+   lesson = the lesson the item came from (24 = mistakes from the games of 6.12 + lesson 24 notes). After a new lesson add rows with the new number.
    [type, source, context, prompt, [accepted answers], hint, caseMatters]
    type: fix = correct the sentence · ru = say it in English · gap = type the missing word(s)
    caseMatters = capital letters are checked (days, I, English). To add new mistakes after a lesson: add rows here. */
 const MM=[
 // — games, 6 Dec: Present Simple vs Continuous
-['fix','games 6.12','What does Tom do in the evening on Thursday?','Tom is studying in the evening on Thursday.',['Tom studies in the evening on Thursday'],'What does … do? = every week → Present Simple',1],
-['fix','games 6.12','What does Maria do on Wednesday?','Maria driving a bus on Wednesday.',['Maria drives a bus on Wednesday'],'Every week → Present Simple: she → drives',1],
-['fix','games 6.12','What does Tom do on Tuesday afternoon?','Tom playing football on Tuesday afternoon.',['Tom plays football on Tuesday afternoon','Tom plays football in the afternoon on Tuesday'],'Every week → Present Simple: he → plays',1],
-['fix','games 6.12','','We never are eating meat.',['We never eat meat'],'never = a habit → Present Simple, no are',0],
-['gap','new','','She never ___ (watch) TV in the morning.',['watches'],'never → Present Simple; she → watch + es',0],
+['fix',24,'What does Tom do in the evening on Thursday?','Tom is studying in the evening on Thursday.',['Tom studies in the evening on Thursday'],'What does … do? = every week → Present Simple',1],
+['fix',24,'What does Maria do on Wednesday?','Maria driving a bus on Wednesday.',['Maria drives a bus on Wednesday'],'Every week → Present Simple: she → drives',1],
+['fix',24,'What does Tom do on Tuesday afternoon?','Tom playing football on Tuesday afternoon.',['Tom plays football on Tuesday afternoon','Tom plays football in the afternoon on Tuesday'],'Every week → Present Simple: he → plays',1],
+['fix',24,'','We never are eating meat.',['We never eat meat'],'never = a habit → Present Simple, no are',0],
+['gap',24,'','She never ___ (watch) TV in the morning.',['watches'],'never → Present Simple; she → watch + es',0],
 // -s with he / she
-['fix','games 6.12','','Oleg go shopping on Friday.',['Oleg goes shopping on Friday'],'he → goes',1],
-['fix','games 6.12','','Tom study in the evening.',['Tom studies in the evening'],'he → study → studies (y → ies)',0],
-['gap','new','','My brother ___ (study) English every day.',['studies'],'he → y → ies',0],
+['fix',24,'','Oleg go shopping on Friday.',['Oleg goes shopping on Friday'],'he → goes',1],
+['fix',24,'','Tom study in the evening.',['Tom studies in the evening'],'he → study → studies (y → ies)',0],
+['gap',24,'','My brother ___ (study) English every day.',['studies'],'he → y → ies',0],
 // do / does, is / are, be + adjective
-['fix','games 6.12','','What do your friend like?',['What does your friend like'],'your friend = he / she → does',0],
-['gap','new','','___ your sister like music?',['Does'],'your sister = she → Does',0],
-['fix','games 6.12','','My parents is at work.',['My parents are at work'],'parents = they → are',0],
-['gap','new','','My friends ___ at school now.',['are'],'friends = they → are',0],
-['fix','games 6.12','What is your teacher like?','She likes strict but fair.',['She is strict but fair',"She's strict but fair"],'What is she like? = character → is + adjective',0],
-['gap','new','What is your best friend like?','He ___ kind and funny.',['is'],'character → is + adjective',0],
+['fix',24,'','What do your friend like?',['What does your friend like'],'your friend = he / she → does',0],
+['gap',24,'','___ your sister like music?',['Does'],'your sister = she → Does',0],
+['fix',24,'','My parents is at work.',['My parents are at work'],'parents = they → are',0],
+['gap',24,'','My friends ___ at school now.',['are'],'friends = they → are',0],
+['fix',24,'What is your teacher like?','She likes strict but fair.',['She is strict but fair',"She's strict but fair"],'What is she like? = character → is + adjective',0],
+['gap',24,'What is your best friend like?','He ___ kind and funny.',['is'],'character → is + adjective',0],
 // collocations
-['ru','games 6.12','','утром',['in the morning'],'in … morning: one small word is missing in the middle',0],
-['ru','games 6.12','','вечером в пятницу',['on Friday evening','in the evening on Friday'],'Friday with a capital F',1],
-['fix','games 6.12','','Oleg plays on guitar.',['Oleg plays the guitar','Oleg plays guitar'],'play the guitar (no on)',0],
-['ru','lesson 23','','играть на гитаре',['play the guitar','to play the guitar','play guitar','to play guitar'],'play the guitar (no on)',0],
-['fix','games 6.12','','My sister loves swim.',['My sister loves swimming'],'love + -ing',0],
-['ru','lesson 23','','Я люблю гулять (выходить из дома).',['I like going out','I like to go out','I love going out','I love to go out'],'go out = гулять, выходить из дома; like + -ing',1],
+['ru',24,'','утром',['in the morning'],'in … morning: one small word is missing in the middle',0],
+['ru',24,'','вечером в пятницу',['on Friday evening','in the evening on Friday'],'Friday with a capital F',1],
+['fix',24,'','Oleg plays on guitar.',['Oleg plays the guitar','Oleg plays guitar'],'play the guitar (no on)',0],
+['ru',24,'','играть на гитаре',['play the guitar','to play the guitar','play guitar','to play guitar'],'play the guitar (no on)',0],
+['fix',24,'','My sister loves swim.',['My sister loves swimming'],'love + -ing',0],
+['ru',24,'','Я люблю гулять (выходить из дома).',['I like going out','I like to go out','I love going out','I love to go out'],'go out = гулять, выходить из дома; like + -ing',1],
 // spelling: capital letters
-['fix','games 6.12','','Oleg goes shopping on sunday.',['Oleg goes shopping on Sunday'],'Days of the week: capital letter',1],
-['ru','games 6.12','','в субботу',['on Saturday'],'on + day, capital letter',1],
-['fix','lesson 24','','i watch films in english.',['I watch films in English'],'I and English: always capital letters',1],
+['fix',24,'','Oleg goes shopping on sunday.',['Oleg goes shopping on Sunday'],'Days of the week: capital letter',1],
+['ru',24,'','в субботу',['on Saturday'],'on + day, capital letter',1],
+['fix',24,'','i watch films in english.',['I watch films in English'],'I and English: always capital letters',1],
 // lesson 24 notes
-['ru','lesson 24','','фильмы на английском',['films in English'],'in English (not on), capital E',1],
-['fix','lesson 24','','I watch videos in YouTube.',['I watch videos on YouTube'],'on YouTube, on Instagram, on TV',0],
-['ru','lesson 24','','Это напоминает мне о нашей жизни сегодня.',['It reminds me of our life today','This reminds me of our life today'],'remind sb of sth; life (жизнь), not live',0],
-['ru','lesson 24','','Напомни мне позвонить маме.',['Remind me to call my mum','Remind me to call my mom','Remind me to call mum','Remind me to call my mother','Please remind me to call my mum'],'remind sb to do sth',0],
-['ru','lesson 24','','принимать участие в соревновании',['take part in a competition','to take part in a competition','take part in the competition','to take part in the competition'],'take p… in a c…',0],
-['ru','lesson 24','','Я участвую в спортивном соревновании.',['I take part in a sports competition','I take part in a sport competition'],'take part in + Present Simple',1],
-['ru','lesson 24','','наша футбольная команда',['our football team'],'football t…',0],
-['ru','lesson 24','','родственники',['relatives'],'r… (plural)',0],
-['ru','lesson 24','','кислый',['sour'],'s… (4 letters)',0],
-['ru','lesson 24','','мандарины',['tangerines'],'t… (plural)',0],
-['ru','lesson 24','','цель',['aim','goal','an aim','a goal'],'a… (3 letters)',0],
-['ru','lesson 24','','Что значит это слово?',['What is the meaning of this word','What does this word mean'],'the m… of this word',0],
-['ru','lesson 24','','Он не против мыть посуду.',["He doesn't mind washing the dishes",'He does not mind washing the dishes'],"don't mind + -ing",0],
-['fix','lesson 24','','I don\'t mind to help you.',["I don't mind helping you"],"mind + -ing",1],
-['gap','lesson 24','','I want ___ (learn) Spanish.',['to learn'],'want + to',0],
-['gap','lesson 24','','He enjoys ___ (play) chess.',['playing'],'enjoy + -ing',0],
-['gap','lesson 24','','I would like ___ (visit) London.',['to visit'],'would like + to',0]
+['ru',24,'','фильмы на английском',['films in English'],'in English (not on), capital E',1],
+['fix',24,'','I watch videos in YouTube.',['I watch videos on YouTube'],'on YouTube, on Instagram, on TV',0],
+['ru',24,'','Это напоминает мне о нашей жизни сегодня.',['It reminds me of our life today','This reminds me of our life today'],'remind sb of sth; life (жизнь), not live',0],
+['ru',24,'','Напомни мне позвонить маме.',['Remind me to call my mum','Remind me to call my mom','Remind me to call mum','Remind me to call my mother','Please remind me to call my mum'],'remind sb to do sth',0],
+['ru',24,'','принимать участие в соревновании',['take part in a competition','to take part in a competition','take part in the competition','to take part in the competition'],'take p… in a c…',0],
+['ru',24,'','Я участвую в спортивном соревновании.',['I take part in a sports competition','I take part in a sport competition'],'take part in + Present Simple',1],
+['ru',24,'','наша футбольная команда',['our football team'],'football t…',0],
+['ru',24,'','родственники',['relatives'],'r… (plural)',0],
+['ru',24,'','кислый',['sour'],'s… (4 letters)',0],
+['ru',24,'','мандарины',['tangerines'],'t… (plural)',0],
+['ru',24,'','цель',['aim','goal','an aim','a goal'],'a… (3 letters)',0],
+['ru',24,'','Что значит это слово?',['What is the meaning of this word','What does this word mean'],'the m… of this word',0],
+['ru',24,'','Он не против мыть посуду.',["He doesn't mind washing the dishes",'He does not mind washing the dishes'],"don't mind + -ing",0],
+['fix',24,'','I don\'t mind to help you.',["I don't mind helping you"],"mind + -ing",1],
+['gap',24,'','I want ___ (learn) Spanish.',['to learn'],'want + to',0],
+['gap',24,'','He enjoys ___ (play) chess.',['playing'],'enjoy + -ing',0],
+['gap',24,'','I would like ___ (visit) London.',['to visit'],'would like + to',0]
 ];
 const MM_N=10;
 let mm={list:[],i:0,ok:0,checked:false,back:{}};
@@ -2815,18 +2816,25 @@ function mmKey(x){return x[0]+':'+x[3];}
 function mmNorm(s,cs){s=String(s).replace(/[’‘`]/g,"'").replace(/[–—]/g,'-').replace(/[.!?,]+\s*$/,'').replace(/\s+/g,' ').trim();
   if(!cs)return s.toLowerCase();return s.charAt(0).toLowerCase()+s.slice(1);}
 /* Order (Kate 08.12): bucket 1 = not solved yet (new, or wrong last time); bucket 2 = solved, but had mistakes before
-   (leaves it after one more right answer in a later round); bucket 3 = learnt. Round = half from 1 + half from 2
-   (the other fills a gap); when 1 and 2 are empty, learnt items repeat, the ones not seen for the longest first. */
+   (leaves it after one more right answer in a later round); bucket 3 = learnt.
+   Round of 10 = 5 fresh (latest lesson, half bucket 1 + half bucket 2) + 3 older lessons not learnt yet (same split)
+   + 2 review (learnt items, not seen for the longest first). A part that is short is filled from the others. */
+const MM_MIX=[5,3,2];
 function mmSt(x){GZ.mm=GZ.mm||{};return GZ.mm[mmKey(x)]||{s:1,t:0};}
 function mmSet(x,good){GZ.mm=GZ.mm||{};const o=mmSt(x),k=mmKey(x);let s;
   if(!good)s=1;else if(o.s===1)s=o.w?2:3;else s=3;
   GZ.mm[k]={s:s,t:Date.now(),w:o.w||!good?1:0};gzSave();}
+function mmHalf(arr){ // bucket 1 and 2 alternate, so any slice is about half / half
+  const a=shuf(arr.filter(function(x){return mmSt(x).s===1;})),b=shuf(arr.filter(function(x){return mmSt(x).s===2;})),o=[];
+  while(a.length||b.length){if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o;}
 function mmStart(){
-  const b=[1,2,3].map(function(n){return shuf(MM.filter(function(x){return mmSt(x).s===n;}));});
-  b[2].sort(function(p,q){return mmSt(p).t-mmSt(q).t;});
-  let n1=Math.min(b[0].length,Math.ceil(MM_N/2)),n2=Math.min(b[1].length,MM_N-n1);n1=Math.min(b[0].length,MM_N-n2);
-  let list=b[0].slice(0,n1).concat(b[1].slice(0,n2));
-  if(list.length<MM_N)list=list.concat(b[2].slice(0,MM_N-list.length));
+  const last=Math.max.apply(null,MM.map(function(x){return x[1];}));
+  const fresh=mmHalf(MM.filter(function(x){return x[1]===last;})),
+        old=mmHalf(MM.filter(function(x){return x[1]!==last;})),
+        rev=shuf(MM.filter(function(x){return mmSt(x).s===3;})).sort(function(p,q){return mmSt(p).t-mmSt(q).t;});
+  const parts=[fresh,old,rev];let list=[];
+  parts.forEach(function(P,i){list=list.concat(P.splice(0,MM_MIX[i]));});
+  const rest=fresh.concat(old,rev);while(list.length<MM_N&&rest.length)list.push(rest.shift());
   mm={list:shuf(list),i:0,ok:0,checked:false,back:{}};mmRender();
 }
 function mmRender(){
@@ -3075,7 +3083,7 @@ FX.push(
 const GOAL_POINTS=10;
 const GOAL_MINUTES=0;
 const PLAY_TABS=['mm','bird','runner','snake','house','blitz','fix','algo','t2','vf','speak'];
-const GNAME={mm:'My mistakes',bird:'Flying bird',runner:'Sky jump',snake:'Snake',house:'The house',blitz:'Blitz',fix:'Fix it',algo:'Think',t2:'Task 2 · writing',vf:'Verb form',speak:'Task 2 · speaking'};
+const GNAME={mm:'Fix & learn',bird:'Flying bird',runner:'Sky jump',snake:'Snake',house:'The house',blitz:'Blitz',fix:'Fix it',algo:'Think',t2:'Task 2 · writing',vf:'Verb form',speak:'Task 2 · speaking'};
 const WDAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 function dKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 let GZ={days:{},skin:{bird:'',run:''}};
