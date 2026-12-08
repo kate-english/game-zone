@@ -1865,6 +1865,11 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 .sj-combo{color:#F26D5B;font-weight:800}
 .sj-card .jm-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .sj-card #sjIn{min-width:180px;flex:1;max-width:280px;font-size:1.1rem}
+.pf-card{border:2px solid #E9D8B4;border-radius:16px;padding:12px 14px;margin-top:10px;background:#fffaf2}
+.pf-who{display:flex;align-items:center;gap:10px;margin-bottom:6px}.pf-who b{font-family:'Jost',sans-serif;font-size:1.2rem}.pf-who small{color:var(--muted)}
+.pf-av{font-size:2rem}.pf-rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.pf-row{display:flex;gap:6px;align-items:baseline;font-size:.92rem;line-height:1.3}.pf-ic{width:1.3em;flex:none}.pf-l{color:var(--muted);font-size:.78rem;min-width:62px;flex:none}.pf-v{font-weight:700}
+@media(max-width:560px){.pf-rows{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-theme="lagoon">
@@ -1960,6 +1965,10 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
   </div>
 </div>
 
+<div class="tab-panel" id="tab-pref">
+  <div class="section-header"><div class="section-icon">🏡</div><div class="section-title"><h2>Likes &amp; plans</h2><p>The people from the house: what they like, want and plan. Answer with to or -ing.</p></div></div>
+  <div class="task-card"><div id="pfBox"></div></div>
+</div>
 <div class="tab-panel" id="tab-house">
   <div class="section-header"><div class="section-icon">🏠</div><div class="section-title"><h2>The house</h2><p>Who lives here? What do they do?</p></div></div>
   <div class="task-card">
@@ -2115,7 +2124,7 @@ const TABS=['mm','bird','runner','snake','house','blitz','fix','algo','rules'];
 function showTab(id){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nav-pill').forEach(function(p){p.classList.remove('active');});$('tab-'+id).classList.add('active');const np=document.querySelector('.nav-pill[data-tab="'+id+'"]');if(np)np.classList.add('active');window.scrollTo(0,0);}
 let total=0;try{total=parseInt(localStorage.getItem('gym-naumov-total')||'0',10)||0;}catch(e){}
 function addScore(){total++;try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}gzPoint();if(window.lvlCheck)lvlCheck();}
-const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','verb + -ing'],['t2','Task 2 questions']];
+const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['t2','Task 2 questions']];
 const topic={bird:'all',runner:'all',fix:'all'};
 function chips(game){
   $('chips'+game[0].toUpperCase()+game.slice(1)).innerHTML=TOP.map(function(t){return '<button type="button" class="chip-btn'+(topic[game]===t[0]?' on':'')+'" onclick="setTopic(\''+game+'\',\''+t[0]+'\')">'+esc(t[1])+'</button>';}).join('');
@@ -2139,7 +2148,7 @@ const BF={W:640,H:360,R:13,BX:120,WW:110,GH:50,bird:{y:180,vy:0},wall:null,run:f
 function bfFull(s,w){return s.replace('___',w);}
 function bfStart(){
   clearInterval(BF.tm);clearTimeout(BF.nt);
-  BF.items=shuf(bfBank()).slice(0,BF.N);BF.N=BF.items.length;BF.i=0;BF.first=0;BF.miss=[];BF.run=true;BF.paused=false;BF.over=false;
+  BF.items=gzPick('bird',bfBank(),BF.N,function(x){return x[0];});BF.N=BF.items.length;BF.i=0;BF.first=0;BF.miss=[];BF.run=true;BF.paused=false;BF.over=false;
   $('bfPauseBtn').textContent='Pause';
   bfRound();
   BF.tm=setInterval(bfTick,20);
@@ -2260,7 +2269,7 @@ const JMS=[
 ['Short answers','Do you like pizza? – Yes, I ___.',['do']],['Short answers','Does she work here? – No, she ___.',['doesnt','does not']],['Short answers','Are they at school? – Yes, they ___.',['are']],['Short answers','Is he tired? – No, he ___.',['isnt','is not']],
 ['Simple vs Continuous','Look! The dog ___ (run) in the garden.',['is running']],['Simple vs Continuous','My mother usually ___ (sit) at home.',['sits']],['Simple vs Continuous','They ___ (play) football at the moment.',['are playing']],['Simple vs Continuous','My father ___ (work) now.',['is working']],
 ['Frequency words','She is ___ late for lessons. (100 %)',['always']],['Frequency words','I ___ eat breakfast at school. (0 %)',['never']],['Frequency words','We ___ meet at the weekend, but not every weekend.',['sometimes']],
-['verb + -ing','I enjoy ___ (play) computer games.',['playing']],['verb + -ing','She hates ___ (get) up early.',['getting']],['verb + -ing','He likes ___ (swim).',['swimming']],['verb + -ing','Do you like ___ (go) to the cinema?',['going']],
+['verb + -ing','I enjoy ___ (play) computer games.',['playing']],['verb + -ing','She hates ___ (get) up early.',['getting','to get']],['verb + -ing','He likes ___ (swim).',['swimming','to swim']],['verb + -ing','Do you like ___ (go) to the cinema?',['going','to go']],
 ['Task 2','What ___ your best friend like? He is kind.',['is']],['Task 2','What ___ your friend like? He likes football.',['does']],['Task 2','What does she look ___? She is tall.',['like']]
 ];
 const JT={'be':'to be','thereis':'there is / are','ps':'Present Simple','q':'Questions','short':'Short answers','psc':'Simple vs Continuous','freq':'Frequency words','ing':'verb + -ing','t2':'Task 2'};
@@ -2535,9 +2544,9 @@ function blNorm(x){
      .replace(/ i am not /g," i'm not ").replace(/ (he|she|it)'s not /g," $1 isn't ").replace(/ (we|they|you)'re not /g," $1 aren't ");
   return x.trim();
 }
-function blStart(){bl={i:0,ok:0,done:false,list:shuf(BL).slice(0,10)};blRender();}
+function blStart(){bl={i:0,ok:0,done:false,list:gzPick('blitz',BL,10,function(q){return q[0];})};blRender();}
 function blRender(){
-  if(!bl.list||!bl.list.length)bl={i:0,ok:0,done:false,list:shuf(BL).slice(0,10)};
+  if(!bl.list||!bl.list.length)bl={i:0,ok:0,done:false,list:gzPick('blitz',BL,10,function(q){return q[0];})};
   if(bl.i>=bl.list.length){
     $('blBox').innerHTML='<div class="feedback show ok">Blitz done: '+bl.ok+' of '+bl.list.length+'.</div><div class="btn-row"><button type="button" class="reset-btn" onclick="blStart()">↺ Again</button></div>';
     return;
@@ -2606,7 +2615,7 @@ const CH=[
 ];
 
 /* ═══ APP SHELL ═══ */
-const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','Like / love / hate + -ing','I like swimming.'],['t2','📞','Task 2 questions','What is he like?']];
+const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['t2','📞','Task 2 questions','What is he like?']];
 const SVG={
 speak:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#eaf2fb"/><circle cx="60" cy="60" r="38" fill="none" stroke="#dde3ea" stroke-width="9"/><path d="M60 22a38 38 0 0 1 36 50" fill="none" stroke="#3aa655" stroke-width="9" stroke-linecap="round"/><text x="60" y="70" font-family="Jost,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#132430">40</text><text x="150" y="58" font-size="38" text-anchor="middle">🎙</text><text x="150" y="94" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#F26D5B">Think · Speak</text></svg>',
 t2:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff6d6"/><rect x="18" y="22" width="92" height="40" rx="14" fill="#2E6FB0"/><path d="M40 62l-6 14 18-14z" fill="#2E6FB0"/><text x="64" y="47" font-family="Jost,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#fff">Do you…?</text><rect x="86" y="62" width="100" height="40" rx="14" fill="#3aa655"/><path d="M160 102l8 12-20-12z" fill="#3aa655"/><text x="136" y="87" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#fff">Yes, I do. I…</text><text x="168" y="40" font-size="26">📞</text></svg>',
@@ -2614,6 +2623,7 @@ vf:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#f4f9fd"/><g
 bird:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#cfe9f7"/><circle cx="40" cy="22" r="10" fill="#fff" opacity=".8"/><circle cx="52" cy="25" r="8" fill="#fff" opacity=".8"/><rect y="108" width="200" height="12" fill="#bfe3a8"/><g fill="#2E6FB0" stroke="#132430" stroke-width="1.5"><rect x="128" y="-2" width="44" height="30"/><rect x="128" y="52" width="44" height="22"/><rect x="128" y="98" width="44" height="24"/></g><rect x="128" y="28" width="44" height="24" fill="#FFC24B" opacity=".45"/><rect x="128" y="74" width="44" height="24" fill="#FFC24B" opacity=".45"/><text x="150" y="44" font-family="Jost,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#132430">works</text><text x="150" y="90" font-family="Jost,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#132430">work</text><circle cx="50" cy="62" r="11" fill="#FFC24B" stroke="#132430" stroke-width="1.5"/><path d="M60 59l9 3-9 3z" fill="#F26D5B"/><circle cx="54" cy="58" r="2" fill="#132430"/></svg>',
 runner:'<svg viewBox="0 0 200 120"><defs><linearGradient id="sjg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4f9a"/><stop offset="1" stop-color="#bfe3f2"/></linearGradient></defs><rect width="200" height="120" fill="url(#sjg)"/><g fill="#fff"><circle cx="30" cy="14" r="1.5"/><circle cx="160" cy="10" r="1.5"/><circle cx="120" cy="24" r="1"/></g><rect x="20" y="100" width="44" height="8" rx="4" fill="#3aa655"/><rect x="90" y="74" width="44" height="8" rx="4" fill="#2E6FB0"/><rect x="40" y="48" width="44" height="8" rx="4" fill="#F26D5B"/><rect x="120" y="22" width="44" height="8" rx="4" fill="#FFC24B"/><text x="112" y="70" font-size="20" text-anchor="middle">🐸</text><path d="M70 96 Q90 60 106 72" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="4 3"/><rect x="138" y="88" width="52" height="20" rx="10" fill="rgba(19,36,48,.75)"/><text x="164" y="102" font-family="Jost,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#fff">⬆ 35 m</text></svg>',
 snake:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#f4f9fd"/><g fill="#e8f1f8"><rect x="0" y="0" width="20" height="20"/><rect x="40" y="0" width="20" height="20"/><rect x="80" y="0" width="20" height="20"/><rect x="120" y="0" width="20" height="20"/><rect x="160" y="0" width="20" height="20"/><rect x="20" y="20" width="20" height="20"/><rect x="60" y="20" width="20" height="20"/><rect x="100" y="20" width="20" height="20"/><rect x="140" y="20" width="20" height="20"/><rect x="180" y="20" width="20" height="20"/></g><rect x="20" y="62" width="22" height="22" rx="7" fill="#2b86cc"/><rect x="42" y="62" width="22" height="22" rx="7" fill="#1568B0"/><rect x="64" y="62" width="22" height="22" rx="8" fill="#0F2233"/><circle cx="80" cy="69" r="2.5" fill="#fff"/><circle cx="80" cy="78" r="2.5" fill="#fff"/><g fill="#FFC24B" stroke="#0F2233" stroke-width="1.2"><rect x="124" y="58" width="40" height="22" rx="7"/><rect x="132" y="12" width="40" height="22" rx="7"/><rect x="104" y="96" width="40" height="20" rx="7"/></g><g font-family="Manrope,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#0F2233"><text x="144" y="73">she</text><text x="152" y="27">they</text><text x="124" y="110">we</text></g></svg>',
+pref:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fdf3ea"/><rect x="16" y="14" width="168" height="92" rx="12" fill="#fff" stroke="#E9D8B4" stroke-width="3"/><text x="40" y="46" font-size="24" text-anchor="middle">👩‍🎓</text><g font-family="Jost,sans-serif" font-weight="800" font-size="11" fill="#132430"><text x="66" y="36">❤️ paint</text><text x="66" y="54">🎯 buy a bike</text><text x="66" y="72">📅 go to the cinema</text></g><text x="100" y="96" font-family="Jost,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#F26D5B">loves painting · wants to buy</text></svg>',
 house:'<svg viewBox="0 0 200 120"><polygon points="100,4 188,40 12,40" fill="#B5533C"/><rect x="18" y="40" width="164" height="70" fill="#E9D8B4" stroke="#8d6e4a" stroke-width="3"/><g stroke="#fff" stroke-width="3"><rect x="30" y="48" width="44" height="26" fill="#CFE8FA"/><rect x="78" y="48" width="44" height="26" fill="#FFF1B8"/><rect x="126" y="48" width="44" height="26" fill="#2B3A55"/><rect x="30" y="78" width="44" height="26" fill="#DDF4E6"/><rect x="78" y="78" width="44" height="26" fill="#CFE8FA"/><rect x="126" y="78" width="44" height="26" fill="#FFF1B8"/></g><g font-size="16" text-anchor="middle"><text x="52" y="68">🚌</text><text x="100" y="68">📖</text><text x="148" y="68">😴</text><text x="52" y="98">🍳</text><text x="100" y="98">🎨</text><text x="148" y="98">⚽</text></g></svg>',
 blitz:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#eef6fb"/><text x="100" y="34" font-family="Jost,sans-serif" font-weight="800" font-size="15" text-anchor="middle" fill="#132430">Do you like pizza?</text><rect x="26" y="52" width="66" height="30" rx="12" fill="#fff" stroke="#2E6FB0" stroke-width="2"/><rect x="108" y="52" width="66" height="30" rx="12" fill="#fff" stroke="#2E6FB0" stroke-width="2"/><g font-family="Jost,sans-serif" font-weight="800" font-size="14" text-anchor="middle" fill="#2E6FB0"><text x="59" y="72">Yes</text><text x="141" y="72">No</text></g><text x="100" y="106" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#132430">Yes, I do. ⚡</text></svg>',
 fix:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff"/><text x="100" y="36" font-family="Manrope,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#b3261e" text-decoration="line-through">He don\'t like cold weather.</text><rect x="18" y="52" width="164" height="26" rx="8" fill="#fff" stroke="#2E6FB0" stroke-width="2"/><text x="28" y="70" font-family="Manrope,sans-serif" font-weight="700" font-size="12" fill="#132430">He doesn\'t like cold weather.</text><rect x="62" y="90" width="76" height="22" rx="11" fill="#2E6FB0"/><text x="100" y="105" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#fff">Check ✓</text></svg>',
@@ -2625,6 +2635,7 @@ const GAMES=[
 {id:'bird',name:'Flying bird',ic:'🐦',desc:'Fly through the right word',topics:null,filter:true},
 {id:'runner',name:'Sky jump',ic:'🚀',desc:'Open the brackets and jump higher',topics:null,filter:true},
 {id:'snake',name:'Snake',ic:'🐍',desc:'Eat the pronoun, then the verb',topics:['ps']},
+{id:'pref',name:'Likes & plans',ic:'🏡',desc:'The house people: likes, wants, plans. Listen and answer with to or -ing',topics:['ing']},
 {id:'house',name:'The house',ic:'🏠',desc:'Listen to the question, look at the house, answer',topics:['ps','psc','freq']},
 {id:'blitz',name:'Blitz',ic:'⚡',desc:'Say a short answer, then type it',topics:['short','q','be']},
 {id:'fix',name:'Fix it',ic:'✎',desc:'Type the correct sentence',topics:null,filter:true},
@@ -2658,6 +2669,7 @@ function appBack(){
   $('backBtn').style.visibility=prev==='home'?'hidden':'visible';
 }
 function appStopAll(){
+  try{if(APP.cur==='pref')speechSynthesis.cancel();}catch(e){}
   try{if(window.SP&&SP.running&&SP.running()){if(APP.cur==='speak')return;SP.stopRound();}}catch(e){}
   try{clearInterval(BF.tm);clearTimeout(BF.nt);BF.run=false;clearInterval(JM.tm);JM.mode='idle';clearInterval(SK.timer);SK.running=false;hsStop();window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}
 }
@@ -2705,6 +2717,7 @@ function appPlay(id,t){
   else if(id==='mm'){mmStart();}
   else if(id==='snake'){skAgain();}
   else if(id==='house'){hsAsk();}
+  else if(id==='pref'){pfStart();}
   else if(id==='blitz'){blStart();}
   else if(id==='t2'){t2Start();}
   else if(id==='vf'){vfStart();}
@@ -2718,7 +2731,7 @@ const FX=[
 ['ps','I usually meet with my friends at the weekend.',['I usually meet my friends at the weekend'],'meet: no with'],
 ['psc','My mother cooking dinner now.',['My mother is cooking dinner now',"My mother's cooking dinner now"],'am / is / are + -ing'],
 ['ps','Usually sitting at home.',['I usually sit at home','She usually sits at home','He usually sits at home','We usually sit at home','They usually sit at home'],'a subject and a verb; routine → Present Simple'],
-['ing',"I don't like go to the cinema.",["I don't like going to the cinema"],'like + -ing'],
+['ing',"I don't like go to the cinema.",["I don't like going to the cinema","I don't like to go to the cinema"],'like + -ing (or to)'],
 ['ps','They are take a lot of time.',['They take a lot of time'],'no am / is / are before a simple verb'],
 ['ps','She drive her patients to the hospital.',['She drives her patients to the hospital'],'she → -s'],
 ['ps',"He don't like cold weather.",["He doesn't like cold weather"],"he → doesn't"],
@@ -2739,7 +2752,7 @@ const FX=[
 let fx={list:[],i:0,ok:0,checked:false,hint:false};
 function fxStart(){
   const src=FX.filter(function(x){return topic.fix==='all'||x[0]===topic.fix;});
-  fx={list:shuf(src).slice(0,8),i:0,ok:0,checked:false,hint:false};fxRender();
+  fx={list:gzPick('fix',src,8,function(x){return x[1];}),i:0,ok:0,checked:false,hint:false};fxRender();
 }
 function fxRender(){
   const box=$('fixBox');
@@ -2785,7 +2798,7 @@ const MM=[
 ['ru',24,'','вечером в пятницу',['on Friday evening','in the evening on Friday'],'Friday with a capital F',1],
 ['fix',24,'','Oleg plays on guitar.',['Oleg plays the guitar','Oleg plays guitar'],'play the guitar (no on)',0],
 ['ru',24,'','играть на гитаре',['play the guitar','to play the guitar','play guitar','to play guitar'],'play the guitar (no on)',0],
-['fix',24,'','My sister loves swim.',['My sister loves swimming'],'love + -ing',0],
+['fix',24,'','My sister loves swim.',['My sister loves swimming','My sister loves to swim'],'love + -ing (or to)',0],
 ['ru',24,'','Я люблю гулять (выходить из дома).',['I like going out','I like to go out','I love going out','I love to go out'],'go out = гулять, выходить из дома; like + -ing',1],
 // spelling: capital letters
 ['fix',24,'','Oleg goes shopping on sunday.',['Oleg goes shopping on Sunday'],'Days of the week: capital letter',1],
@@ -2879,7 +2892,7 @@ const AL=[
 ['He enjoy play computer games.',true,'routine','3',['He enjoys playing computer games.','He enjoys play computer games.','He is enjoying playing computer games.']]
 ];
 let al={list:[],i:0,ok:0,step:1,chain:[],locked:false};
-function alStart(){al={list:shuf(AL).slice(0,8),i:0,ok:0,step:1,chain:[],locked:false};alRender();}
+function alStart(){al={list:gzPick('algo',AL,8,function(x){return x[0];}),i:0,ok:0,step:1,chain:[],locked:false};alRender();}
 function alRender(){
   const box=$('algoBox');
   if(al.i>=al.list.length){box.innerHTML='<div class="feedback show ok">'+al.ok+' of '+al.list.length+' sentences fixed</div><div class="btn-row"><button type="button" class="check-btn" onclick="alStart()">New round</button></div>';return;}
@@ -3043,6 +3056,62 @@ function nowSentence(p,a){
   return p.n+' is '+ING[a]+' now.';
 }
 
+/* ═══ Likes & plans (The house · lesson 24, to or -ing) ═══
+   Each person: [base, -ing] for every pattern. help = [who, base, -ing]. Questions are made from these. */
+const PF_ICON={love:'❤️',enjoy:'😊',hate:'👎',mind:'🤷',want:'🎯',would:'✨',plan:'📅',learn:'📚',need:'❗',help:'🤝'};
+const PF_LAB={love:'love',enjoy:'enjoy',hate:'hate',mind:"not mind",want:'want',would:'would like',plan:'plan (Saturday)',learn:'learn',need:'need',help:'help'};
+const PF={
+'Anna':{she:1,love:['paint','painting'],enjoy:['dance','dancing'],hate:['get up early','getting up early'],mind:['wash the dishes','washing the dishes'],want:['buy a new bike','buying a new bike'],would:['visit Paris','visiting Paris'],plan:['go to the cinema','going to the cinema'],learn:['swim','swimming'],need:['study for her exams','studying for her exams'],help:['her mum','cook dinner','cooking dinner']},
+'Mr Brown':{she:0,love:['play football','playing football'],enjoy:['cook','cooking'],hate:['wait in traffic','waiting in traffic'],mind:['drive at night','driving at night'],want:['buy a new car','buying a new car'],would:['visit Scotland','visiting Scotland'],plan:['watch a football match','watching a football match'],learn:['play the guitar','playing the guitar'],need:['fix his car','fixing his car'],help:['his son','do his homework','doing his homework']},
+'Maria':{she:1,love:['read','reading'],enjoy:['do yoga','doing yoga'],hate:['wash the dishes','washing the dishes'],mind:['work at weekends','working at weekends'],want:['buy a new phone','buying a new phone'],would:['go to Italy','going to Italy'],plan:['go shopping','going shopping'],learn:['speak Spanish','speaking Spanish'],need:['prepare for her lessons','preparing for her lessons'],help:['her students','learn English','learning English']},
+'Tom':{she:0,love:['play computer games','playing computer games'],enjoy:['play football','playing football'],hate:['do homework','doing homework'],mind:['tidy his room','tidying his room'],want:['get a dog','getting a dog'],would:['visit London','visiting London'],plan:['meet his friends','meeting his friends'],learn:['ride a skateboard','riding a skateboard'],need:['study for his maths test','studying for his maths test'],help:['his dad','wash the car','washing the car']},
+'Mrs Lee':{she:1,love:['swim','swimming'],enjoy:['read books','reading books'],hate:['be late','being late'],mind:['work at night','working at night'],want:['have a holiday','having a holiday'],would:['visit Japan','visiting Japan'],plan:['call her sister','calling her sister'],learn:['cook Chinese food','cooking Chinese food'],need:['sleep more','sleeping more'],help:['her patients','feel better','feeling better']},
+'Oleg':{she:0,love:['play the guitar','playing the guitar'],enjoy:['cook','cooking'],hate:['get up early','getting up early'],mind:['wash the dishes','washing the dishes'],want:['open a café','opening a café'],would:['travel to Spain','travelling to Spain'],plan:['make a big cake','making a big cake'],learn:['bake bread','baking bread'],need:['buy new knives','buying new knives'],help:['his friend','cook for a party','cooking for a party']}
+};
+const PF_RULE={love:'love + -ing (or to)',enjoy:'enjoy + -ing',hate:'hate + -ing (or to)',mind:"mind + -ing",want:'want + to',would:'would like + to',plan:'be planning + to',learn:'learn + to',need:'need + to',help:'help sb do (or help sb to do)'};
+function pfQ(n,k){
+  const p=PF[n],P=p.she?'She':'He',x=p[k];let q,model,keys;
+  const ing=x[1],b=x[0];
+  if(k==='love'||k==='enjoy'||k==='hate'){const v={love:'loves',enjoy:'enjoys',hate:'hates'}[k];
+    q='What does '+n+' '+k+' doing?';model=n+' '+v+' '+ing+'.';keys=[v+' '+ing];if(k!=='enjoy')keys.push(v+' to '+b);}
+  else if(k==='mind'){q='Does '+n+' mind '+ing+'?';model="No, "+P.toLowerCase()+" doesn't. "+P+" doesn't mind "+ing+'.';keys=["doesn't mind "+ing,'does not mind '+ing];}
+  else if(k==='want'){q='What does '+n+' want to do?';model=n+' wants to '+b+'.';keys=['wants to '+b];}
+  else if(k==='would'){q='What would '+n+' like to do?';model=n+' would like to '+b+'.';keys=['would like to '+b,"'d like to "+b];}
+  else if(k==='plan'){q='What is '+n+' planning to do on Saturday?';model=n+' is planning to '+b+' on Saturday.';keys=['is planning to '+b];}
+  else if(k==='learn'){q='What is '+n+' learning to do?';model=n+' is learning to '+b+'.';keys=['is learning to '+b];}
+  else if(k==='need'){q='What does '+n+' need to do?';model=n+' needs to '+b+'.';keys=['needs to '+b];}
+  else{q='What does '+n+' help '+x[0]+' do?';model=n+' helps '+x[0]+' '+x[1]+'.';const o=x[0],pr=/^her |^his /.test(o)?[o]:[o];
+    keys=[];pr.concat([/students|patients/.test(o)?'them':(/mum|sister/.test(o)?'her':'him')]).forEach(function(w){keys.push('helps '+w+' '+x[1]);keys.push('helps '+w+' to '+x[1]);});}
+  return {n:n,k:k,q:q,model:model,keys:keys};
+}
+function pfAll(){const o=[];Object.keys(PF).forEach(function(n){Object.keys(PF_ICON).forEach(function(k){o.push(pfQ(n,k));});});return o;}
+let pf={list:[],i:0,ok:0,done:false};
+function pfStart(){pf={list:gzPick('pref',pfAll(),10,function(x){return x.q;}),i:0,ok:0,done:false};pfAsk();}
+function pfCard(n){
+  const p=PF[n],pp=PP.filter(function(x){return x.n===n;})[0]||{av:'🙂',j:''};
+  return '<div class="pf-card"><div class="pf-who"><span class="pf-av">'+pp.av+'</span><b>'+esc(n)+'</b><small>'+esc(pp.j)+'</small></div><div class="pf-rows">'+
+    Object.keys(PF_ICON).map(function(k){const x=p[k];return '<div class="pf-row"><span class="pf-ic">'+PF_ICON[k]+'</span><span class="pf-l">'+esc(PF_LAB[k])+'</span><span class="pf-v">'+esc(k==='help'?x[0]+' · '+x[1]:x[0])+'</span></div>';}).join('')+'</div></div>';
+}
+function pfAsk(){
+  const box=$('pfBox');
+  if(pf.i>=pf.list.length){box.innerHTML='<div class="feedback show ok">'+pf.ok+' of '+pf.list.length+' right</div><div class="btn-row"><button type="button" class="check-btn" onclick="pfStart()">New round</button></div>';return;}
+  const it=pf.list[pf.i];pf.done=false;
+  box.innerHTML='<div class="q-count">'+(pf.i+1)+' / '+pf.list.length+'</div><div class="task-question">🎧 <b>Listen to the question.</b> Look at the card. Say the answer, then type it.</div>'+
+    '<div class="btn-row"><button type="button" class="reset-btn" onclick="speak(pf.list[pf.i].q)">🔊 Listen again</button><button type="button" class="reset-btn" onclick="$(\'pfTxt\').style.display=\'block\'">📝 Show the question</button></div>'+
+    '<div id="pfTxt" class="bl-q" style="display:none;margin:6px 0">'+esc(it.q)+'</div>'+pfCard(it.n)+
+    '<input class="gap-input" id="pfIn" autocomplete="off" aria-label="your answer" style="width:100%;margin-top:10px"><div class="btn-row"><button type="button" class="check-btn" onclick="pfCheck()">Check</button></div><div id="pfFb"></div>';
+  $('pfIn').addEventListener('keydown',function(e){if(e.key==='Enter'){if(pf.done){pf.i++;pfAsk();}else pfCheck();}});
+  setTimeout(function(){speak(it.q);},300);
+}
+function pfNorm(s){return ' '+String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\bdoes not\b/g,"doesn't").replace(/(\w)'s (planning|learning)/g,'$1 is $2').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim()+' ';}
+function pfCheck(){
+  if(pf.done)return;const it=pf.list[pf.i],v=$('pfIn').value;if(!v.trim())return;pf.done=true;
+  const nv=pfNorm(v),good=it.keys.some(function(k){return nv.indexOf(pfNorm(k))>-1;});
+  gzItem('pref',it.q,good);gzAns('pref',it.q,v,good,it.model);if(good){pf.ok++;addScore();}else addMiss(it.q+' – '+v,it.model);
+  $('pfFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes! +1':'Not quite.')+'<br>Question: <b>'+esc(it.q)+'</b><br>Answer: <b>'+esc(it.model)+'</b><br><small>'+esc(PF_RULE[it.k])+'</small></div><div class="btn-row"><button type="button" class="check-btn" onclick="pf.i++;pfAsk()">Next →</button></div>';
+  speak(it.model);
+}
+
 /* ═══ extra items so each topic has a full round ═══ */
 CH.push(
 ['be','My brother ___ twelve.',['is','are'],0,'One person → is.'],['be','We ___ in the same class.',['are','is'],0,'we → are.'],['be','I ___ hungry now.',['am','is'],0,'I → am.'],['be','Your shoes ___ new.',['are','is'],0,'shoes (many) → are.'],['be','___ she your teacher?',['Is','Are'],0,'she → Is.'],['be','My parents ___ at work.',['are','is'],0,'parents (many) → are.'],
@@ -3062,7 +3131,7 @@ JMS.push(
 ['Short answers','Do they live here? – No, they ___.',['dont','do not']],['Short answers','Does he like tea? – Yes, he ___.',['does']],['Short answers','Is she a doctor? – Yes, she ___.',['is']],['Short answers','Are you ready? – Yes, we ___.',['are']],['Short answers','Do you like cats? – No, I ___.',['dont','do not']],
 ['Simple vs Continuous','I usually ___ (walk) to school.',['walk']],['Simple vs Continuous','She ___ (cook) dinner now.',['is cooking']],['Simple vs Continuous','Listen! He ___ (sing).',['is singing']],['Simple vs Continuous','We often ___ (visit) our grandma.',['visit']],['Simple vs Continuous','My brother ___ (sleep) at the moment.',['is sleeping']],
 ['Frequency words','I ___ brush my teeth in the morning. (100 %)',['always']],['Frequency words','He ___ drinks coffee. (0 %)',['never']],['Frequency words','We ___ play chess, but not often.',['sometimes']],['Frequency words','She is ___ happy. (most days)',['usually']],['Frequency words','They ___ go to school on Sunday. (0 %)',['never']],
-['verb + -ing','She loves ___ (dance).',['dancing']],['verb + -ing','I hate ___ (wait).',['waiting']],['verb + -ing','He enjoys ___ (read).',['reading']],['verb + -ing','We like ___ (travel).',['travelling','traveling']],['verb + -ing','Do you enjoy ___ (cook)?',['cooking']],
+['verb + -ing','She loves ___ (dance).',['dancing','to dance']],['verb + -ing','I hate ___ (wait).',['waiting','to wait']],['verb + -ing','He enjoys ___ (read).',['reading']],['verb + -ing','We like ___ (travel).',['travelling','traveling','to travel']],['verb + -ing','Do you enjoy ___ (cook)?',['cooking']],
 ['Task 2','What ___ he like? He is clever.',['is']],['Task 2','What ___ she like? She likes tennis.',['does']],['Task 2','What does your teacher look ___?',['like']],['Task 2','What are your friends ___? They are kind.',['like']],['Task 2','What ___ they like? They like pizza.',['do']]
 );
 FX.push(
@@ -3073,8 +3142,9 @@ FX.push(
 ['t2','What does she like? She is funny.',['What is she like? She is funny'],'character → What is she like?'],['t2','What is he look like? He is tall.',['What does he look like? He is tall'],'look like → does'],['t2','What is he like? He likes football.',['What does he like? He likes football'],'interests → What does he like?'],
 ['q','Where she works?',['Where does she work'],'question word + does + subject + verb'],['q','Do he like pizza?',['Does he like pizza'],'he → Does'],['q','What time you get up?',['What time do you get up'],'do + subject + verb'],['q','Does your parents live here?',['Do your parents live here'],'parents → Do'],
 ['psc','She usually is sitting at home.',['She usually sits at home'],'usually → Present Simple'],['psc','Look! He plays football now.',['Look! He is playing football now','He is playing football now'],'now → is + -ing'],['psc','I am going to school every day.',['I go to school every day'],'every day → Present Simple'],['psc','They are play now.',['They are playing now'],'am / is / are + -ing'],
-['ing','She enjoys to dance.',['She enjoys dancing'],'enjoy + -ing'],['ing','I hate get up early.',['I hate getting up early'],'hate + -ing'],['ing','He likes swim.',['He likes swimming'],'like + -ing'],['ing','We love play games.',['We love playing games'],'love + -ing']
+['ing','She enjoys to dance.',['She enjoys dancing'],'enjoy + -ing'],['ing','I hate get up early.',['I hate getting up early','I hate to get up early'],'hate + -ing (or to)'],['ing','He likes swim.',['He likes swimming','He likes to swim'],'like + -ing (or to)'],['ing','We love play games.',['We love playing games','We love to play games'],'love + -ing (or to)']
 );
+
 
 /* ═══════════ v2 · Daily goal, report, skins ═══════════
    Kate: change the goal here.
@@ -3082,8 +3152,8 @@ FX.push(
    GOAL_MINUTES – minutes in the games needed too (0 = no time goal)            */
 const GOAL_POINTS=10;
 const GOAL_MINUTES=0;
-const PLAY_TABS=['mm','bird','runner','snake','house','blitz','fix','algo','t2','vf','speak'];
-const GNAME={mm:'Fix & learn',bird:'Flying bird',runner:'Sky jump',snake:'Snake',house:'The house',blitz:'Blitz',fix:'Fix it',algo:'Think',t2:'Task 2 · writing',vf:'Verb form',speak:'Task 2 · speaking'};
+const PLAY_TABS=['mm','pref','bird','runner','snake','house','blitz','fix','algo','t2','vf','speak'];
+const GNAME={mm:'Fix & learn',pref:'Likes & plans',bird:'Flying bird',runner:'Sky jump',snake:'Snake',house:'The house',blitz:'Blitz',fix:'Fix it',algo:'Think',t2:'Task 2 · writing',vf:'Verb form',speak:'Task 2 · speaking'};
 const WDAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 function dKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 let GZ={days:{},skin:{bird:'',run:''}};
@@ -3114,6 +3184,7 @@ function gzSpeakConfirm(k,pend){
 
 /* ═══ For Kate: how much of each game's bank is used up ═══ */
 function gzItem(game,key,ok){
+  if(game!=='mm'&&game!=='speak')stSet(game,key,ok);
   GZ.items=GZ.items||{};GZ.last=GZ.last||{};
   const g=GZ.items[game]||(GZ.items[game]={});const e=g[key]||(g[key]=[0,0]);
   e[0]++;if(ok)e[1]++;GZ.last[game]=dKey();gzSave();
@@ -3121,7 +3192,7 @@ function gzItem(game,key,ok){
 function bankSize(game){
   if(game==='bird')return CH.filter(function(x){return x[2].every(function(o){return o.length<=11;});}).length;
   if(game==='runner')return sjBank.length===0?0:(function(){const o=topic.runner;topic.runner='all';const n=sjBank().length;topic.runner=o;return n;})();if(game==='snake')return SKR.length*2;if(game==='blitz')return BL.length;
-  if(game==='fix')return FX.length;if(game==='mm')return MM.length;if(game==='algo')return AL.length;if(game==='t2')return T2YN.length+T2WH.length;
+  if(game==='fix')return FX.length;if(game==='mm')return MM.length;if(game==='pref')return 60;if(game==='algo')return AL.length;if(game==='t2')return T2YN.length+T2WH.length;
   if(game==='vf')return VF.reduce(function(a,T){return a+T.lines.reduce(function(b,L){return b+L[2].length;},0);},0);
   return 0;
 }
@@ -3130,7 +3201,7 @@ function teachOpen(){appGo('teach');$('teachBox').innerHTML='<div class="task-ca
 function teachGo(){if($('teachPw').value!=='0211'){$('teachMsg').textContent='Wrong password.';return;}teachRender();}
 function teachRender(){
   const it=GZ.items||{},last=GZ.last||{};
-  const rows=['mm','bird','runner','snake','blitz','fix','algo','t2','vf','house','speak'].map(function(g){
+  const rows=['mm','pref','bird','runner','snake','blitz','fix','algo','t2','vf','house','speak'].map(function(g){
     const e=it[g]||{},keys=Object.keys(e),seen=keys.length,solved=keys.filter(function(k){return e[k][1]>0;}).length;
     let bank=bankSize(g),sv=solved,note='';
     if(g==='speak'){let c={done:[],cycle:1};try{c=JSON.parse(localStorage.getItem('tolik-task2-cycle')||'{"done":[],"cycle":1}');}catch(x){}bank=19;sv=c.done.length;note=c.cycle>1?'round '+c.cycle+' of the list':'';}
@@ -3217,7 +3288,7 @@ function repRender(){
   h+='<div class="rep-h">🔁 To remember</div>'+(ms.length?'<ul class="rep-list">'+ms.map(function(m){return '<li>'+(m[0]?'<span class="w">'+esc(m[0])+'</span> → ':'')+'<span class="r">'+esc(m[1])+'</span></li>';}).join('')+'</ul>':'<div class="hint">No mistakes today. 👍</div>');
   const lg=d.log||[];
   if(lg.length){
-    const order=['mm','t2','speak','blitz','house','vf','fix','algo','runner','bird','snake'];
+    const order=['mm','pref','t2','speak','blitz','house','vf','fix','algo','runner','bird','snake'];
     h+='<div class="rep-h">📝 All answers today</div>'+order.filter(function(g){return lg.some(function(x){return x[0]===g;});}).map(function(g){
       const xs=lg.filter(function(x){return x[0]===g;}),okn=xs.filter(function(x){return x[3];}).length;
       return '<details class="rep-det"><summary><b>'+esc(GNAME[g])+'</b> · '+okn+' / '+xs.length+' ✓</summary><ol class="rep-list">'+xs.map(function(x){
@@ -3414,8 +3485,8 @@ function t2Chips(){
 }
 function t2Start(){
   let src=t2.mode==='yn'?T2YN.map(function(x){return Object.assign({t:'yn'},x);}):t2.mode==='wh'?T2WH.map(function(x){return Object.assign({t:'wh'},x);}):
-    shuf(T2YN).slice(0,4).map(function(x){return Object.assign({t:'yn'},x);}).concat(shuf(T2WH).slice(0,4).map(function(x){return Object.assign({t:'wh'},x);}));
-  t2.list=shuf(src).slice(0,8);t2.i=0;t2.ok=0;t2.max=0;t2.step=1;t2.pol=null;t2.opts=[];t2.checked=false;t2Render();
+    gzPick('t2',T2YN,4,function(x){return x.q;}).map(function(x){return Object.assign({t:'yn'},x);}).concat(gzPick('t2',T2WH,4,function(x){return x.q;}).map(function(x){return Object.assign({t:'wh'},x);}));
+  t2.list=t2.mode?gzPick('t2',src,8,function(x){return x.q;}):shuf(src);t2.i=0;t2.ok=0;t2.max=0;t2.step=1;t2.pol=null;t2.opts=[];t2.checked=false;t2Render();
 }
 function t2Opts(it){
   const P=it.p,third=it.w==='3',I=P==='I';
@@ -3508,7 +3579,7 @@ const VF=[
  ['Right now she ___ to me on the phone.',['TALK'],[['is talking']]]]}
 ];
 let vf={order:[],n:0,checked:false,ok:0};
-function vfStart(){if(!vf.order.length||vf.n>=vf.order.length){vf.order=shuf(VF.map(function(_,i){return i;}));vf.n=0;}vf.checked=false;vfRender();}
+function vfStart(){if(!vf.order.length||vf.n>=vf.order.length){vf.order=shuf(VF.map(function(_,i){return i;})).sort(function(a,b){return (VF[b].L||0)-(VF[a].L||0);});vf.n=0;}vf.checked=false;vfRender();}
 function vfRender(){
   const T=VF[vf.order[vf.n]];let g=0,num=20;
   let h='<div class="hint">Read the text. Change the word on the right so that it fits the gap. Type the correct form.</div><div class="rep-h">'+esc(T.title)+'</div>';
@@ -3809,13 +3880,100 @@ const SJX=[
 ['Simple vs Continuous','Look! The dog ___ (run) after the cat.',['is running']],['Simple vs Continuous','I ___ (do) my homework now.',['am doing']],
 ['Simple vs Continuous','My friends ___ (play) football at the moment.',['are playing']],['Simple vs Continuous','Be quiet! The baby ___ (sleep).',['is sleeping']],
 ['verb + -ing','I enjoy ___ (listen) to music.',['listening']],['verb + -ing','He spends a lot of time ___ (play) games.',['playing']],
-['verb + -ing','They hate ___ (get) up early.',['getting']],['verb + -ing','My mum loves ___ (read).',['reading']],
+['verb + -ing','They hate ___ (get) up early.',['getting','to get']],['verb + -ing','My mum loves ___ (read).',['reading','to read']],
 ['verb + to','I want ___ (visit) Italy.',['to visit']],['verb + to','She needs ___ (buy) a new phone.',['to buy']],
 ['verb + to','We are learning ___ (cook).',['to cook']],['verb + to','Try ___ (speak) slowly.',['to speak']],
 ['to be','My best friend ___ (be) very funny.',['is']],['to be','You ___ (not / be) late.',["aren't",'are not']],
 ['to be','___ (your parents / be) at home now?',['are your parents']]
 ];
-const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to'],'t2':['Task 2']};
+/* ═══ Lesson 24 · to or -ing (added 08.12). LESSON tags drive the smart order: the latest lesson comes first. ═══ */
+const CH24=[
+['ing','I want ___ a new phone.',['to buy','buying','buy'],0,'want + to'],
+['ing','We need ___ harder.',['to work','working','works'],0,'need + to'],
+['ing','She is learning ___ the guitar.',['to play','playing','plays'],0,'learn + to'],
+['ing','I always try ___ my best.',['to do','doing','does'],0,'try + to'],
+['ing','I would like ___ Paris.',['to visit','visiting','visit'],0,'would like + to'],
+['ing',"He doesn't mind ___ the dishes.",['washing','to wash','wash'],0,'mind + -ing'],
+['ing','Do you mind ___ the window?',['opening','to open','open'],0,'mind + -ing'],
+['ing','They enjoy ___ films.',['watching','to watch','watch'],0,'enjoy + -ing'],
+['ing','My mum helps me ___ my room.',['clean','cleans','cleaning'],0,'help sb do (or help sb to do)'],
+['ing','Can you help me ___ this box?',['to carry','carrying','carries'],0,'help sb to do (or help sb do)'],
+['ing','We are planning ___ to the sea.',['to go','going','go'],0,'be planning + to'],
+['ing','I prefer ___ at home.',['staying','stays','stayed'],0,'prefer + -ing (or to)']
+];
+CH.push.apply(CH,CH24);
+const SJX24=[
+['to or -ing','I would like ___ (visit) London.',['to visit']],
+['to or -ing',"He doesn't mind ___ (wash) the dishes.",['washing']],
+['to or -ing','My mum helps me ___ (do) my homework.',['do','to do']],
+['to or -ing','We are planning ___ (go) to the sea.',['to go']],
+['to or -ing','I prefer ___ (watch) films at home.',['watching','to watch']],
+['to or -ing','She likes ___ (dance).',['dancing','to dance']],
+['to or -ing','Would you like ___ (try) this cake?',['to try']],
+['to or -ing','They need ___ (finish) the project.',['to finish']],
+['to or -ing','He enjoys ___ (ride) his bike.',['riding']],
+['to or -ing',"I don't mind ___ (wait).",['waiting']],
+['to or -ing','Can you help me ___ (carry) this bag?',['carry','to carry']],
+['to or -ing','I want ___ (learn) Spanish.',['to learn']]
+];
+SJX.push.apply(SJX,SJX24);
+const FX24=[
+['ing','I want learning English.',['I want to learn English'],'want + to'],
+['ing','He would like going to Italy.',['He would like to go to Italy',"He'd like to go to Italy"],'would like + to'],
+['ing',"She doesn't mind to cook.",["She doesn't mind cooking"],'mind + -ing'],
+['ing','We need buying a new laptop.',['We need to buy a new laptop'],'need + to'],
+['ing','My dad helps me fixing my bike.',['My dad helps me fix my bike','My dad helps me to fix my bike'],'help sb do / help sb to do'],
+['ing','I am planning visit my grandma.',['I am planning to visit my grandma',"I'm planning to visit my grandma"],'be planning + to'],
+['ing','They enjoy to swim in the sea.',['They enjoy swimming in the sea'],'enjoy + -ing'],
+['ing','Would you like playing chess?',['Would you like to play chess'],'would like + to']
+];
+FX.push.apply(FX,FX24);
+VF.push(
+{L:24,title:'My plans for the holidays',lines:[
+ ['I really want ___ my grandparents in Sochi.',['VISIT'],[['to visit']]],
+ ['My grandad enjoys ___ in the sea every morning.',['SWIM'],[['swimming']]],
+ ['My grandma would like ___ me how to make pies.',['TEACH'],[['to teach']]],
+ ["I don't mind ___ her in the kitchen.",['HELP'],[['helping']]],
+ ['I also need ___ for my exams.',['PREPARE'],[['to prepare']]]]},
+{L:24,title:'Tom and his camera',lines:[
+ ['Tom loves ___ photos of animals.',['TAKE'],[['taking','to take']]],
+ ['Now he is learning ___ videos.',['EDIT'],[['to edit']]],
+ ['His sister often helps him ___ good places for photos.',['FIND'],[['find','to find']]],
+ ['He prefers ___ outside, not at home.',['BE'],[['being','to be']]],
+ ['Next year he is planning ___ a photo club.',['JOIN'],[['to join']]]]}
+);
+
+/* ═══ Smart order for the games (Kate 08.12), like Fix & learn ═══
+   state per item: 1 = not solved yet · 2 = solved after a mistake (one more right answer in a later round → 3) · 3 = learnt.
+   Round = 50% latest lesson (not learnt) + 30% older lessons (not learnt) + 20% review of learnt items (longest unseen first).
+   Items with no lesson tag = before lesson 24. A short part is filled from the others. Task 2 speaking keeps its own order. */
+const LESSON={};
+function tagL(game,keys,n){keys.forEach(function(k){LESSON[game+'|'+k]=n;});}
+tagL('bird',CH24.map(function(x){return x[1];}),24);
+tagL('runner',SJX24.map(function(x){return x[1];}),24);
+tagL('fix',FX24.map(function(x){return x[1];}),24);
+function stOf(game,key){GZ.st=GZ.st||{};const g=GZ.st[game]||{};if(g[key])return g[key];
+  const e=((GZ.items||{})[game]||{})[key];if(!e)return {s:1,t:0,w:0};
+  return {s:e[1]===0?1:(e[0]>e[1]?2:3),t:0,w:e[0]>e[1]?1:0};}
+function stSet(game,key,ok){GZ.st=GZ.st||{};const o=stOf(game,key);let s;
+  if(!ok)s=1;else if(o.s===1)s=o.w?2:3;else s=3;
+  (GZ.st[game]=GZ.st[game]||{})[key]={s:s,t:Date.now(),w:(o.w||!ok)?1:0};}
+function gzPick(game,pool,n,kf){
+  if(pool.length<=n)return shuf(pool);
+  const L=function(x){return LESSON[game+'|'+kf(x)]||0;},S=function(x){return stOf(game,kf(x));};
+  const last=Math.max.apply(null,pool.map(L));
+  const half=function(arr){const a=shuf(arr.filter(function(x){return S(x).s===1;})),b=shuf(arr.filter(function(x){return S(x).s===2;})),o=[];
+    while(a.length||b.length){if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o;};
+  const notL=pool.filter(function(x){return S(x).s<3;});
+  const fresh=half(notL.filter(function(x){return L(x)===last;})),old=half(notL.filter(function(x){return L(x)!==last;})),
+        rev=shuf(pool.filter(function(x){return S(x).s===3;})).sort(function(p,q){return S(p).t-S(q).t;});
+  const want=[Math.round(n*.5),Math.round(n*.3)];want.push(n-want[0]-want[1]);
+  let out=[];[fresh,old,rev].forEach(function(P,i){out=out.concat(P.splice(0,want[i]));});
+  const rest=fresh.concat(old,rev);while(out.length<n&&rest.length)out.push(rest.shift());
+  return shuf(out);
+}
+
+const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'t2':['Task 2']};
 function sjBank(){
   const all=JMS.filter(function(x){return /\(/.test(x[1]);}).concat(SJX);
   if(!topic.runner||topic.runner==='all')return all;
@@ -3824,7 +3982,7 @@ function sjBank(){
 const SJ={W:360,H:420,GAP:78,PW:74,N:12,items:[],i:0,cur:0,plat:[],cam:0,camT:0,streak:0,ok:0,anim:null,raf:0,over:false,shake:0,face:1,stars:[]};
 function sjPlat(k){while(SJ.plat.length<=k){const n=SJ.plat.length;SJ.plat.push({x:n===0?(SJ.W-SJ.PW)/2:20+Math.random()*(SJ.W-SJ.PW-40),y:n*SJ.GAP,c:['#3aa655','#2E6FB0','#F26D5B','#FFC24B'][n%4]});}return SJ.plat[k];}
 function sjStart(){
-  SJ.items=shuf(sjBank()).slice(0,SJ.N);SJ.i=0;SJ.cur=0;SJ.plat=[];SJ.cam=0;SJ.camT=0;SJ.streak=0;SJ.ok=0;SJ.anim=null;SJ.over=false;SJ.shake=0;
+  SJ.items=gzPick('runner',sjBank(),SJ.N,function(x){return x[1];});SJ.i=0;SJ.cur=0;SJ.plat=[];SJ.cam=0;SJ.camT=0;SJ.streak=0;SJ.ok=0;SJ.anim=null;SJ.over=false;SJ.shake=0;
   if(!SJ.stars.length)for(let k=0;k<60;k++)SJ.stars.push([Math.random()*SJ.W,Math.random()*2400,Math.random()*1.6+.4]);
   sjPlat(12);$('sjIn').disabled=false;$('sjIn').value='';$('sjBtn').disabled=false;$('sjMsg').innerHTML='';sjShow();sjDraw();
 }
