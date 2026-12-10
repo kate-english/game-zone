@@ -2172,7 +2172,7 @@ const TABS=['mm','bird','runner','snake','house','blitz','fix','algo','rules'];
 function showTab(id){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nav-pill').forEach(function(p){p.classList.remove('active');});$('tab-'+id).classList.add('active');const np=document.querySelector('.nav-pill[data-tab="'+id+'"]');if(np)np.classList.add('active');window.scrollTo(0,0);}
 let total=0;try{total=parseInt(localStorage.getItem('gym-naumov-total')||'0',10)||0;}catch(e){}
 function addScore(){total++;if(!TEACH)try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}gzPoint();if(window.lvlCheck)lvlCheck();}
-const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['t2','Task 2 questions']];
+const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['rec','would recommend'],['t2','Task 2 questions']];
 const topic={bird:'all',runner:'all',fix:'all'};
 function chips(game){
   $('chips'+game[0].toUpperCase()+game.slice(1)).innerHTML=TOP.map(function(t){return '<button type="button" class="chip-btn'+(topic[game]===t[0]?' on':'')+'" onclick="setTopic(\''+game+'\',\''+t[0]+'\')">'+esc(t[1])+'</button>';}).join('');
@@ -2672,7 +2672,7 @@ const CH=[
 ];
 
 /* ═══ APP SHELL ═══ */
-const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['t2','📞','Task 2 questions','What is he like?']];
+const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['rec','👍','would recommend','I would recommend visiting it.'],['t2','📞','Task 2 questions','What is he like?']];
 const SVG={
 speak:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#eaf2fb"/><circle cx="60" cy="60" r="38" fill="none" stroke="#dde3ea" stroke-width="9"/><path d="M60 22a38 38 0 0 1 36 50" fill="none" stroke="#3aa655" stroke-width="9" stroke-linecap="round"/><text x="60" y="70" font-family="Jost,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#132430">40</text><text x="150" y="58" font-size="38" text-anchor="middle">🎙</text><text x="150" y="94" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#F26D5B">Think · Speak</text></svg>',
 t2:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff6d6"/><rect x="18" y="22" width="92" height="40" rx="14" fill="#2E6FB0"/><path d="M40 62l-6 14 18-14z" fill="#2E6FB0"/><text x="64" y="47" font-family="Jost,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#fff">Do you…?</text><rect x="86" y="62" width="100" height="40" rx="14" fill="#3aa655"/><path d="M160 102l8 12-20-12z" fill="#3aa655"/><text x="136" y="87" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#fff">Yes, I do. I…</text><text x="168" y="40" font-size="26">📞</text></svg>',
@@ -2692,7 +2692,7 @@ const GAMES=[
 {id:'bird',name:'Flying bird',ic:'🐦',desc:'Fly through the right word',topics:null,filter:true},
 {id:'runner',name:'Sky jump',ic:'🚀',desc:'Open the brackets and jump higher',topics:null,filter:true},
 {id:'snake',name:'Snake',ic:'🐍',desc:'Eat the pronoun, then the verb',topics:['ps']},
-{id:'pref',name:'Likes & plans',ic:'🏡',desc:'The house people: likes, wants, plans. Listen and answer with to or -ing',topics:['ing']},
+{id:'pref',name:'Likes & plans',ic:'🏡',desc:'The house people: likes, wants, plans. Listen and answer with to or -ing',topics:['ing','rec']},
 {id:'house',name:'The house',ic:'🏠',desc:'Listen to the question, look at the house, answer',topics:['ps','psc','freq']},
 {id:'blitz',name:'Blitz',ic:'⚡',desc:'Say a short answer, then type it',topics:['short','q','be']},
 {id:'fix',name:'Fix it',ic:'✎',desc:'Type the correct sentence',topics:null,filter:true},
@@ -2774,7 +2774,7 @@ function appPlay(id,t){
   else if(id==='mm'){mmStart();}
   else if(id==='snake'){skAgain();}
   else if(id==='house'){hsAsk();}
-  else if(id==='pref'){pfStart();}
+  else if(id==='pref'){pf.topic=t;pfStart();}
   else if(id==='blitz'){blStart();}
   else if(id==='t2'){t2Start();}
   else if(id==='vf'){vfStart();}
@@ -3147,11 +3147,12 @@ function pfQ(n,k){
 function pfAll(){const o=[];Object.keys(PF).forEach(function(n){Object.keys(PF_ICON).forEach(function(k){o.push(pfQ(n,k));});});return o;}
 let pf={list:[],i:0,ok:0,done:false,retry:false};
 setTimeout(function(){tagL('pref',Object.keys(PF).reduce(function(o,n){return o.concat([pfQ(n,'rec').q,pfQ(n,'recp').q]);},[]),25);},0);
-function pfStart(){ // 10 questions = 3 people in a row (4 + 3 + 3), not-learnt and newest questions first
-  const all=pfAll(),S=function(x){return stOf('pref',x.q).s;};
-  const ppl=shuf(Object.keys(PF)).sort(function(a,b){const f=function(n){return all.filter(function(x){return x.n===n&&S(x)<3;}).length;};return f(b)-f(a);}).slice(0,3);
-  let list=[];[4,3,3].forEach(function(k,i){list=list.concat(gzPick('pref',all.filter(function(x){return x.n===ppl[i];}),k,function(x){return x.q;}));});
-  pf={list:list,i:0,ok:0,done:false,retry:false};pfAsk();}
+function pfStart(){ // 10 questions = 3 people in a row (4 + 3 + 3), not-learnt and newest questions first; topic rec = 5 people × 2 recommend questions
+  const tp=pf.topic;let all=pfAll();if(tp==='rec')all=all.filter(function(x){return x.k==='rec'||x.k==='recp';});
+  const S=function(x){return stOf('pref',x.q).s;};
+  const ppl=shuf(Object.keys(PF)).sort(function(a,b){const f=function(n){return all.filter(function(x){return x.n===n&&S(x)<3;}).length;};return f(b)-f(a);}).slice(0,tp==='rec'?5:3);
+  let list=[];(tp==='rec'?[2,2,2,2,2]:[4,3,3]).forEach(function(k,i){list=list.concat(gzPick('pref',all.filter(function(x){return x.n===ppl[i];}),k,function(x){return x.q;}));});
+  pf={list:list,i:0,ok:0,done:false,retry:false,topic:tp};pfAsk();}
 function pfCard(n){
   const p=PF[n],pp=PP.filter(function(x){return x.n===n;})[0]||{av:'🙂',j:''};
   return '<div class="pf-card"><div class="pf-who"><span class="pf-av">'+pp.av+'</span><b>'+esc(n)+'</b><small>'+esc(pp.j)+'</small></div><div class="pf-rows">'+
@@ -4048,27 +4049,47 @@ VF.push(
 
 /* ═══ Lesson 25 · would recommend + don't mind (added 10.12): recommend + -ing; recommend sb + to do (or do) ═══ */
 const CH25=[
-['ing','I would recommend ___ this film.',['watching','to watch','watch'],0,'recommend + -ing'],
-['ing','I would recommend you ___ this book.',['to read','reading','reads'],0,'recommend sb + to do (or do)'],
-['ing','We recommend ___ the museum.',['visiting','to visit','visits'],0,'recommend + -ing'],
+['rec','I would recommend ___ this film.',['watching','to watch','watch'],0,'recommend + -ing'],
+['rec','I would recommend you ___ this book.',['to read','reading','reads'],0,'recommend sb + to do (or do)'],
+['rec','We recommend ___ the museum.',['visiting','to visit','visits'],0,'recommend + -ing'],
+['rec','I would recommend ___ by train.',['travelling','to travel','travels'],0,'recommend + -ing'],
+['rec','I would recommend him ___ a doctor.',['to see','seeing','sees'],0,'recommend sb + to do (or do)'],
+['rec','Would you recommend ___ this café?',['trying','to try','tries'],0,'recommend + -ing'],
+['rec','My dad recommends me ___ early.',['to get up','getting up','gets up'],0,'recommend sb + to do (or do)'],
+['rec','I would recommend ___ a jacket.',['taking','to take','takes'],0,'recommend + -ing'],
+['rec','She would recommend us ___ the park.',['to visit','visiting','visits'],0,'recommend sb + to do (or do)'],
+['rec','Doctors recommend ___ more water.',['drinking','to drink','drinks'],0,'recommend + -ing'],
 ['ing',"I don't mind ___ here.",['waiting','to wait','waits'],0,'mind + -ing'],
 ['ing',"She doesn't mind ___ early.",['getting up','to get up','gets up'],0,'mind + -ing']
 ];
 CH.push.apply(CH,CH25);
 const SJX25=[
-['to or -ing','I ___ (would recommend / watch) this film.',['would recommend watching','d recommend watching']],
-['to or -ing','My teacher ___ (recommend / me / read) this book.',['recommends me to read','recommends me read']],
-['to or -ing','We ___ (would recommend / visit) this museum.',['would recommend visiting','d recommend visiting']],
-['to or -ing','I ___ (would recommend / my friend / try) this café.',['would recommend my friend to try','would recommend my friend try','d recommend my friend to try','d recommend my friend try']],
-['to or -ing','Doctors ___ (recommend / drink) a lot of water.',['recommend drinking']],
+['would recommend','I ___ (would recommend / watch) this film.',['would recommend watching','d recommend watching']],
+['would recommend','My teacher ___ (recommend / me / read) this book.',['recommends me to read','recommends me read']],
+['would recommend','We ___ (would recommend / visit) this museum.',['would recommend visiting','d recommend visiting']],
+['would recommend','I ___ (would recommend / my friend / try) this café.',['would recommend my friend to try','would recommend my friend try','d recommend my friend to try','d recommend my friend try']],
+['would recommend','Doctors ___ (recommend / drink) a lot of water.',['recommend drinking']],
+['would recommend','I ___ (would recommend / take) a warm jacket.',['would recommend taking','d recommend taking']],
+['would recommend','My friend ___ (recommend / me / watch) this series.',['recommends me to watch','recommends me watch']],
+['would recommend','They ___ (would recommend / us / visit) Kazan.',['would recommend us to visit','would recommend us visit','d recommend us to visit','d recommend us visit']],
+['would recommend','My mum ___ (recommend / eat) more fruit.',['recommends eating']],
+['would recommend','I ___ (would recommend / go) there in summer.',['would recommend going','d recommend going']],
 ['to or -ing','I ___ (not mind / help) you.',['dont mind helping','do not mind helping']],
 ['to or -ing','She ___ (not mind / walk) to school.',['doesnt mind walking','does not mind walking']]
 ];
 SJX.push.apply(SJX,SJX25);
 const FX25=[
-['ing','I would recommend to watch this film.',['I would recommend watching this film',"I'd recommend watching this film"],'recommend + -ing'],
-['ing','I would recommend my friend watching this film.',['I would recommend my friend to watch this film','I would recommend my friend watch this film',"I'd recommend my friend to watch this film","I'd recommend my friend watch this film"],'recommend sb + to do (or do)'],
-['ing','We recommend to visit this park.',['We recommend visiting this park'],'recommend + -ing'],
+['rec','I would recommend to watch this film.',['I would recommend watching this film',"I'd recommend watching this film"],'recommend + -ing'],
+['rec','I would recommend my friend watching this film.',['I would recommend my friend to watch this film','I would recommend my friend watch this film',"I'd recommend my friend to watch this film","I'd recommend my friend watch this film"],'recommend sb + to do (or do)'],
+['rec','We recommend to visit this park.',['We recommend visiting this park'],'recommend + -ing'],
+['rec','My teacher recommends me reading more.',['My teacher recommends me to read more','My teacher recommends me read more'],'recommend sb + to do (or do)'],
+['rec','I would recommend you visiting Kazan.',['I would recommend you to visit Kazan','I would recommend you visit Kazan',"I'd recommend you to visit Kazan","I'd recommend you visit Kazan"],'recommend sb + to do (or do)'],
+['rec','Would you recommend to buy this phone?',['Would you recommend buying this phone'],'recommend + -ing'],
+['rec','She would recommend go to the cinema.',['She would recommend going to the cinema',"She'd recommend going to the cinema"],'recommend + -ing'],
+['rec','He recommends to drink water.',['He recommends drinking water'],'recommend + -ing'],
+['rec','What do you would recommend?',['What would you recommend'],'questions with would: no do'],
+['rec','Would he recommends this film?',['Would he recommend this film'],'would + verb: no -s'],
+['rec','She would recommends visiting Paris.',['She would recommend visiting Paris',"She'd recommend visiting Paris"],'would + verb: no -s'],
 ["ing","I don't mind to wait.",["I don't mind waiting"],'mind + -ing']
 ];
 FX.push.apply(FX,FX25);
@@ -4110,7 +4131,7 @@ function gzPick(game,pool,n,kf){
   return shuf(out);
 }
 
-const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'t2':['Task 2']};
+const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'rec':['would recommend'],'t2':['Task 2']};
 function sjBank(){
   const all=JMS.filter(function(x){return /\(/.test(x[1]);}).concat(SJX);
   if(!topic.runner||topic.runner==='all')return all;
