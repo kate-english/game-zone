@@ -1874,6 +1874,15 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 .tm-bar button{border:none;border-radius:50px;padding:6px 12px;background:#FFC24B;font-weight:800;cursor:pointer;font-size:.8rem}
 .mm-note{margin:0 0 14px;padding:12px 16px;border-radius:16px;background:#FFF1B8;border:2px solid #FFC24B;color:#132430;font-weight:700;font-size:.98rem;line-height:1.45}
 .mm-note a{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:50px;background:#2E6FB0;color:#fff;text-decoration:none;font-weight:800}
+.sc-crit{background:#FFF1B8;border:2px solid #FFC24B;border-radius:14px;padding:10px 14px;margin:6px 0 4px;font-size:.92rem;line-height:1.5}
+.sc{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(46,111,176,.06)}
+.sc-step{margin-top:6px;font-size:.93rem}.sc-step b{margin-right:6px}
+.sc-b{border:2px solid #2E6FB0;background:#fff;color:#2E6FB0;border-radius:50px;padding:4px 14px;margin:2px 4px 2px 0;font-weight:800;cursor:pointer;font-size:.88rem}
+.sc-b.on{background:#2E6FB0;color:#fff}
+.sc-in{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1.5px solid #c9d6e2;border-radius:10px;font:inherit;font-size:.93rem}
+.sc-ck{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.sc-q2{margin-top:6px;font-size:.9rem}
+.sc-end{margin-top:14px}.sc-copy{border:none;border-radius:50px;padding:10px 18px;background:#3aa655;color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
+.sc-msg{margin-top:6px;font-weight:700;color:#1A6040;font-size:.9rem}
 </style>
 </head>
 <body data-theme="lagoon">
@@ -2120,6 +2129,33 @@ html,body,button,canvas,input,a,.tile,.gcard{touch-action:manipulation}
 
 </div>
 
+<script>
+/* ═══ Self-check after a Task 2 round (Kate 10.12): mark by ОГЭ criteria → base (if 1) → fits the question? → mistakes ═══ */
+const SC={qs:[],r:{}};
+function scIntro(){return '<div class="sc-crit"><b>Listen to each answer and check it like the examiner.</b><br>1 point = a full answer that fits the question. Small mistakes are OK if they don’t stop understanding.<br>0 points = no answer, one word, not about the question, or mistakes that stop understanding.</div>';}
+function scForm(i,q){SC.qs[i]=q;SC.r[i]={m:null,base:'',fit:false,err:'',stop:''};
+  return '<div class="sc"><div class="sc-step"><b>1. My mark:</b> <span class="sc-g" id="scM'+i+'"><button type="button" class="sc-b" onclick="scMark('+i+',1,this)">1</button><button type="button" class="sc-b" onclick="scMark('+i+',0,this)">0</button></span></div>'+
+  '<div class="sc-step" id="scBase'+i+'" style="display:none"><b>2. The base of my answer:</b><input class="sc-in" autocomplete="off" oninput="SC.r['+i+'].base=this.value" placeholder="e.g. I usually have … for lunch"></div>'+
+  '<label class="sc-step sc-ck"><input type="checkbox" onchange="SC.r['+i+'].fit=this.checked"> <span><b>3.</b> My answer fits the question: the meaning is logical.</span></label>'+
+  '<div class="sc-step"><b>4. Mistakes I heard:</b><textarea class="sc-in" rows="2" oninput="SC.r['+i+'].err=this.value" placeholder="e.g. she like → she likes"></textarea>'+
+  '<div class="sc-q2">Do they stop understanding? <span class="sc-g"><button type="button" class="sc-b" onclick="scStop('+i+',\'yes\',this)">Yes</button><button type="button" class="sc-b" onclick="scStop('+i+',\'no\',this)">No</button><button type="button" class="sc-b" onclick="scStop('+i+',\'no mistakes\',this)">No mistakes</button></span></div></div></div>';}
+function scOn(btn){Array.prototype.forEach.call(btn.parentNode.children,function(b){b.classList.toggle('on',b===btn);});}
+function scMark(i,m,btn){SC.r[i].m=m;scOn(btn);document.getElementById('scBase'+i).style.display=m===1?'block':'none';}
+function scStop(i,v,btn){SC.r[i].stop=v;scOn(btn);}
+function scOutro(){return '<div class="sc-end"><button type="button" class="sc-copy" onclick="scCopy()">📋 Copy my self-check for Kate</button><textarea id="scOut" class="sc-in" rows="6" style="display:none" readonly></textarea><div class="sc-msg" id="scMsg"></div></div>';}
+function scCopy(){
+  const d=new Date(),p=function(x){return String(x).padStart(2,'0');};
+  let t='Task 2 self-check · '+p(d.getDate())+'.'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())+'\n';let sum=0,miss=0;
+  SC.qs.forEach(function(q,i){const r=SC.r[i];if(!q||!r)return;if(r.m===1)sum++;if(r.m===null)miss++;
+    t+='\n'+(i+1)+'. '+q+'\n   Mark: '+(r.m===null?'—':r.m)+(r.m===1?' · Base: '+(r.base.trim()||'—'):'')+'\n   Fits the question: '+(r.fit?'yes':'no')+'\n   Mistakes: '+(r.err.trim()||'—')+(r.stop?' (stop understanding: '+r.stop+')':'')+'\n';});
+  t+='\nMy total: '+sum+' of '+SC.qs.filter(Boolean).length+'\n';
+  try{const h=JSON.parse(localStorage.getItem('tolik-task2-selfcheck')||'[]');h.push(t);if(h.length>30)h.shift();localStorage.setItem('tolik-task2-selfcheck',JSON.stringify(h));}catch(e){}
+  const o=document.getElementById('scOut');o.value=t;o.style.display='block';
+  const ok=function(){document.getElementById('scMsg').textContent='Copied! Paste it in your message to Kate, together with the round file.'+(miss?' (You didn’t mark '+miss+' answer'+(miss>1?'s':'')+'.)':'');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){o.select();document.getElementById('scMsg').textContent='Select the text above and copy it.';});}
+  else{o.select();try{document.execCommand('copy');ok();}catch(e){document.getElementById('scMsg').textContent='Select the text above and copy it.';}}
+}
+</script>
 <script>
 let TEACH=false;try{TEACH=sessionStorage.getItem('gz-teach')==='1';}catch(e){}
 const $=function(id){return document.getElementById(id);};
@@ -3867,7 +3903,7 @@ function showEnd(){
   if(IOS&&!sessUrl)iosMerge();
   setTimeout(function(){
     ROUND.pts=clips.slice(0,LIST.length).filter(Boolean).length;ptsRender();
-    $('resList').innerHTML=LIST.map(function(q,i){const c=clips[i];return '<div class="res"><div class="q">'+(i+1)+'. '+esc(q[1])+'</div><div class="hint" style="margin-top:2px">'+(q[0]==='g'?'general':'special')+' · '+q[2]+'</div>'+(c?'<audio controls src="'+c.url+'"></audio><a download="tolya-task2-q'+(i+1)+'.'+c.ext+'" href="'+c.url+'">⬇</a>':'')+'</div>';}).join('');
+    SC.qs=[];SC.r={};$('resList').innerHTML=scIntro()+LIST.map(function(q,i){const c=clips[i];return '<div class="res"><div class="q">'+(i+1)+'. '+esc(q[1])+'</div><div class="hint" style="margin-top:2px">'+(q[0]==='g'?'general':'special')+' · '+q[2]+'</div>'+(c?'<audio controls src="'+c.url+'"></audio><a download="tolya-task2-q'+(i+1)+'.'+c.ext+'" href="'+c.url+'">⬇</a>':'')+scForm(i,q[1])+'</div>';}).join('')+(LIST.length?scOutro():'');
   },300);
   window.scrollTo(0,0);
 }
