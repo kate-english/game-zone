@@ -2172,7 +2172,7 @@ const TABS=['mm','bird','runner','snake','house','blitz','fix','algo','rules'];
 function showTab(id){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nav-pill').forEach(function(p){p.classList.remove('active');});$('tab-'+id).classList.add('active');const np=document.querySelector('.nav-pill[data-tab="'+id+'"]');if(np)np.classList.add('active');window.scrollTo(0,0);}
 let total=0;try{total=parseInt(localStorage.getItem('gym-naumov-total')||'0',10)||0;}catch(e){}
 function addScore(){total++;if(!TEACH)try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}gzPoint();if(window.lvlCheck)lvlCheck();}
-const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['rec','would recommend'],['t2','Task 2 questions']];
+const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['rec','would recommend'],['pcf','Present Continuous: plans'],['t2','Task 2 questions']];
 const topic={bird:'all',runner:'all',fix:'all'};
 function chips(game){
   $('chips'+game[0].toUpperCase()+game.slice(1)).innerHTML=TOP.map(function(t){return '<button type="button" class="chip-btn'+(topic[game]===t[0]?' on':'')+'" onclick="setTopic(\''+game+'\',\''+t[0]+'\')">'+esc(t[1])+'</button>';}).join('');
@@ -2672,7 +2672,7 @@ const CH=[
 ];
 
 /* ═══ APP SHELL ═══ */
-const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['rec','👍','would recommend','I would recommend visiting it.'],['t2','📞','Task 2 questions','What is he like?']];
+const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['rec','👍','would recommend','I would recommend visiting it.'],['pcf','📅','Present Continuous: plans',"I'm visiting my grandma on Sunday."],['t2','📞','Task 2 questions','What is he like?']];
 const SVG={
 speak:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#eaf2fb"/><circle cx="60" cy="60" r="38" fill="none" stroke="#dde3ea" stroke-width="9"/><path d="M60 22a38 38 0 0 1 36 50" fill="none" stroke="#3aa655" stroke-width="9" stroke-linecap="round"/><text x="60" y="70" font-family="Jost,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#132430">40</text><text x="150" y="58" font-size="38" text-anchor="middle">🎙</text><text x="150" y="94" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#F26D5B">Think · Speak</text></svg>',
 t2:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff6d6"/><rect x="18" y="22" width="92" height="40" rx="14" fill="#2E6FB0"/><path d="M40 62l-6 14 18-14z" fill="#2E6FB0"/><text x="64" y="47" font-family="Jost,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#fff">Do you…?</text><rect x="86" y="62" width="100" height="40" rx="14" fill="#3aa655"/><path d="M160 102l8 12-20-12z" fill="#3aa655"/><text x="136" y="87" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#fff">Yes, I do. I…</text><text x="168" y="40" font-size="26">📞</text></svg>',
@@ -2692,7 +2692,7 @@ const GAMES=[
 {id:'bird',name:'Flying bird',ic:'🐦',desc:'Fly through the right word',topics:null,filter:true},
 {id:'runner',name:'Sky jump',ic:'🚀',desc:'Open the brackets and jump higher',topics:null,filter:true},
 {id:'snake',name:'Snake',ic:'🐍',desc:'Eat the pronoun, then the verb',topics:['ps']},
-{id:'pref',name:'Likes & plans',ic:'🏡',desc:'The house people: likes, wants, plans. Listen and answer with to or -ing',topics:['ing','rec']},
+{id:'pref',name:'Likes & plans',ic:'🏡',desc:'The house people: likes, wants, plans. Listen and answer with to or -ing',topics:['ing','rec','pcf']},
 {id:'house',name:'The house',ic:'🏠',desc:'Listen to the question, look at the house, answer',topics:['ps','psc','freq']},
 {id:'blitz',name:'Blitz',ic:'⚡',desc:'Say a short answer, then type it',topics:['short','q','be']},
 {id:'fix',name:'Fix it',ic:'✎',desc:'Type the correct sentence',topics:null,filter:true},
@@ -3125,9 +3125,9 @@ const PF={
 'Mrs Lee':{she:1,love:['swim','swimming'],enjoy:['read books','reading books'],hate:['be late','being late'],mind:['work at night','working at night'],want:['have a holiday','having a holiday'],would:['visit Japan','visiting Japan'],plan:['call her sister','calling her sister'],learn:['cook Chinese food','cooking Chinese food'],need:['sleep more','sleeping more'],help:['her patients','feel better','feeling better'],rec:['drink more water','drinking more water'],recp:['her patients','drink more water','drinking more water']},
 'Oleg':{she:0,love:['play the guitar','playing the guitar'],enjoy:['cook','cooking'],hate:['get up early','getting up early'],mind:['wash the dishes','washing the dishes'],want:['open a café','opening a café'],would:['travel to Spain','travelling to Spain'],plan:['make a big cake','making a big cake'],learn:['bake bread','baking bread'],need:['buy new knives','buying new knives'],help:['his friend','cook for a party','cooking for a party'],rec:['try his pizza','trying his pizza'],recp:['his guests','try his pizza','trying his pizza']}
 };
-const PF_RULE={love:'love + -ing (or to)',enjoy:'enjoy + -ing',hate:'hate + -ing (or to)',mind:"mind + -ing",want:'want + to',would:'would like + to',plan:'be planning + to',learn:'learn + to',need:'need + to',help:'help sb do (or help sb to do)',rec:'recommend + -ing (not recommend to do)',recp:'recommend sb + to do (or do); not recommend sb doing'};
+const PF_RULE={love:'love + -ing (or to)',enjoy:'enjoy + -ing',hate:'hate + -ing (or to)',mind:"mind + -ing",want:'want + to',would:'would like + to',plan:'be planning + to',learn:'learn + to',need:'need + to',help:'help sb do (or help sb to do)',rec:'recommend + -ing (not recommend to do)',sat:'a plan with a time → is + -ing (Present Continuous)',recp:'recommend sb + to do (or do); not recommend sb doing'};
 function pfQ(n,k){
-  const p=PF[n],P=p.she?'She':'He',x=p[k];let q,model,keys;
+  const p=PF[n],P=p.she?'She':'He',x=p[k==='sat'?'plan':k];let q,model,keys;
   const ing=x[1],b=x[0];
   if(k==='love'||k==='enjoy'||k==='hate'){const v={love:'loves',enjoy:'enjoys',hate:'hates'}[k];
     q='What does '+n+' '+k+' doing?';model=n+' '+v+' '+ing+'.';keys=[v+' '+ing];if(k!=='enjoy')keys.push(v+' to '+b);}
@@ -3137,6 +3137,7 @@ function pfQ(n,k){
   else if(k==='plan'){q='What is '+n+' planning to do on Saturday?';model=n+' is planning to '+b+' on Saturday.';keys=['is planning to '+b];}
   else if(k==='learn'){q='What is '+n+' learning to do?';model=n+' is learning to '+b+'.';keys=['is learning to '+b];}
   else if(k==='need'){q='What does '+n+' need to do?';model=n+' needs to '+b+'.';keys=['needs to '+b];}
+  else if(k==='sat'){q='What is '+n+' doing on Saturday?';model=n+' is '+ing+' on Saturday.';keys=['is '+ing];}
   else if(k==='rec'){q='What would '+n+' recommend doing?';model=n+' would recommend '+ing+'.';keys=['would recommend '+ing,"'d recommend "+ing];}
   else if(k==='recp'){q='What would '+n+' recommend '+x[0]+' to do?';model=n+' would recommend '+x[0]+' to '+x[1]+'.';const pr=/students|patients|friends|guests/.test(x[0])?'them':'him';keys=[];
     [x[0],pr].forEach(function(w){['would',"'d"].forEach(function(m){keys.push(m+' recommend '+w+' to '+x[1]);keys.push(m+' recommend '+w+' '+x[1]);});});}
@@ -3144,14 +3145,14 @@ function pfQ(n,k){
     keys=[];pr.concat([/students|patients/.test(o)?'them':(/mum|sister/.test(o)?'her':'him')]).forEach(function(w){keys.push('helps '+w+' '+x[1]);keys.push('helps '+w+' to '+x[1]);});}
   return {n:n,k:k,q:q,model:model,keys:keys};
 }
-function pfAll(){const o=[];Object.keys(PF).forEach(function(n){Object.keys(PF_ICON).forEach(function(k){o.push(pfQ(n,k));});});return o;}
+function pfAll(){const o=[];Object.keys(PF).forEach(function(n){Object.keys(PF_ICON).concat(['sat']).forEach(function(k){o.push(pfQ(n,k==='sat'?'sat':k));});});return o;}
 let pf={list:[],i:0,ok:0,done:false,retry:false};
-setTimeout(function(){tagL('pref',Object.keys(PF).reduce(function(o,n){return o.concat([pfQ(n,'rec').q,pfQ(n,'recp').q]);},[]),25);},0);
+setTimeout(function(){tagL('pref',Object.keys(PF).map(function(n){return pfQ(n,'sat').q;}),26);tagL('pref',Object.keys(PF).reduce(function(o,n){return o.concat([pfQ(n,'rec').q,pfQ(n,'recp').q]);},[]),25);},0);
 function pfStart(){ // 10 questions = 3 people in a row (4 + 3 + 3), not-learnt and newest questions first; topic rec = 5 people × 2 recommend questions
-  const tp=pf.topic;let all=pfAll();if(tp==='rec')all=all.filter(function(x){return x.k==='rec'||x.k==='recp';});
+  const tp=pf.topic;let all=pfAll();const TPK={rec:['rec','recp'],pcf:['sat','would']};if(TPK[tp])all=all.filter(function(x){return TPK[tp].indexOf(x.k)>-1;});
   const S=function(x){return stOf('pref',x.q).s;};
-  const ppl=shuf(Object.keys(PF)).sort(function(a,b){const f=function(n){return all.filter(function(x){return x.n===n&&S(x)<3;}).length;};return f(b)-f(a);}).slice(0,tp==='rec'?5:3);
-  let list=[];(tp==='rec'?[2,2,2,2,2]:[4,3,3]).forEach(function(k,i){list=list.concat(gzPick('pref',all.filter(function(x){return x.n===ppl[i];}),k,function(x){return x.q;}));});
+  const ppl=shuf(Object.keys(PF)).sort(function(a,b){const f=function(n){return all.filter(function(x){return x.n===n&&S(x)<3;}).length;};return f(b)-f(a);}).slice(0,TPK[tp]?5:3);
+  let list=[];(TPK[tp]?[2,2,2,2,2]:[4,3,3]).forEach(function(k,i){list=list.concat(gzPick('pref',all.filter(function(x){return x.n===ppl[i];}),k,function(x){return x.q;}));});
   pf={list:list,i:0,ok:0,done:false,retry:false,topic:tp};pfAsk();}
 function pfCard(n){
   const p=PF[n],pp=PP.filter(function(x){return x.n===n;})[0]||{av:'🙂',j:''};
@@ -3169,7 +3170,7 @@ function pfAsk(){
   $('pfIn').addEventListener('keydown',function(e){if(e.key==='Enter'){if(pf.retry)pfRetry();else if(pf.done){pf.i++;pfAsk();}else pfCheck();}});
   setTimeout(function(){speak(it.q);},300);
 }
-function pfNorm(s){return ' '+String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\bdoes not\b/g,"doesn't").replace(/(\w)'s (planning|learning)/g,'$1 is $2').replace(/(\w)'d /g,'$1 would ').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim()+' ';}
+function pfNorm(s){return ' '+String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\bdoes not\b/g,"doesn't").replace(/(\w)'s (\w+ing)\b/g,'$1 is $2').replace(/(\w)'d /g,'$1 would ').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim()+' ';}
 function pfOk(it,v){const nv=pfNorm(v);return it.keys.some(function(k){return nv.indexOf(pfNorm(k))>-1;});}
 function pfCheck(){
   if(pf.done)return;const it=pf.list[pf.i],v=$('pfIn').value;if(!v.trim())return;pf.done=true;
@@ -3296,7 +3297,7 @@ function gzItem(game,key,ok){
 function bankSize(game){
   if(game==='bird')return CH.filter(function(x){return x[2].every(function(o){return o.length<=11;});}).length;
   if(game==='runner')return sjBank.length===0?0:(function(){const o=topic.runner;topic.runner='all';const n=sjBank().length;topic.runner=o;return n;})();if(game==='snake')return SKR.length*2;if(game==='blitz')return BL.length;
-  if(game==='fix')return FX.length;if(game==='mm')return MM.length;if(game==='pref')return 72;if(game==='algo')return AL.length;if(game==='t2')return T2YN.length+T2WH.length;
+  if(game==='fix')return FX.length;if(game==='mm')return MM.length;if(game==='pref')return 78;if(game==='algo')return AL.length;if(game==='t2')return T2YN.length+T2WH.length;
   if(game==='vf')return VF.reduce(function(a,T){return a+T.lines.reduce(function(b,L){return b+L[2].length;},0);},0);
   return 0;
 }
@@ -4100,6 +4101,48 @@ VF.push({L:25,title:'A weekend in Kazan',lines:[
  ['Many people enjoy ___ along the river.',['WALK'],[['walking']]],
  ['I really want ___ there again next summer.',['GO'],[['to go']]]]});
 
+/* ═══ Lesson 26 · Present Continuous for plans (added 11.12): a plan with a time → am / is / are + -ing; would like + to ═══ */
+const CH26=[
+['pcf','I ___ my grandma on Sunday.',['am visiting','visit','visiting'],0,'a plan with a time → am + -ing'],
+['pcf','We ___ football tomorrow.',['are playing','playing','play'],0,'are + -ing: never drop are'],
+['pcf','___ you doing on Saturday?',['What are','What do','What'],0,'What are you doing…?'],
+['pcf','She ___ to Moscow next week.',['is flying','flying','fly'],0,'a plan → is + -ing'],
+['pcf','Are you ___ Tom tonight?',['meeting','meet','meets'],0,'Are you + -ing?'],
+['pcf','He ___ a party on Friday.',['is having','having','have'],0,'a plan → is + -ing'],
+['pcf','Would you like ___ to the cinema?',['to come','coming','come'],0,'would like + to'],
+['pcf','She would ___ to come.',['like','likes','liking'],0,'would + verb, no -s'],
+['pcf','Sorry, I ___ my homework tonight.',['am doing','doing','do'],0,'a plan → am + -ing'],
+['pcf','Look! It ___ now.',['is snowing','snowing','snow'],0,'now → is + -ing'],
+['pcf','My parents ___ home late tonight.',['are coming','coming','comes'],0,'are + -ing']
+];
+CH.push.apply(CH,CH26);
+const SJX26=[
+['Present Continuous: plans','I ___ (visit) my grandma on Sunday.',['am visiting','m visiting']],
+['Present Continuous: plans','We ___ (play) football tomorrow afternoon.',['are playing','re playing']],
+['Present Continuous: plans','What ___ (you / do) on Saturday?',['are you doing']],
+['Present Continuous: plans','___ (you / meet) Tom tonight?',['are you meeting']],
+['Present Continuous: plans','She ___ (fly) to Moscow next week.',['is flying','s flying']],
+['Present Continuous: plans','My parents ___ (come) home late tonight.',['are coming','re coming']],
+['Present Continuous: plans','He ___ (not / go) to school tomorrow.',['isnt going','is not going','s not going']],
+['Present Continuous: plans','I ___ (do) my homework now.',['am doing','m doing']],
+['Present Continuous: plans','Look! It ___ (snow).',['is snowing','s snowing']],
+['Present Continuous: plans','___ (your sister / come) to the party on Friday?',['is your sister coming']],
+['Present Continuous: plans','Would you like ___ (come) to my party?',['to come']],
+['Present Continuous: plans','She ___ (would like / go) skating.',['would like to go','d like to go']]
+];
+SJX.push.apply(SJX,SJX26);
+const FX26=[
+['pcf','I visiting my grandma on Sunday.',['I am visiting my grandma on Sunday',"I'm visiting my grandma on Sunday"],'never drop am'],
+['pcf','We are play tennis tomorrow.',['We are playing tennis tomorrow',"We're playing tennis tomorrow"],'are + -ing'],
+['pcf','She meeting her friends tonight.',['She is meeting her friends tonight',"She's meeting her friends tonight"],'never drop is'],
+['pcf','Are you go to the party on Friday?',['Are you going to the party on Friday'],'Are you + -ing?'],
+['pcf','What you are doing tomorrow?',['What are you doing tomorrow'],'question: What + are + you + -ing'],
+['pcf','He would likes to come.',['He would like to come',"He'd like to come"],'would + verb, no -s'],
+['pcf','Do you would like to come to my party?',['Would you like to come to my party'],'questions with would: no do'],
+['pcf','Would you like come with us?',['Would you like to come with us'],'would like + to']
+];
+FX.push.apply(FX,FX26);
+
 /* ═══ Smart order for the games (Kate 08.12), like Fix & learn ═══
    state per item: 1 = not solved yet · 2 = solved after a mistake (one more right answer in a later round → 3) · 3 = learnt.
    Round = 50% latest lesson (not learnt) + 30% older lessons (not learnt) + 20% review of learnt items (longest unseen first).
@@ -4109,6 +4152,7 @@ function tagL(game,keys,n){keys.forEach(function(k){LESSON[game+'|'+k]=n;});}
 tagL('bird',CH24.map(function(x){return x[1];}),24);
 tagL('runner',SJX24.map(function(x){return x[1];}),24);
 tagL('fix',FX24.map(function(x){return x[1];}),24);
+tagL('bird',CH26.map(function(x){return x[1];}),26);tagL('runner',SJX26.map(function(x){return x[1];}),26);tagL('fix',FX26.map(function(x){return x[1];}),26);
 tagL('bird',CH25.map(function(x){return x[1];}),25);tagL('runner',SJX25.map(function(x){return x[1];}),25);tagL('fix',FX25.map(function(x){return x[1];}),25);
 function stOf(game,key){GZ.st=GZ.st||{};const g=GZ.st[game]||{};if(g[key])return g[key];
   const e=((GZ.items||{})[game]||{})[key];if(!e)return {s:1,t:0,w:0};
@@ -4131,7 +4175,7 @@ function gzPick(game,pool,n,kf){
   return shuf(out);
 }
 
-const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'rec':['would recommend'],'t2':['Task 2']};
+const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'rec':['would recommend'],'pcf':['Present Continuous: plans'],'t2':['Task 2']};
 function sjBank(){
   const all=JMS.filter(function(x){return /\(/.test(x[1]);}).concat(SJX);
   if(!topic.runner||topic.runner==='all')return all;
