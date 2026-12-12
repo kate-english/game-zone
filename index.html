@@ -3143,7 +3143,7 @@ function pfQ(n,k){
   else if(k==='rec'){q='What would '+n+' recommend doing?';model=n+' would recommend '+ing+'.';keys=['would recommend '+ing,"'d recommend "+ing];}
   else if(k==='recp'){q='What would '+n+' recommend '+x[0]+' to do?';model=n+' would recommend '+x[0]+' to '+x[1]+'.';const pr=/students|patients|friends|guests/.test(x[0])?'them':'him';keys=[];
     [x[0],pr].forEach(function(w){['would',"'d"].forEach(function(m){keys.push(m+' recommend '+w+' to '+x[1]);keys.push(m+' recommend '+w+' '+x[1]);});});}
-  else{q='What does '+n+' help '+x[0]+' do?';model=n+' helps '+x[0]+' '+x[1]+'.';const o=x[0],pr=/^her |^his /.test(o)?[o]:[o];
+  else{q='What does '+n+' help '+x[0]+' do?';model=n+' helps '+x[0]+' (to) '+x[1]+'.';const o=x[0],pr=/^her |^his /.test(o)?[o]:[o];
     keys=[];pr.concat([/students|patients/.test(o)?'them':(/mum|sister/.test(o)?'her':'him')]).forEach(function(w){keys.push('helps '+w+' '+x[1]);keys.push('helps '+w+' to '+x[1]);});}
   return {n:n,k:k,q:q,model:model,keys:keys};
 }
