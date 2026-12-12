@@ -1889,6 +1889,7 @@ html.winter .house-body::before{content:"🎄";position:absolute;left:-6px;botto
 html.winter .house-body{position:relative}
 html.winter .house-door::after{content:"🎀";display:block;text-align:center;font-size:1.3rem;margin-top:6px}
 html.winter .house .sky::after{content:"❄ ❅ ❆ ❄ ❅ ❆";position:absolute;left:0;right:0;top:4px;text-align:center;color:#9cc8ee;letter-spacing:22px;font-size:1rem}
+.hw-round{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFF1B8;border:2px solid #FFC24B;font-size:.93rem;line-height:1.45}
 </style>
 </head>
 <body data-theme="lagoon">
@@ -2090,6 +2091,7 @@ html.winter .house .sky::after{content:"❄ ❅ ❆ ❄ ❅ ❆";position:absolu
       <div class="seg" id="nSeg"><button type="button" data-n="1" onclick="SP.setN(1)">1</button><button type="button" data-n="3" onclick="SP.setN(3)">3</button><button type="button" data-n="6" onclick="SP.setN(6)" class="on">6</button><button type="button" data-n="10" onclick="SP.setN(10)">10</button></div>
     </div>
     <div class="row"><button type="button" class="btn" onclick="SP.start()">🎙 Turn on the microphone and start</button></div>
+    <div class="hw-round"><b>📌 Homework · lesson 26</b><br>6 questions: plans (What are you planning to do…?) + would recommend, enjoy, prefer.<div class="row" style="margin-top:6px"><button type="button" class="btn alt" onclick="SP.startHW()">🎙 Start the homework round</button></div></div>
     <div class="hint">The browser asks for the microphone once, for the whole round. Use headphones if you can.</div>
     <div class="note hide" id="micNote"></div>
     <div class="k3-pts" id="ptsTotal"></div><div id="hist"></div>
@@ -3852,10 +3854,18 @@ function newRec(onDone,own){
 }
 function stamp(){const d=new Date();const p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes());}
 
-function start(){
+/* One-time homework round, lesson 26 (Kate 12.12): fixed 6 questions; the normal question order is not touched */
+const HW26=[['s','What are you planning to do after finishing school: to find a job, to go to a vocational college or to go to a university?','1797/1'],
+ ['s','What are you planning to do this weekend?','plans 1'],['s','What are you planning to do in the summer holidays?','plans 2'],
+ ['s','What film would you recommend your friend to watch? And why?','1503/6'],['s','What do you enjoy doing in your free time?','1539/1'],
+ ['g','Do you prefer going to a concert or listening to music at home? Why?','1725/5']];
+let HWRUN=false;
+function startHW(){HWRUN=true;start(true);}
+function start(hw){
+  if(!hw)HWRUN=false;
   beep(0); if(hasTTS){try{speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0);}catch(e){}}
   const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder;
-  const go=function(){LIST=pick(N);cur=0;clips=[];sessUrl=null;$('startCard').classList.add('hide');$('endCard').classList.add('hide');$('runCard').classList.remove('hide');
+  const go=function(){LIST=HWRUN?HW26.slice():pick(N);cur=0;clips=[];sessUrl=null;$('startCard').classList.add('hide');$('endCard').classList.add('hide');$('runCard').classList.remove('hide');
     if(MIC&&!IOS){sessRec=newRec(function(u,e){sessUrl=u;sessExt=e;showEnd();});if(sessRec)$('recDot').classList.remove('hide');}
     next();};
   if(!ok){note('This browser cannot record. You can still practise: answer aloud.');go();return;}
@@ -3927,7 +3937,7 @@ function stopRound(){
 }
 function finish(){
   phase='done';ROUND={id:Date.now(),pts:0,added:false};
-  if(LIST.length)qMarkDone(LIST);$('runCard').classList.add('hide');$('recDot').classList.add('hide');
+  if(LIST.length&&!HWRUN)qMarkDone(LIST);$('runCard').classList.add('hide');$('recDot').classList.add('hide');
   try{const h=JSON.parse(localStorage.getItem(KEY)||'[]');if(LIST.length)h.push({d:new Date().toLocaleString(),n:LIST.length});localStorage.setItem(KEY,JSON.stringify(h));}catch(e){}
   if(sessRec&&sessRec.state!=='inactive'){sessRec.stop();}else if(IOS){setTimeout(function(){micOff();showEnd();},900);}else showEnd();
 }
@@ -3968,7 +3978,7 @@ function again(){ptsTotal();$('endCard').classList.add('hide');$('startCard').cl
 function hist(){try{const h=JSON.parse(localStorage.getItem(KEY)||'[]');$('hist').innerHTML=h.length?'<div class="hint" style="margin-top:16px">Rounds done: <b>'+h.length+'</b> (last: '+esc(h[h.length-1].d)+')</div>':'';}catch(e){}}
 hist();ptsTotal();
 
-SP.setN=setN;SP.start=start;SP.togglePause=togglePause;SP.stopRound=stopRound;SP.again=again;SP.confOpen=confOpen;SP.confDo=confDo;SP.endQ=endQ;
+SP.setN=setN;SP.start=function(){start(false);};SP.startHW=startHW;SP.togglePause=togglePause;SP.stopRound=stopRound;SP.again=again;SP.confOpen=confOpen;SP.confDo=confDo;SP.endQ=endQ;
 SP.open=function(){if(phase===''||phase==='done'){hist();ptsTotal();}};
 SP.running=function(){return phase!==''&&phase!=='done';};
 })();
