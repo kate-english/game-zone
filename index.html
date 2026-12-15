@@ -2907,7 +2907,44 @@ const MM=[
 ['fix',24,'','I don\'t mind to help you.',["I don't mind helping you"],"mind + -ing",1],
 ['gap',24,'','I ___ (want / learn) Spanish.',['want to learn'],'want + to',0],
 ['gap',24,'','He ___ (enjoy / play) chess.',['enjoys playing'],'he → enjoys; enjoy + -ing',0],
-['gap',24,'','I ___ (would like / visit) London.',['would like to visit',"I'd like to visit"],'would like + to',0]
+['gap',24,'','I ___ (would like / visit) London.',['would like to visit',"I'd like to visit"],'would like + to',0],
+// main file 10.12 (lesson 25)
+['fix',25,'','I get up at 7 at morning.',['I get up at 7 in the morning','I get up at seven in the morning'],'in the morning',0],
+['ru',25,'','лежать в кровати',['lie in bed','to lie in bed'],'l… in bed (no the)',0],
+['ru',25,'','По воскресеньям я люблю валяться в кровати.',['On Sundays I like lying in bed','On Sundays I like to lie in bed','I like lying in bed on Sundays','On Sundays I love lying in bed'],'like + -ing; lie → lying',1],
+['ru',25,'','Я предпочитаю коньки лыжам.',['I prefer skating to skiing'],'prefer … to …',0],
+['ru',25,'','каток',['a skating rink','skating rink','an ice rink','ice rink'],'a s… r…',0],
+['ru',25,'','смотреть сериалы',['watch series','to watch series','watch TV series','to watch TV series'],'w… s…',0],
+['fix',25,'','I study english and french.',['I study English and French'],'',1],
+['ru',25,'','иностранный язык',['a foreign language','foreign language'],'a f… language',0],
+['ru',25,'','Я жду своего друга.',["I'm waiting for my friend",'I am waiting for my friend'],'wait for',1],
+['gap',25,'кататься на велосипеде','On Saturdays I ___ my bike in the park.',['ride'],'',0],
+['ru',25,'','Обведи правильный ответ.',['Circle the correct answer','Circle the right answer'],'',0],
+['ru',25,'','Я не хочу оставаться на последние уроки.',["I don't want to stay for the last lessons",'I do not want to stay for the last lessons'],'',1],
+['ru',25,'','организовывать',['organise','organize','to organise','to organize'],'',0],
+['ru',25,'','Красная площадь',['Red Square','the Red Square'],'',1],
+// main file 12.12 (lesson 26)
+['ru',26,'','Минуту назад она махала рукой.',['One minute ago she was waving her hand','One minute ago she waved her hand','A minute ago she was waving her hand','A minute ago she waved her hand','She was waving her hand one minute ago','She waved her hand one minute ago'],'',0],
+['ru',26,'','помнить',['remember','to remember'],'',0],
+['ru',26,'','запомнить (выучить наизусть)',['memorise','memorize','to memorise','to memorize'],'',0],
+['gap',26,'запомнить','I can’t ___ all these new words!',['memorise','memorize'],'',0],
+// main file 15.12 (lesson 27)
+['fix',27,'','I don’t free on Monday.',["I'm not free on Monday",'I am not free on Monday'],'free = an adjective → am not',0],
+['fix',27,'','She doesn’t free today.',["She isn't free today",'She is not free today',"She's not free today"],'free = an adjective → is not',0],
+['ru',27,'','праздновать что-то',['celebrate','to celebrate','celebrate something','to celebrate something'],'',0],
+['ru',27,'','Они празднуют его день рождения.',['They are celebrating his birthday',"They're celebrating his birthday"],'',0],
+['ru',27,'','В этом году моя сестра заканчивает университет.',['This year my sister is graduating from the university','This year my sister is graduating from university','My sister is graduating from the university this year','My sister is graduating from university this year'],'',0],
+['ru',27,'','Моя мама приезжает в 7 утра.',['My mom is arriving at 7 am','My mum is arriving at 7 am','My mom is arriving at 7 a.m','My mum is arriving at 7 a.m','My mom is arriving at seven in the morning','My mum is arriving at seven in the morning','My mom is arriving at 7 in the morning','My mum is arriving at 7 in the morning',"My mom's arriving at 7 am","My mum's arriving at 7 am"],'',0],
+['ru',27,'','прибыть, приехать',['arrive','to arrive'],'',0],
+['ru',27,'','угадать, догадаться',['guess','to guess'],'',0],
+['ru',27,'','время (в грамматике: Present Simple, Past Simple…)',['tense','a tense'],'',0],
+['gap',27,'время','What ___ is it? – It’s five o’clock.',['time'],'',0],
+['ru',27,'','Идёт снег.',['It is snowing',"It's snowing"],'',0],
+['ru',27,'','Идёт дождь.',['It is raining',"It's raining"],'',0],
+['ru',27,'','турнир',['tournament','a tournament'],'',0],
+['ru',27,'','театр',['theatre','theater','a theatre','a theater','the theatre','the theater'],'',0],
+['ru',27,'','неправильный, ошибочный',['wrong'],'',0],
+['ru',27,'','факультатив (курс по выбору)',['elective','an elective','an elective course','elective course'],'',0]
 ];
 const MM_N=10;
 let mm={list:[],i:0,ok:0,checked:false,back:{}};
@@ -4333,6 +4370,28 @@ const FX26=[
 ];
 FX.push.apply(FX,FX26);
 
+/* lesson 27 (main file 15.12): plans and things happening now, be + adjective */
+const CH27=[
+['pcf','My mom ___ at 7 am tomorrow.',['is arriving','arriving','arrive'],0,'a plan with a time → is + -ing'],
+['be','___ free on Monday.',["I'm not","I don't",'I not'],0,'free = an adjective → am not'],
+['pcf','Look! It ___ .',['is raining','raining','rains'],0,'now → is + -ing']
+];
+CH.push.apply(CH,CH27);
+const SJX27=[
+['Present Continuous: plans','My mom ___ (arrive) at 7 am tomorrow.',['is arriving','s arriving']],
+['Present Continuous: plans','This year my sister ___ (graduate) from the university.',['is graduating','s graduating']],
+['Present Continuous: plans','Look! They ___ (celebrate) his birthday.',['are celebrating','re celebrating']],
+['Present Continuous: plans','Take an umbrella! It ___ (rain).',['is raining','s raining']]
+];
+SJX.push.apply(SJX,SJX27);
+const FX27=[
+['pcf','I don’t free on Monday.',["I'm not free on Monday",'I am not free on Monday'],'free = an adjective → am not'],
+['pcf','My mom arriving at 7 am.',['My mom is arriving at 7 am',"My mom's arriving at 7 am"],'never drop is'],
+['pcf','This year my sister graduates from the university.',['This year my sister is graduating from the university'],'this year = this period → is + -ing'],
+['pcf','They celebrating his birthday now.',['They are celebrating his birthday now',"They're celebrating his birthday now"],'never drop are']
+];
+FX.push.apply(FX,FX27);
+
 /* ═══ Smart order for the games (Kate 08.12), like Fix & learn ═══
    state per item: 1 = not solved yet · 2 = solved after a mistake (one more right answer in a later round → 3) · 3 = learnt.
    Round = 50% latest lesson (not learnt) + 30% older lessons (not learnt) + 20% review of learnt items (longest unseen first).
@@ -4343,6 +4402,7 @@ tagL('bird',CH24.map(function(x){return x[1];}),24);
 tagL('runner',SJX24.map(function(x){return x[1];}),24);
 tagL('fix',FX24.map(function(x){return x[1];}),24);
 tagL('bird',CH26.map(function(x){return x[1];}),26);tagL('runner',SJX26.map(function(x){return x[1];}),26);tagL('fix',FX26.map(function(x){return x[1];}),26);
+tagL('bird',CH27.map(function(x){return x[1];}),27);tagL('runner',SJX27.map(function(x){return x[1];}),27);tagL('fix',FX27.map(function(x){return x[1];}),27);
 tagL('bird',CH25.map(function(x){return x[1];}),25);tagL('runner',SJX25.map(function(x){return x[1];}),25);tagL('fix',FX25.map(function(x){return x[1];}),25);
 function stOf(game,key){GZ.st=GZ.st||{};const g=GZ.st[game]||{};if(g[key])return g[key];
   const e=((GZ.items||{})[game]||{})[key];if(!e)return {s:1,t:0,w:0};
