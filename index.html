@@ -2629,7 +2629,7 @@ function blRender(){
     return;
   }
   const q=bl.list[bl.i];
-  setTimeout(function(){speak(q[0]);},250);
+  if(APP.cur==='blitz')setTimeout(function(){if(APP.cur==='blitz')speak(q[0]);},250);
   $('blBox').innerHTML='<div class="card-counter" style="margin-top:0;text-align:left">Question '+(bl.i+1)+' of '+bl.list.length+'</div><div class="bl-q">🎧 Listen…</div><div class="btn-row" style="margin-top:0"><button type="button" class="reset-btn" onclick="speak(bl.list[bl.i][0])">🔊 Listen again</button></div>'+
     '<input class="gap-input t2-in" id="blIn" autocomplete="off" aria-label="your short answer"><div class="btn-row"><button type="button" class="check-btn" onclick="blCheck()">Check</button></div><div id="blFb"></div>';
   bl.done=false;$('blIn').addEventListener('keydown',function(e){if(e.key==='Enter'){if(bl.done)blNext();else blCheck();}});$('blIn').focus();
