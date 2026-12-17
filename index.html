@@ -1896,6 +1896,10 @@ html.winter .house .sky::after{content:"❄ ❅ ❆ ❄ ❅ ❆";position:absolu
 .cal-day{background:#fff;border:1.5px solid #cfe0f0;border-radius:10px;text-align:center;padding:4px 2px;min-height:58px}
 .cal-day b{display:block;font-size:.7rem;color:#2E6FB0;font-family:'Jost',sans-serif;line-height:1.1}.cal-day b em{display:block;font-style:normal;font-size:.95rem;color:#132430}.cal-day span{font-size:1.05rem;line-height:1.3;word-break:break-all}
 .cal-day.plan{border-color:#F26D5B;background:#fff1ee}.cal-day.plan b em{color:#c62828}.cal-day i{font-style:normal;display:block}
+.cal-prog{display:flex;align-items:center;gap:8px;margin:2px 0 8px}.cal-pi{font-size:1.3rem}.cal-pq{font-size:1.1rem}
+.cal-pb{flex:1;height:14px;border-radius:8px;background:#e3ecf5;overflow:hidden;border:1.5px solid #cfe0f0}.cal-pb i{display:block;height:100%;width:45%;background:repeating-linear-gradient(45deg,#FFC24B 0 8px,#ffd77f 8px 16px)}
+.cal-day.today{border-color:#2E6FB0;border-width:2.5px}.cal-day u{display:block;text-decoration:none;font-size:.6rem;font-weight:800;color:#fff;background:#2E6FB0;border-radius:6px;margin:-2px 2px 2px}
+.cal-teach{background:#fff8e1;border:2px dashed #FFC24B;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.92rem}.cal-teach ol{margin:6px 0 0 18px;padding:0}.cal-teach li{margin:4px 0}.cal-teach i{color:#2E6FB0;font-style:normal}
 .cal-band{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:#FFC24B;border-radius:10px;padding:3px 4px;font-size:1rem}.cal-band span{font-weight:800;color:#8a5a00}.cal-band s{flex:1;text-decoration:none}
 .cal-leg{display:flex;flex-direction:column;gap:3px;font-size:.92rem}.cal-pl{color:#b3261e}
 .cal-tick.y{color:#2e7d32}.cal-tick.n{color:#c62828}
@@ -3262,7 +3266,7 @@ const CAL=[
 {n:'Lucy',av:'👩‍🎤',j:'singer',r:[['🧘','do yoga','do','does','doing',[0,1,2,3,4,5,6]],['🎤','sing in a café','sing','sings','singing',[4]],['📚','read books','read','reads','reading',[0,1,2,3]]],now:['🎵','record a new song','record','records','recording'],plan:['🎄','give a concert','give','gives','giving',6]},
 {n:'Mr Patel',av:'👨‍⚕️',j:'vet',r:[['🐾','work at the animal hospital','work','works','working',[0,1,2,3,4]],['🚲','ride a bike to work','ride','rides','riding',[0,1,2,3,4]],['🍳','cook dinner','cook','cooks','cooking',[0,1,2,3,4,5,6]]],now:['🏠','stay with his brother','stay','stays','staying'],plan:['🐄','visit a farm','visit','visits','visiting',4]},
 {n:'Olivia',av:'👩‍🎓',j:'student',r:[['🚌','go to university by bus','go','goes','going',[0,1,2,3,4]],['📖','study in the library','study','studies','studying',[0,1,2,3]],['🎾','play tennis','play','plays','playing',[5,6]]],now:['🚗','learn to drive','learn','learns','learning'],plan:['📦','move to a new flat','move','moves','moving',6]},
-{n:'Grandpa Jack',av:'👴',j:'pensioner',r:[['🌳','walk in the park','walk','walks','walking',[0,1,2,3,4,5,6]],['📰','read the newspaper','read','reads','reading',[0,1,2,3,4,5,6]],['🎣','go fishing','go','goes','going',[5,6]]],now:['⛵','build a boat','build','builds','building'],plan:['🎂','make a birthday cake','make','makes','making',3]}
+{n:'Grandpa Jack',av:'👴',j:'pensioner',r:[['🌳','walk in the park','walk','walks','walking',[0,1,2,3,4,5,6]],['📰','read the newspaper','read','reads','reading',[0,1,2,3,4,5,6]],['🎣','go fishing','go','goes','going',[5,6]]],now:['⛵','build a boat','build','builds','building'],plan:['🎂','make a cake for his grandson’s birthday','make','makes','making',3]}
 ];
 const CAL_D=['Mon 14','Tue 15','Wed 16','Thu 17','Fri 18','Sat 19','Sun 20'];
 let cal={list:[],i:0,ok:0,done:{}};
@@ -3271,17 +3275,28 @@ function calItems(p){return p.r.map(function(x,k){return {k:'r'+k,t:'r',x:x};}).
 function calCard(p){
   const grid='<div class="cal-grid">'+CAL_D.map(function(d,k){const ic=p.r.filter(function(x){return x[5].indexOf(k)>-1;}).map(function(x){return x[0];}).join('');
     const pl=p.plan[5]===k;const dd=d.split(' ');
-    return '<div class="cal-day'+(pl?' plan':'')+'"><b>'+dd[0]+'<em>'+dd[1]+'</em></b><span>'+ic+(pl?'<i>'+p.plan[0]+'</i>':'')+'</span></div>';}).join('')+
-    '<div class="cal-band"><span>…</span>'+new Array(7).fill(p.now[0]).join('<s></s>')+'<span>…</span></div></div>';
+    return '<div class="cal-day'+(pl?' plan':'')+(k===0?' today':'')+'">'+(k===0?'<u>today</u>':'')+'<b>'+dd[0]+'<em>'+dd[1]+'</em></b><span>'+ic+(pl?'<i>'+p.plan[0]+'</i>':'')+'</span></div>';}).join('')+
+    '</div><div class="cal-prog"><span class="cal-pi">'+p.now[0]+'</span><div class="cal-pb"><i></i></div><span class="cal-pq">🔨</span></div>';
   const it=calItems(p);
   return '<div class="cal-card"><div class="pf-who"><span class="pf-av">'+p.av+'</span><b>'+esc(p.n)+'</b><small>'+esc(p.j)+'</small></div><div class="cal-month">December</div>'+grid+
     '<div class="cal-leg">'+it.map(function(o){return '<span id="calL'+o.k+'"'+(o.t==='plan'?' class="cal-pl"':'')+'>'+o.x[0]+' '+esc(o.x[1])+' <b class="cal-tick"></b></span>';}).join('')+'</div></div>';
+}
+function calDays(d){const k=d.join(',');if(d.length===7)return 'every day';if(k==='0,1,2,3,4')return 'on weekdays';if(k==='5,6')return 'at weekends';
+  const W=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];if(d.length===1)return 'on '+W[d[0]]+'s';
+  if(d[d.length-1]-d[0]===d.length-1)return 'from '+W[d[0]]+' to '+W[d[d.length-1]];return 'on '+d.map(function(x){return W[x];}).join(', ');}
+function calTeach(p){
+  const W=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const seen={};const rows=calItems(p).map(function(o){const rest=o.x[1].split(' ').slice(1).join(' ');
+    if(o.t==='r'){const w=calDays(o.x[5]);const again=seen[w];seen[w]=1;return ['What '+(again?'else ':'')+'does '+p.n+' do '+w+'?',p.n+' '+o.x[3]+(rest?' '+rest:'')+' '+w+'.'];}
+    if(o.t==='now')return ['What is '+p.n+' doing these days? (not finished yet)',p.n+' is '+o.x[4]+(rest?' '+rest:'')+' these days.'];
+    return ['What is '+p.n+' doing on '+W[o.x[5]]+'?',p.n+' is '+o.x[4]+(rest?' '+rest:'')+' on '+W[o.x[5]]+'.'];});
+  return '<div class="cal-teach"><b>👩‍🏫 For Kate: helping questions → model answers</b><ol>'+rows.map(function(r){return '<li><i>'+esc(r[0])+'</i><br>'+esc(r[1])+'</li>';}).join('')+'</ol></div>';
 }
 function calRender(){
   const box=$('calBox');
   if(cal.i>=cal.list.length){box.innerHTML='<div class="feedback show ok">'+cal.ok+' good sentences</div><div class="btn-row"><button type="button" class="check-btn" onclick="calStart()">New round</button></div>';return;}
   const p=cal.list[cal.i];
-  box.innerHTML='<div class="q-count">'+(cal.i+1)+' / '+cal.list.length+'</div><div class="task-question">📆 Look at '+esc(p.n)+'’s calendar. Write about '+esc(p.n)+': the routine, what is going on these days and the plans.</div>'+calCard(p)+
+  box.innerHTML='<div class="q-count">'+(cal.i+1)+' / '+cal.list.length+'</div><div class="task-question">📆 Look at '+esc(p.n)+'’s calendar. Write about '+esc(p.n)+': the routine, what is going on these days and the plans.</div>'+calCard(p)+(TEACH?calTeach(p):'')+
     '<textarea class="gap-input cal-in" id="calIn" rows="5" autocomplete="off" spellcheck="false" placeholder="'+esc(p.n)+' …"></textarea>'+
     '<div class="btn-row"><button type="button" class="check-btn" onclick="calCheck()">Check</button></div><div id="calFb"></div>'+
     '<div class="btn-row"><button type="button" class="reset-btn" onclick="cal.i++;calRender()">Next person →</button></div>';
@@ -3489,7 +3504,7 @@ function tmAnswer(){
     if(c==='mm'){a=mm.list[mm.i][4][0];inp='mmIn';}
     else if(c==='fix'){a=fx.list[fx.i][2][0];inp='fxIn';}
     else if(c==='runner'){a=jmWord(SJ.items[SJ.i][2][0]).replace(/^doesnt /,"doesn't ").replace(/^dont /,"don't ");inp='sjIn';}
-    else if(c==='cal'){const p=cal.list[cal.i];a=calItems(p).map(function(o){return calEx(p,o);}).join(' ');inp='calIn';}
+    else if(c==='cal'){const p=cal.list[cal.i];a=calItems(p).map(function(o){return calEx(p,o);}).join('\n');inp='calIn';}
     else if(c==='mem'){a=mem.list[mem.i];inp='memIn';}
     else if(c==='pref'){a=pf.list[pf.i].model;inp='pfIn';}
     else if(c==='house'){a=hq.model;inp='hsIn';}
