@@ -4459,11 +4459,15 @@ function sjShow(){
   $('sjIn').value='';setTimeout(function(){try{$('sjIn').focus({preventScroll:true});}catch(e){}},50);
 }
 function sjM(n){return n*5;}
+function sjFix(a){return String(a).replace(/\b(is|are|do|does|was|were|have|has|ca)nt\b/g,"$1n't").replace(/\bwont\b/g,"won't").replace(/^m /,"'m ").replace(/^s /,"'s ").replace(/^re /,"'re ").replace(/^d /,"'d ");}
 function sjCheck(){
   if(SJ.over||SJ.anim)return;const it=SJ.items[SJ.i];const raw=$('sjIn').value;const v=jmNorm(raw);if(!v)return;
-  const good=it[2].map(jmNorm).indexOf(v)>-1;
-  const full=it[1].replace('___',it[2][0]).replace(/ \([^)]*\)/,'');
-  gzItem('runner',it[1],good);gzAns('runner',it[1],raw,good,it[2][0]);
+  /* the gap alone, or the gap with the words before it, or the whole sentence (Kate 17.12) */
+  const parts=it[1].replace(/ ?\([^)]*\)/,'').split('___'),pre=parts[0]||'',post=parts[1]||'';
+  const good=it[2].some(function(x){return [x,pre+x,pre+x+post].map(jmNorm).indexOf(v)>-1;});
+  const ans0=sjFix(it[2][0]);
+  const full=it[1].replace(/ ?\([^)]*\)/,'').replace('___',ans0).replace(/^([a-z])/,function(c){return c.toUpperCase();});
+  gzItem('runner',it[1],good);gzAns('runner',it[1],raw,good,ans0);
   if(good){
     SJ.ok++;SJ.streak++;addScore();
     const step=SJ.streak>=5?3:SJ.streak>=3?2:1;
