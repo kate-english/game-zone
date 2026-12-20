@@ -2199,7 +2199,7 @@ const TABS=['mm','bird','runner','snake','house','blitz','fix','algo','rules'];
 function showTab(id){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nav-pill').forEach(function(p){p.classList.remove('active');});$('tab-'+id).classList.add('active');const np=document.querySelector('.nav-pill[data-tab="'+id+'"]');if(np)np.classList.add('active');window.scrollTo(0,0);}
 let total=0;try{total=parseInt(localStorage.getItem('gym-naumov-total')||'0',10)||0;}catch(e){}
 function addScore(){total++;if(!TEACH)try{localStorage.setItem('gym-naumov-total',String(total));}catch(e){}gzPoint();if(window.lvlCheck)lvlCheck();}
-const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['rec','would recommend'],['pcf','Present Continuous: plans'],['t2','Task 2 questions']];
+const TOP=[['all','All topics'],['be','to be'],['thereis','there is / are'],['ps','Present Simple'],['q','Questions'],['short','Short answers'],['psc','Simple vs Continuous'],['freq','Frequency words'],['ing','to or -ing'],['rec','would recommend'],['pcf','Present Continuous: plans'],['obj','Object pronouns'],['det','some · any · much · many'],['t2','Task 2 questions']];
 const topic={bird:'all',runner:'all',fix:'all'};
 function chips(game){
   $('chips'+game[0].toUpperCase()+game.slice(1)).innerHTML=TOP.map(function(t){return '<button type="button" class="chip-btn'+(topic[game]===t[0]?' on':'')+'" onclick="setTopic(\''+game+'\',\''+t[0]+'\')">'+esc(t[1])+'</button>';}).join('');
@@ -2699,7 +2699,7 @@ const CH=[
 ];
 
 /* ═══ APP SHELL ═══ */
-const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['rec','👍','would recommend','I would recommend visiting it.'],['pcf','📅','Present Continuous: plans',"I'm visiting my grandma on Sunday."],['t2','📞','Task 2 questions','What is he like?']];
+const TOPICS=[['be','🙂','to be','I am · she is · they are'],['thereis','🏠','there is / are','There is a park.'],['ps','⏰','Present Simple','She works · I don\'t work'],['q','❓','Questions','Where does he live?'],['short','💬','Short answers','Yes, I do. · No, she isn\'t.'],['psc','🎬','Simple or Continuous','She works · She is working'],['freq','📅','Frequency words','always · usually · never'],['ing','❤️','to or -ing','I want to go · I enjoy going'],['rec','👍','would recommend','I would recommend visiting it.'],['pcf','📅','Present Continuous: plans',"I'm visiting my grandma on Sunday."],['obj','👉','Object pronouns','I like him. Call me!'],['det','🍎','some · any · much · many','some money · many pens · a lot of homework'],['t2','📞','Task 2 questions','What is he like?']];
 const SVG={
 speak:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#eaf2fb"/><circle cx="60" cy="60" r="38" fill="none" stroke="#dde3ea" stroke-width="9"/><path d="M60 22a38 38 0 0 1 36 50" fill="none" stroke="#3aa655" stroke-width="9" stroke-linecap="round"/><text x="60" y="70" font-family="Jost,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#132430">40</text><text x="150" y="58" font-size="38" text-anchor="middle">🎙</text><text x="150" y="94" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#F26D5B">Think · Speak</text></svg>',
 t2:'<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff6d6"/><rect x="18" y="22" width="92" height="40" rx="14" fill="#2E6FB0"/><path d="M40 62l-6 14 18-14z" fill="#2E6FB0"/><text x="64" y="47" font-family="Jost,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#fff">Do you…?</text><rect x="86" y="62" width="100" height="40" rx="14" fill="#3aa655"/><path d="M160 102l8 12-20-12z" fill="#3aa655"/><text x="136" y="87" font-family="Jost,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#fff">Yes, I do. I…</text><text x="168" y="40" font-size="26">📞</text></svg>',
@@ -4405,6 +4405,73 @@ const FX27=[
 ];
 FX.push.apply(FX,FX27);
 
+/* ═══ Lesson 30 (added 20.12): object pronouns · a / some / any / much / many / a lot of ═══ */
+const CH30=[
+['obj','This is Tom. I like ___ .',['him','he','his'],0,'after a verb: he → him'],
+['obj','Where is Anna? I can’t see ___ .',['her','she','hers'],0,'after a verb: she → her'],
+['obj','Please help ___ ! (I)',['me','I','my'],0,'I → me'],
+['obj','My parents are great. I love ___ .',['them','they','their'],0,'they → them'],
+['obj','We are at home. Call ___ !',['us','we','our'],0,'we → us'],
+['obj','I have a new phone. I like ___ .',['it','its','him'],0,'a thing → it'],
+['obj','Can you give ___ the book? (he)',['him','he','his'],0,'give him'],
+['obj','This present is for ___ . (you)',['you','your','yours'],0,'for you'],
+['obj','Listen to ___ ! (I)',['me','I','mine'],0,'listen to me'],
+['obj','The children are in the park. Look at ___ .',['them','they','their'],0,'look at them'],
+['obj','Kate is my teacher. I often ask ___ questions.',['her','she','hers'],0,'ask her'],
+['det','I don’t have ___ money.',['much','many','a'],0,'money = uncountable → much'],
+['det','How ___ pens have you got?',['many','much','any'],0,'pens = countable → many'],
+['det','How ___ homework do you have?',['much','many','a'],0,'homework = uncountable → much'],
+['det','There are ___ books on the table.',['some','any','much'],0,'+ plural → some'],
+['det','Is there ___ milk in the fridge?',['any','some','many'],0,'question → any'],
+['det','I haven’t got ___ brothers.',['any','some','much'],0,'negative → any'],
+['det','I have ___ dictionary.',['a','some','much'],0,'one thing → a'],
+['det','She has ___ friends.',['a lot of','much','a'],0,'a lot of + plural or uncountable'],
+['det','We have ___ homework today.',['a lot of','many','a'],0,'homework = uncountable → a lot of / much (not many)'],
+['det','Can I have ___ water, please?',['some','many','a'],0,'requests: some'],
+['det','There isn’t ___ time.',['much','many','a'],0,'time = uncountable → much'],
+['det','I need ___ paper.',['some','a','many'],0,'paper = uncountable → some'],
+['det','The news ___ good.',['is','are','am'],0,'news = uncountable → is']
+];
+CH.push.apply(CH,CH30);
+const SJX30=[
+['Object pronouns','This is my brother. I like ___ (he).',['him']],
+['Object pronouns','Where is your mum? I can’t see ___ (she).',['her']],
+['Object pronouns','Can you help ___ (I)?',['me']],
+['Object pronouns','My friends are funny. I like ___ (they).',['them']],
+['Object pronouns','Come with ___ (we)!',['us']],
+['Object pronouns','I have a cat. I love ___ (it).',['it']],
+['Object pronouns','Kate gives ___ (we) a lot of homework.',['us']],
+['Object pronouns','Tom is in the park. Let’s call ___ (he).',['him']],
+['Object pronouns','These flowers are for ___ (you).',['you']],
+['Object pronouns','Please tell ___ (I) about your weekend.',['me']],
+['some · any · much · many','How ___ (much / many) pens have you got?',['many']],
+['some · any · much · many','How ___ (much / many) money do you need?',['much']],
+['some · any · much · many','I don’t have ___ (some / any) brothers.',['any']],
+['some · any · much · many','There are ___ (some / any) apples in the bag.',['some']],
+['some · any · much · many','Is there ___ (some / any) milk?',['any']],
+['some · any · much · many','I haven’t got ___ (much / many) time.',['much']],
+['some · any · much · many','She has ___ (a lot of / much) friends.',['a lot of']],
+['some · any · much · many','The homework ___ (be) easy today.',['is']],
+['some · any · much · many','There ___ (be) some paper on the desk.',['is']],
+['some · any · much · many','There ___ (be) some pens on the desk.',['are']]
+];
+SJX.push.apply(SJX,SJX30);
+const FX30=[
+['obj','I like he.',['I like him'],'after a verb: him'],
+['obj','Can you help I?',['Can you help me'],'I → me'],
+['obj','Call we tomorrow!',['Call us tomorrow'],'we → us'],
+['obj','Where is Anna? I can’t see she.',['Where is Anna? I can’t see her',"Where is Anna? I can't see her"],'she → her'],
+['obj','I love my parents. I often help they.',['I love my parents. I often help them'],'they → them'],
+['det','How much pens have you got?',['How many pens have you got'],'pens = countable → many'],
+['det','How many homework do you have?',['How much homework do you have'],'homework = uncountable → much'],
+['det','I have many homework today.',['I have a lot of homework today','I have much homework today'],'homework = uncountable → a lot of'],
+['det','I don’t have some money.',["I don't have any money",'I do not have any money'],'negative → any'],
+['det','Have you got some brothers?',['Have you got any brothers'],'question → any'],
+['det','The homeworks are easy.',['The homework is easy'],'homework: no -s, is'],
+['det','The news are good.',['The news is good'],'news = uncountable → is']
+];
+FX.push.apply(FX,FX30);
+
 /* ═══ Smart order for the games (Kate 08.12), like Fix & learn ═══
    state per item: 1 = not solved yet · 2 = solved after a mistake (one more right answer in a later round → 3) · 3 = learnt.
    Round = 50% latest lesson (not learnt) + 30% older lessons (not learnt) + 20% review of learnt items (longest unseen first).
@@ -4415,6 +4482,7 @@ tagL('bird',CH24.map(function(x){return x[1];}),24);
 tagL('runner',SJX24.map(function(x){return x[1];}),24);
 tagL('fix',FX24.map(function(x){return x[1];}),24);
 tagL('bird',CH26.map(function(x){return x[1];}),26);tagL('runner',SJX26.map(function(x){return x[1];}),26);tagL('fix',FX26.map(function(x){return x[1];}),26);
+tagL('bird',CH30.map(function(x){return x[1];}),30);tagL('runner',SJX30.map(function(x){return x[1];}),30);tagL('fix',FX30.map(function(x){return x[1];}),30);
 tagL('bird',CH27.map(function(x){return x[1];}),27);tagL('runner',SJX27.map(function(x){return x[1];}),27);tagL('fix',FX27.map(function(x){return x[1];}),27);
 tagL('bird',CH25.map(function(x){return x[1];}),25);tagL('runner',SJX25.map(function(x){return x[1];}),25);tagL('fix',FX25.map(function(x){return x[1];}),25);
 function stOf(game,key){GZ.st=GZ.st||{};const g=GZ.st[game]||{};if(g[key])return g[key];
@@ -4438,7 +4506,7 @@ function gzPick(game,pool,n,kf){
   return shuf(out);
 }
 
-const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'rec':['would recommend'],'pcf':['Present Continuous: plans'],'t2':['Task 2']};
+const SJT={'be':['to be'],'thereis':['there is / are'],'ps':['Present Simple','Present Simple −'],'q':['Questions'],'short':['Short answers'],'psc':['Simple vs Continuous'],'freq':['Frequency words'],'ing':['verb + -ing','verb + to','to or -ing'],'rec':['would recommend'],'pcf':['Present Continuous: plans'],'obj':['Object pronouns'],'det':['some · any · much · many'],'t2':['Task 2']};
 function sjBank(){
   const all=JMS.filter(function(x){return /\(/.test(x[1]);}).concat(SJX);
   if(!topic.runner||topic.runner==='all')return all;
