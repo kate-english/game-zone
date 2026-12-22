@@ -644,6 +644,13 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .onedoor span{font-size:3rem}.onedoor b{font-size:1.4rem}
 .hid-list{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:8px 0}
 .hid-r{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.6)}
+.cp-stage{position:relative;display:flex;flex-direction:column;align-items:center;margin:4px auto 6px;padding:8px;border-radius:22px;background:linear-gradient(160deg,rgba(255,240,246,.8),rgba(233,221,255,.6));max-width:320px}
+.outfit{width:100%;max-width:210px;height:auto;display:block}
+.cp-name{font-weight:700;margin-top:2px}
+.cp-chips .wchip{cursor:pointer}
+.nm-box{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.6)}
+.wl-row{display:flex;align-items:flex-start;gap:8px}.wl-row .wrongline{flex:1}
+.nm-q{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(160,140,220,.6);background:rgba(255,255,255,.7);color:#6B4E9B;font-weight:800;font-size:1rem;line-height:1;margin-top:4px;cursor:pointer}
 
 /* ---------- scene animations (all share one 6 s timeline) ---------- */
 .a{transform-box:fill-box;}
@@ -2527,6 +2534,7 @@ const GAMES = [
   { id: "react", name: "React!", icon: "😮", desc: "A friend tells you some news. Choose the right reaction, then say a full answer." },
   { id: "wordsearch", name: "Word search", icon: "🔎", desc: "Find the hidden words in the letters. Each word opens a question." },
   { id: "spin",    name: "Spin & speak",    icon: "🎡", desc: "Spin the wheel and talk for one minute." },
+  { id: "compl",   name: "Compliment it!", icon: "💐", desc: "Compliment a friend's outfit, add one question or comment, then report what they said." },
   { id: "board",   name: "Board game",  icon: "🎲", desc: "Roll the dice and answer a question from any topic we've covered." }
 ];
 const G = id => GAMES.find(g => g.id === id);
@@ -2713,7 +2721,7 @@ function hubMine(id) { HUB = { kind: KIND, adapt: false }; startGame("tower", [i
 function topicsOf(gid) { return TOPICS.filter(t => TOPIC_GAMES[t.id].includes(gid)); }
 /* ---------- ACTIVITIES: shop window with live previews ---------- */
 const TRAINS = { battle: "Grammar + Words", skyjump: "Grammar + Words", clock: "Grammar + Words", catch: "Grammar", hunt: "Grammar", door: "Grammar", build: "Grammar", judge: "Grammar",
-  tower: "Your mistakes", scene: "Speaking", board: "Speaking + Grammar", tf: "Words", alias: "Words + Speaking", guess: "Words", wordsearch: "Words", react: "Words + Speaking" };
+  tower: "Your mistakes", scene: "Speaking", board: "Speaking + Grammar", tf: "Words", alias: "Words + Speaking", guess: "Words", wordsearch: "Words", react: "Words + Speaking", compl: "Speaking + Grammar" };
 const ACT_OUT = ["memory", "spin", "build", "judge"];   // dull formats stay only inside Grammar / Vocabulary / Speaking
 function preview(id) {
   const P = {
@@ -2730,6 +2738,7 @@ function preview(id) {
     alias: `<rect width="160" height="90" fill="#FFF8EC"/><g class="pv-pulse"><path d="M30 20 h100 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-70 l-14 12 v-12 h-16 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#F2A541"/><text x="80" y="45" font-size="11" text-anchor="middle" fill="#333">It's when you…</text></g>`,
     guess: `<rect width="160" height="90" fill="#FFFBEA"/><circle class="pv-glow" cx="80" cy="40" r="18" fill="#FFE066"/><rect x="72" y="58" width="16" height="12" rx="2" fill="#999"/>`,
     wordsearch: `<rect width="160" height="90" fill="#F3F0FF"/>${Array.from({length:24},(_,k)=>`<text x="${22+(k%8)*17}" y="${26+Math.floor(k/8)*20}" font-size="10" text-anchor="middle" fill="#555">${"CALMRELIEFCHILLTWISTOKAY"[k]}</text>`).join("")}<rect class="pv-sweep" x="12" y="15" width="68" height="15" rx="7" fill="rgba(123,63,242,.25)"/>`,
+    compl: `<rect width="160" height="90" fill="#FFF0F6"/><g transform="translate(18 4) scale(.33)">${outfitSVG(OUTFITS[0], false).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g><g class="pv-pop"><rect x="74" y="18" width="80" height="22" rx="10" fill="#fff" stroke="#E7A"/><text x="114" y="33" font-size="8.5" text-anchor="middle" fill="#333">I love your dress!</text></g><g class="pv-pop d2"><rect x="74" y="50" width="80" height="22" rx="10" fill="#E9DDFF" stroke="#B9A"/><text x="114" y="65" font-size="8.5" text-anchor="middle" fill="#333">Where did you get it?</text></g>`,
     scene: `<rect width="160" height="90" fill="#EEF4FF"/><g class="pv-pop"><rect x="14" y="14" width="80" height="22" rx="10" fill="#fff" stroke="#9CC"/><text x="54" y="29" font-size="9" text-anchor="middle" fill="#333">How was your trip?</text></g><g class="pv-pop d2"><rect x="66" y="50" width="80" height="22" rx="10" fill="#E9DDFF" stroke="#B9A"/><text x="106" y="65" font-size="9" text-anchor="middle" fill="#333">🎙️ It was…</text></g>`,
     board: `<rect width="160" height="90" fill="#FFF7E8"/>${Array.from({length:8},(_,k)=>`<rect x="${10+k*18}" y="56" width="16" height="16" rx="4" fill="${["#FFD0E6","#C8F0F2","#E6F7B8","#D9C8FF"][k%4]}"/>`).join("")}<g class="pv-hop"><text x="16" y="52" font-size="14">🧚</text></g><text class="pv-pop" x="124" y="36" font-size="22">🎲</text>`,
     react: `<rect width="160" height="90" fill="#FFF0F6"/><rect x="16" y="16" width="86" height="22" rx="10" fill="#fff" stroke="#E7A"/><text x="59" y="31" font-size="9" text-anchor="middle" fill="#333">I got the job!</text><text class="pv-pop" x="124" y="66" font-size="26" text-anchor="middle">😮</text>`
@@ -2800,7 +2809,7 @@ function startGame(gid, ids) {
   if (ids[0] === "__speak") ids = gid === "spin" ? TOPICS.map(t => t.id) : ids;
   ({ battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
      skyjump: skyjump, hunt: hunt, sort: sortGame, letter: letter, door: door, build: build, judge: judge, tf: tfGame, guess: guess,
-     board: board, bingo: bingo, wordsearch: wordsearch, scene: scene, react: react, alias: alias })[gid](ids);
+     board: board, bingo: bingo, wordsearch: wordsearch, scene: scene, react: react, alias: alias, compl: compl })[gid](ids);
 }
 function endScreen(title, lines, gid, ids) {
   app().innerHTML = header(title, BACK) + `<section class="card center"><div class="end-ic">🎉</div>${lines}
@@ -2987,7 +2996,8 @@ function towerSetup() {
 }
 let NEWBLK = false;
 function tower(ids) {
-  let pool = ids[0] === "all" ? MIST : MIST.filter(m => ids.includes(m.t));
+  const disc = new Set((S.disc || []).map(d => d.s));
+  let pool = (ids[0] === "all" ? MIST : MIST.filter(m => ids.includes(m.t))).filter(m => !disc.has(m.s));
   const fresh = shuffle(pool.filter(m => !S.fixed[m.id])), old = shuffle(pool.filter(m => S.fixed[m.id]));
   pool = fresh.concat(old).slice(0, 10);
   let i = 0, built = 0;
@@ -3002,9 +3012,9 @@ function tower(ids) {
     app().innerHTML = header("🧱 Tower", BACK) + `
     <div class="tower-wrap"><div class="tower" aria-hidden="true">${blocks}<div class="ground"></div></div>
     <section class="card"><div class="lbl">Mistake ${i + 1} of ${pool.length} · from ${m.L}${S.fixed[m.id] ? " · fixed before" : ""}</div>
-    <div class="q wrongline">${esc(m.s)}</div>
+    <div class="wl-row"><div class="q wrongline">${esc(m.s)}</div><button class="nm-q" id="nm" title="Not a mistake? Discuss with Kate" aria-label="Not a mistake?">?</button></div>
     <div class="typed"><input id="ans" autocomplete="off" spellcheck="false" placeholder="Write it correctly"><button class="primary" id="go">Check</button></div>
-    <button class="link" id="hint">Hint</button><div id="fb"></div></section></div>`;
+    <button class="link" id="hint">Hint</button><div id="nmBox"></div><div id="fb"></div></section></div>`;
     const inp = $("#ans"), fb = $("#fb"); inp.focus();
     if (/^Translate:/.test(m.s)) inp.placeholder = "Translate into English";
     const win = () => { built++; NEWBLK = true; S.fixed[m.id] = today(); save(); addPts(2, m.t !== "gen" ? m.t : null, "tower");
@@ -3022,6 +3032,16 @@ function tower(ids) {
     $("#go").onclick = check;
     inp.onkeydown = e => { if (e.key === "Enter") { if ($("#next")) $("#next").click(); else check(); } };
     $("#hint").onclick = () => { $("#hint").textContent = "Hint: " + m.h; };
+    $("#nm").onclick = () => {
+      if ($("#nmBox").innerHTML) { $("#nmBox").innerHTML = ""; return; }
+      $("#nmBox").innerHTML = `<div class="nm-box"><p class="hint">Think this sentence is fine, or the task is strange? Take it out of your tower and we'll talk about it at the lesson.</p>
+        <textarea id="nmT" class="bigbox" rows="2" placeholder="Why? (optional)"></textarea>
+        <div class="row"><button class="primary" id="nmGo">Take it out · discuss with Kate</button></div></div>`;
+      $("#nmGo").onclick = () => {
+        S.disc = S.disc || []; S.disc.push({ s: m.s, d: today(), t: $("#nmT").value.trim() }); save();
+        toast("Taken out. It's in your report for Kate."); i++; draw();
+      };
+    };
   };
   draw();
 }
@@ -3469,7 +3489,7 @@ function applyHidden() {
   });
 }
 function hideIds() {
-  const ids = CURIDS.includes("__speak") ? [] : CURIDS;
+  const ids = CURIDS.includes("__speak") || CURGAME === "compl" ? [] : CURIDS;
   return ids.filter(id => KINDS.voc.ids.includes(id));
 }
 function hideOpen() {
@@ -3495,8 +3515,12 @@ function settingsOpen() {
     <div class="lbl">Words I know (hidden)</div>
     ${hid.length ? `<div class="hid-list">${hid.map((w, k) => `<div class="hid-r"><span>${esc(w)}</span><button class="ghost" data-k="${k}">↺ Bring back</button></div>`).join("")}</div>`
       : `<p class="hint">No hidden words yet. In a Vocabulary game, tap 🙈 to hide a word you know well.</p>`}
+    <div class="lbl" style="margin-top:10px">Mistakes to discuss with Kate</div>
+    ${(S.disc || []).length ? `<div class="hid-list">${S.disc.map((d, k) => `<div class="hid-r"><span>${esc(d.s)}</span><button class="ghost" data-d="${k}">↺ Bring back</button></div>`).join("")}</div>`
+      : `<p class="hint">None. In the Tower, tap the ? next to a sentence to take it out.</p>`}
     <div class="row center"><button class="primary" id="stX">Close</button></div></div></div>`);
-  document.querySelectorAll("#stSheet .hid-r button").forEach(b => b.onclick = () => { S.hid.splice(+b.dataset.k, 1); save(); applyHidden(); settingsOpen(); });
+  document.querySelectorAll("#stSheet .hid-r button[data-k]").forEach(b => b.onclick = () => { S.hid.splice(+b.dataset.k, 1); save(); applyHidden(); settingsOpen(); });
+  document.querySelectorAll("#stSheet .hid-r button[data-d]").forEach(b => b.onclick = () => { S.disc.splice(+b.dataset.d, 1); save(); settingsOpen(); });
   $("#stX").onclick = () => $("#stSheet").remove();
   $("#stSheet").onclick = e => { if (e.target.id === "stSheet") $("#stSheet").remove(); };
 }
@@ -3519,7 +3543,7 @@ Days: ${daysPlayed.join(", ") || "—"}
 Stars (weeks with the goal): ${starCount()}
 Mistakes fixed: ${Object.keys(S.fixed).length} / ${MIST.length}
 Points by topic (all time): ${top.map(x => x[0] + " " + x[1]).join(", ") || "—"}
-Sounds: ${S.games.sounds || 0} points${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${weekFb(ws, we)}`;
+Sounds: ${S.games.sounds || 0} points${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\n🤔 Mistakes to discuss with Kate:\n" + S.disc.map(d => `- ${d.d} · "${d.s}"${d.t ? ": " + d.t : ""}`).join("\n") : ""}${weekFb(ws, we)}`;
   app().innerHTML = header("📋 My report") + `<section class="card"><p>Show this at the lesson or copy it and send it to Kate.</p><pre class="rep">${esc(txt)}</pre>
   <div class="row"><button class="primary" id="cp">Copy</button></div></section>`;
   $("#cp").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied!")).catch(() => toast("Select the text and copy it.")); };
@@ -3575,6 +3599,7 @@ function fits(gid, id) {
   });
   KINDS.voc.ids.forEach(id => { if (TOPIC_GAMES[id]) TOPIC_GAMES[id] = TOPIC_GAMES[id].filter(g => g !== "catch"); });  // Catch is for Grammar only
   TOPIC_GAMES.rx = ["react"];
+  TOPIC_GAMES.cp = ["compl"];   // Compliments: one activity of its own
 })();
 
 /* ---------- SMART PICK ----------
@@ -4418,6 +4443,162 @@ function wordsearch(ids) {
   }
   $("#wsHint").onclick = () => { if (hint < 0 || found[hint]) hint = found.indexOf(false); if (hint < 0) return; draw(); $("#fb").innerHTML = `<div class="hint">Look at the yellow ${pos[hint][1] - pos[hint][0] === 1 ? "row" : "column"}: there is a word there.</div>`; };
   $("#wsGive").onclick = () => { const wi = (hint >= 0 && !found[hint]) ? hint : found.indexOf(false); if (wi >= 0) foundIt(wi, true); };
+  draw();
+}
+
+/* ---------- COMPLIMENT IT! (Lessons 1–3: "Your turn — compliment these outfits!") ----------
+   The only activity of the Compliments topic: give a compliment + a follow-up question OR a comment,
+   hear the friend's answer, then report it (reported speech, as in the lesson). */
+const OUTFITS = [
+  { who: "Mia", he: 0, hair: "#5B3A24", long: 1, parts: [["dress", "polka", "#E0626A"], ["heels", "#E0626A"]], focus: [120, 120],
+    item: "dress", words: ["a polka-dot print", "kitten heels"], reply: "Oh, thanks! I got it on sale.",
+    rep: ["She said she had got it on sale.", "She said she got it on sale."] },
+  { who: "Tom", he: 1, hair: "#2b1d14", parts: [["jumper", "stripe", "#4E8FD1"], ["trousers", null, "#34495E"], ["loafers"]], focus: [130, 100],
+    item: "jumper", words: ["a striped pattern", "oversized"], reply: "Thanks! It was a present from my gran.",
+    rep: ["He said it had been a present from his gran.", "He said it was a present from his gran."] },
+  { who: "Anna", he: 0, hair: "#c98f3a", long: 1, parts: [["top", null, "#FFFFFF"], ["skirt", null, "#2B2D42"], ["bag", "leopard"], ["heels", "#2B2D42"]], focus: [158, 150],
+    item: "bag", words: ["a leopard print", "a mini bag", "a chain-strap bag"], reply: "Thank you! I bought it in Milan.",
+    rep: ["She said she had bought it in Milan.", "She said she bought it in Milan."] },
+  { who: "Max", he: 1, hair: "#7A4A2A", parts: [["shirt", "check", "#C0392B"], ["trousers", null, "#3B5BA5"], ["loafers"]], focus: [130, 100],
+    item: "shirt", words: ["a checked pattern", "a flannel shirt"], reply: "Thanks! I've had it for years.",
+    rep: ["He said he had had it for years."] },
+  { who: "Lena", he: 0, hair: "#2b1d14", long: 1, parts: [["bomber", null, "#3FA066"], ["wide", null, "#F4E9D8"], ["loafers"]], focus: [130, 96],
+    item: "jacket", words: ["a bomber jacket", "wide-leg"], reply: "Thank you! My sister made it.",
+    rep: ["She said her sister had made it.", "She said her sister made it."] },
+  { who: "Sam", he: 1, hair: "#222", parts: [["tee", null, "#FFC24B"], ["trousers", null, "#555"], ["loafers"]], focus: [100, 104],
+    item: "T-shirt", words: ["a graphic tee"], reply: "Thanks! I'm wearing it for the first time today.",
+    rep: ["He said he was wearing it for the first time that day.", "He said he was wearing it for the first time today."] },
+  { who: "Zoe", he: 0, hair: "#C0392B", long: 1, parts: [["crop", null, "#C98FD1"], ["maxi", null, "#6B4E9B"], ["heels", "#6B4E9B"]], focus: [124, 160],
+    item: "skirt", words: ["a maxi skirt", "cropped", "a colour palette"], reply: "Thanks! I'll lend it to you if you want.",
+    rep: ["She said she would lend it to me if I wanted.", "She said she'd lend it to me if I wanted."] },
+  { who: "Ben", he: 1, hair: "#5B3A24", parts: [["tee", null, "#FFFFFF"], ["trousers", null, "#C9A27A"], ["loafers", "#7A4A2A"]], focus: [118, 240],
+    item: "shoes", words: ["a pair of loafers", "smart-casual"], reply: "Oh, thanks! They're really comfortable.",
+    rep: ["He said they were really comfortable."] }
+];
+const COMPL_BACK = [
+  { q: "Your friend: “I love your earrings!”", o: ["Oh, thanks! They were a present from my sister.", "Yes, I know.", "No, they're old and ugly."] },
+  { q: "Your friend: “That colour really suits you.”", o: ["Thank you! I wasn't sure about it at first.", "It suits me, yes.", "Why do you say that?"] },
+  { q: "Your friend: “Your new haircut looks great!”", o: ["Oh, thanks! I went to a new place last week.", "Thanks. Your hair is bad.", "It's a haircut."] },
+  { q: "Your friend: “Mmm, this cake tastes amazing! Did you make it?”", o: ["Thanks! Yes, it's my mum's recipe.", "Of course I made it.", "No. Why?"] }
+];
+const COMPL_PHRASES = ["I love your …", "It really suits you.", "That colour goes with your eyes.", "It looks really …", "Where did you get it?", "Is it new?", "It looks really comfortable."];
+function outfitSVG(o, glow) {
+  const sk = "#F2C9A0", d = [];
+  const pat = (p, base) => p ? `url(#p-${p})` : base;
+  const P = Object.fromEntries(o.parts.map(x => [x[0], x]));
+  const legs = P.dress ? `<rect x="88" y="196" width="9" height="44" rx="4" fill="${sk}"/><rect x="104" y="196" width="9" height="44" rx="4" fill="${sk}"/>` : "";
+  const defs = `<defs>
+    <pattern id="p-polka" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${(P.dress || [])[2] || "#E0626A"}"/><circle cx="6" cy="6" r="2.4" fill="#fff"/></pattern>
+    <pattern id="p-stripe" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="10" height="5" fill="${(P.jumper || [])[2] || "#4E8FD1"}"/></pattern>
+    <pattern id="p-check" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#F4E9D8"/><rect width="14" height="6" fill="${(P.shirt || [])[2] || "#C0392B"}" opacity=".75"/><rect width="6" height="14" fill="${(P.shirt || [])[2] || "#C0392B"}" opacity=".75"/></pattern>
+    <pattern id="p-leopard" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="14" height="12" fill="#E8B56A"/><ellipse cx="4" cy="4" rx="2.6" ry="2" fill="#5B3A24"/><ellipse cx="11" cy="9" rx="2.4" ry="1.8" fill="#5B3A24"/></pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FFF6B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6B0" stop-opacity="0"/></radialGradient></defs>`;
+  if (glow) d.push(`<circle cx="${o.focus[0]}" cy="${o.focus[1]}" r="34" fill="url(#glow)"/>`);
+  // legs / bottoms
+  if (P.trousers) d.push(`<rect x="84" y="136" width="15" height="104" rx="5" fill="${P.trousers[2]}"/><rect x="101" y="136" width="15" height="104" rx="5" fill="${P.trousers[2]}"/>`);
+  if (P.wide) d.push(`<path d="M82 136 H118 L128 240 H104 L100 170 L96 240 H72Z" fill="${P.wide[2]}" stroke="#D8C8AE"/>`);
+  if (P.skirt) d.push(`<path d="M82 136 H118 L124 182 H76Z" fill="${P.skirt[2]}"/><rect x="88" y="182" width="9" height="58" rx="4" fill="${sk}"/><rect x="104" y="182" width="9" height="58" rx="4" fill="${sk}"/>`);
+  if (P.maxi) d.push(`<path d="M84 132 H116 L136 238 H64Z" fill="${P.maxi[2]}"/><path d="M90 150 L80 236 M100 150 V236 M110 150 L120 236" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>`);
+  d.push(legs);
+  // tops
+  const arms = c => `<rect x="58" y="82" width="15" height="62" rx="7" fill="${c}"/><rect x="127" y="82" width="15" height="62" rx="7" fill="${c}"/><circle cx="65" cy="148" r="7" fill="${sk}"/><circle cx="135" cy="148" r="7" fill="${sk}"/>`;
+  if (P.dress) d.push(arms(pat("polka")) + `<path d="M74 78 H126 L132 120 L146 198 H54 L68 120Z" fill="${pat(P.dress[1], P.dress[2])}"/>`);
+  if (P.jumper) d.push(arms(pat("stripe")) + `<rect x="66" y="78" width="68" height="66" rx="14" fill="${pat(P.jumper[1], P.jumper[2])}"/><rect x="66" y="134" width="68" height="10" rx="5" fill="${P.jumper[2]}"/>`);
+  if (P.shirt) d.push(arms(pat("check")) + `<rect x="72" y="78" width="56" height="64" rx="10" fill="${pat("check")}"/><path d="M90 78 L100 92 L110 78" fill="#fff" stroke="#999"/><line x1="100" y1="92" x2="100" y2="140" stroke="#999"/>`);
+  if (P.bomber) d.push(arms(P.bomber[2]) + `<rect x="68" y="78" width="64" height="62" rx="14" fill="${P.bomber[2]}"/><rect x="68" y="132" width="64" height="10" rx="4" fill="#2F7A50"/><line x1="100" y1="80" x2="100" y2="138" stroke="#C9A227" stroke-width="2.5"/><rect x="58" y="136" width="15" height="7" fill="#2F7A50"/><rect x="127" y="136" width="15" height="7" fill="#2F7A50"/>`);
+  if (P.tee) d.push(`<rect x="62" y="80" width="13" height="26" rx="6" fill="${P.tee[2]}" stroke="#ddd"/><rect x="125" y="80" width="13" height="26" rx="6" fill="${P.tee[2]}" stroke="#ddd"/><rect x="63" y="104" width="11" height="40" rx="5" fill="${sk}"/><rect x="126" y="104" width="11" height="40" rx="5" fill="${sk}"/><circle cx="68" cy="148" r="6" fill="${sk}"/><circle cx="131" cy="148" r="6" fill="${sk}"/><rect x="72" y="78" width="56" height="62" rx="10" fill="${P.tee[2]}" stroke="#ddd"/><text x="100" y="116" text-anchor="middle" font-size="24">⚡</text>`);
+  if (P.top) d.push(arms(P.top[2]) + `<rect x="72" y="78" width="56" height="60" rx="10" fill="${P.top[2]}" stroke="#ddd"/>`);
+  if (P.crop) d.push(arms(P.crop[2]) + `<rect x="70" y="78" width="60" height="52" rx="12" fill="${P.crop[2]}"/><rect x="84" y="128" width="32" height="6" fill="${sk}"/>`);
+  // shoes
+  if (P.heels) d.push(`<path d="M84 240 h16 v6 h-16z M102 240 h16 v6 h-16z" fill="${P.heels[1]}"/><rect x="96" y="244" width="3" height="8" fill="${P.heels[1]}"/><rect x="114" y="244" width="3" height="8" fill="${P.heels[1]}"/>`);
+  if (P.loafers) d.push(`<ellipse cx="90" cy="244" rx="12" ry="6" fill="${P.loafers[1] || "#3A2A1E"}"/><ellipse cx="112" cy="244" rx="12" ry="6" fill="${P.loafers[1] || "#3A2A1E"}"/><rect x="84" y="240" width="10" height="2.5" fill="#C9A227"/><rect x="106" y="240" width="10" height="2.5" fill="#C9A227"/>`);
+  if (P.bag) d.push(`<path d="M135 146 Q150 120 160 146" stroke="#C9A227" stroke-width="2" fill="none" stroke-dasharray="3 2"/><rect x="144" y="144" width="30" height="22" rx="6" fill="url(#p-leopard)" stroke="#8B5E3C"/>`);
+  // neck + head + hair
+  d.push(`<rect x="94" y="66" width="12" height="14" fill="${sk}"/>`);
+  const hairBack = o.long ? `<path d="M76 48 Q74 20 100 18 Q126 20 124 48 L128 96 Q114 88 112 70 L88 70 Q86 88 72 96Z" fill="${o.hair}"/>` : "";
+  d.push(hairBack + `<circle cx="100" cy="46" r="21" fill="${sk}"/><path d="M79 42 Q82 22 100 22 Q118 22 121 42 Q110 32 100 32 Q88 32 79 42Z" fill="${o.hair}"/>
+    <circle cx="93" cy="47" r="2.2" fill="#132430"/><circle cx="107" cy="47" r="2.2" fill="#132430"/><path d="M93 56 Q100 62 107 56" stroke="#132430" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="88" cy="54" r="3.5" fill="#F4A6A6" opacity=".6"/><circle cx="112" cy="54" r="3.5" fill="#F4A6A6" opacity=".6"/>`);
+  if (glow) d.push(`<text x="${o.focus[0] + 18}" y="${o.focus[1] - 18}" font-size="18">✨</text>`);
+  return `<svg viewBox="20 6 170 254" class="outfit">${defs}${d.join("")}</svg>`;
+}
+function compl(ids) {
+  const items = smartPick(OUTFITS.map(o => Object.assign({ topic: "cp", q: o.who + o.item }, o)), 6);
+  const backs = shuffle(COMPL_BACK.slice());
+  let i = 0, total = 0, alive = true;
+  const draw = () => {
+    if (!alive) return;
+    if (i >= items.length) { if (total >= items.length * 3) addPts(3, null, "compl");
+      return endScreen("Compliment it!", `<h2>${total} points</h2><p>${total >= items.length * 3 ? "+3 bonus! Lovely compliments." : "Compliment, then one question or one comment. That's the secret."}</p>`, "compl", ids); }
+    const o = items[i], rk = "cp" + i + "_" + Date.now(), pr = o.he ? "him" : "her";
+    app().innerHTML = header("💐 Compliment it!", BACK) + `<section class="card cp-card"><div class="catch-hud"><span>${i + 1} of ${items.length}</span><span>⭐ ${total}</span></div>
+      <div class="cp-stage">${outfitSVG(o, true)}<div class="cp-name">${esc(o.who)}</div></div>
+      <p class="q center">Compliment ${pr} on the ${esc(o.item)} ✨, then add <b>a follow-up question</b> or <b>a comment</b> (just one).</p>
+      <textarea id="cpT" class="bigbox" rows="2" placeholder="Write it here, or just record it"></textarea>
+      <div class="row center"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','compl')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled>▶ Listen to me</button><button class="primary" id="cpGo">Check</button></div>
+      <div id="fb"></div></section>`;
+    const phrases = () => `<div class="expect"><div class="lbl">Phrases you could use</div>
+        <div class="wchips">${COMPL_PHRASES.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>
+        <div class="lbl" style="margin-top:8px">Words for this outfit</div><div class="wchips">${o.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>
+        <p class="hint">Want to try again with some of these? Record once more.</p>
+        <div class="row center"><button class="ghost rec" onclick="toggleRec('${rk}b','compl')" id="rb${rk}b">🎙️ Record again</button><button class="ghost" id="pb${rk}b" onclick="playMine('${rk}b')" disabled>▶ Listen</button></div></div>`;
+    $("#cpGo").onclick = () => {
+      if (REC.rec && REC.rec.state === "recording") REC.rec.stop();
+      const txt = $("#cpT").value.trim();
+      if (txt.split(/\s+/).length < 3 && !REC.urls[rk]) return toast("Say it (🎙️ Record) or write it first.");
+      $("#cpGo").remove();
+      if (txt.split(/\s+/).length < 3) {
+        // voice only: she checks herself
+        $("#fb").innerHTML = `<p class="hint">Listen to yourself. What did you say? Tick what you did.</p>
+          <div class="row center"><button class="ghost" onclick="playMine('${rk}')">▶ Listen to me</button></div>
+          <div class="opts">${["A compliment", "A follow-up question or a comment", "I named the thing"].map((x, k) => `<button class="opt" data-k="${k}">${x}</button>`).join("")}</div>
+          <div class="row"><button class="primary" id="selfOk">Done ✓</button></div>`;
+        document.querySelectorAll("#fb .opt").forEach(b => b.onclick = () => b.classList.toggle("right"));
+        $("#selfOk").onclick = () => { const got = document.querySelectorAll("#fb .opt.right").length; total += got; if (got) addPts(got, "cp", "compl"); mark(o, got >= 2); after(""); };
+        return;
+      }
+      const low = txt.toLowerCase();
+      const c1 = /\b(love|like|suits?|looks?|goes? (really )?(well )?with|great|amazing|gorgeous|beautiful|lovely|cool|stylish|fantastic|perfect)\b/.test(low);
+      const q = /\?/.test(txt), sents = txt.split(/[.!?]+/).filter(s => s.trim().split(/\s+/).length >= 2).length;
+      const c2 = q || sents >= 2, both = q && sents >= 3;
+      const c3 = o.words.some(w => low.includes(w.replace(/^(a pair of|an?) /, "").toLowerCase())) || low.includes(o.item.toLowerCase());
+      let got = [c1, c2, c3].filter(Boolean).length; total += got; if (got) addPts(got, "cp", "compl"); mark(o, got >= 2);
+      const line = (ok, t) => `<div>${ok ? "✅" : "▫️"} ${t}</div>`;
+      after(`<div class="${got >= 2 ? "good" : "bad"}">${line(c1, "A compliment")}${line(c2, "A follow-up question or a comment")}${line(c3, "You named the thing")}
+        ${both ? "<div>💡 A question AND a comment at once can feel like a lot. One is enough.</div>" : ""}</div>`);
+    };
+    const after = top => {
+      $("#fb").innerHTML = top + phrases() + `
+        <div class="sc-models"><span class="lbl">For example</span><div class="sc-m">I love your ${esc(o.words[0].replace(/^an? /, "").replace(/^a pair of /, ""))} ${esc(o.item === "shoes" ? "" : o.item)}! ${o.he ? "It" : "It"} really suits you. Where did you get ${o.item === "shoes" ? "them" : "it"}?</div></div>
+        <div class="rx-chat"><div class="rx-who">${esc(o.who)}</div><div class="rx-msg">${esc(o.reply)}</div></div>
+        <div class="lbl" style="margin-top:10px">📣 Report it: what did ${esc(o.who)} say?</div>
+        <div class="typed"><input id="rpA" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${o.he ? "He" : "She"} said…"><button class="primary" id="rpGo">Check</button></div><div id="rpF"></div>`;
+      const inp = $("#rpA");
+      const acc = o.rep.flatMap(a => [a, a.replace(" said ", " said that "), a.replace(" said ", " told me "), a.replace(" said ", " told me that ")]);
+      const rcheck = () => {
+        if ($("#rpF").innerHTML) return;
+        const ok = isRight(inp.value, acc);
+        if (ok) { total++; addPts(1, "cp", "compl"); } else tpMark("cp", false);
+        $("#rpF").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes! " : "Compare: "}<b>${esc(o.rep[0])}</b>${ok ? "" : " (one step back in time)"}</div>` + backStep();
+      };
+      $("#rpGo").onclick = rcheck; inp.onkeydown = e => { if (e.key === "Enter") rcheck(); };
+    };
+    const backStep = () => {
+      const nextBtn = `<div class="row"><button class="primary" id="nx" onclick="CPNEXT()">Next →</button></div>`;
+      if (i % 2 === 0 || !backs.length) return nextBtn;
+      const b = backs.shift(), opts = shuffle(b.o.slice());
+      setTimeout(() => document.querySelectorAll(".cp-back .opt").forEach(x => x.onclick = () => {
+        if ($("#cbF").innerHTML) return; const ok = x.dataset.v === b.o[0];
+        x.classList.add(ok ? "right" : "wrong"); if (ok) { total++; addPts(1, "cp", "compl"); }
+        else document.querySelectorAll(".cp-back .opt").forEach(y => { if (y.dataset.v === b.o[0]) y.classList.add("right"); });
+        $("#cbF").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Lovely!" : "Better:"} thank + a little comment.</div>` + nextBtn;
+      }), 0);
+      return `<div class="cp-back"><div class="lbl" style="margin-top:12px">💐 Now someone compliments you</div><div class="q">${esc(b.q)}</div>
+        <div class="opts">${opts.map(x => `<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="cbF"></div></div>`;
+    };
+  };
+  window.CPNEXT = () => { i++; draw(); window.scrollTo(0, 0); };
+  CLEANUP = () => { alive = false; };
   draw();
 }
 
