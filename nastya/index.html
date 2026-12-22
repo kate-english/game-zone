@@ -517,8 +517,8 @@ button,.ws-c,.opt,a{touch-action:manipulation}
 @keyframes throwArm{0%{transform:rotate(0)}40%{transform:rotate(-150deg)}100%{transform:rotate(0)}}
 .pp.hit .pp-body{animation:ppHit .5s}
 @keyframes ppHit{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-4deg)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.drop{animation:drop .9s ease-out forwards}
-@keyframes drop{0%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+.splatd{animation:splatd .9s ease-out forwards}
+@keyframes splatd{0%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
 .sc-rec{align-items:center}
 .sc-rec .primary{margin-left:auto}
 .rec.on{background:rgba(255,79,163,.25)!important;border-color:#FF4FA3!important}
@@ -651,6 +651,7 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .nm-box{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.6)}
 .wl-row{display:flex;align-items:flex-start;gap:8px}.wl-row .wrongline{flex:1}
 .nm-q{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(160,140,220,.6);background:rgba(255,255,255,.7);color:#6B4E9B;font-weight:800;font-size:1rem;line-height:1;margin-top:4px;cursor:pointer}
+.next-snd{display:block;margin:6px auto 2px;border:0;background:rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-size:.85rem;color:#5A4A8A;cursor:pointer}
 
 /* ---------- scene animations (all share one 6 s timeline) ---------- */
 .a{transform-box:fill-box;}
@@ -2621,6 +2622,7 @@ function hubPick(kind) {
   if (p.game !== "any" && !hubGames(kind, p.topic).includes(p.game)) p.game = "any";
   return p;
 }
+const ONLY_TOPIC = { compl: "cp" };   // games that belong to one topic only
 function hubGames(kind, topic) {
   if (KINDS[kind].games) return KINDS[kind].games.slice();
   const ids = Array.isArray(topic) ? topic : HUBI[topic] ? kindIds(kind) : [topic];
@@ -2697,7 +2699,9 @@ function hubTicks() { if (!SHEETSEL.length) return hubClose(); hubSet("topic", S
 function hubClose() { const s = $("#sheet"); if (s) s.innerHTML = ""; }
 function hubSet(which, v) {
   const p = hubPick(KIND); p[which] = v;
+  if (which === "game" && ONLY_TOPIC[v]) p.topic = [ONLY_TOPIC[v]];   // Compliment it! = Compliments only
   if (which === "topic" && p.game !== "any" && !hubGames(KIND, v).includes(p.game)) p.game = "any";
+  if (which === "topic" && ONLY_TOPIC[p.game] && !(Array.isArray(v) && v.length === 1 && v[0] === ONLY_TOPIC[p.game])) p.game = "any";
   save(); topicsList(KIND);
 }
 function hubStart() {
@@ -2709,7 +2713,7 @@ function hubStart() {
     const ok = (gid === "any" || KINDS[kind].games) ? all : all.filter(id => (TOPIC_GAMES[id] || []).includes(gid));
     ids = [pick(ok)];
   }
-  if (gid === "any") gid = pick(hubGames(kind, ids));
+  if (gid === "any") { const g = hubGames(kind, ids), mixed = g.filter(x => !ONLY_TOPIC[x] || ids.every(id => id === ONLY_TOPIC[x])); gid = pick(mixed.length ? mixed : g); }
   HUB = { kind: kind, adapt: p.topic === "mix" };
   if (kind === "mis") return startGame("tower", p.topic === "mix" ? ["all"] : ids);
   if (kind === "spk") return startGame(gid, gid === "spin" ? ids : ["__speak"]);
@@ -2914,7 +2918,7 @@ function fight(ids, pool, O, win) {
       g.innerHTML = `<circle cx="${x}" cy="${y}" r="9" fill="${BALL}" stroke="${EDGE}" stroke-width="2"/><circle cx="${x - 3}" cy="${y - 3}" r="2.5" fill="#fff" opacity=".8"/>`;
       if (t < 1) { raf = requestAnimationFrame(step); return; }
       g.innerHTML = "";
-      sp.innerHTML = Array.from({ length: 9 }, (_, k) => { const a = k / 9 * 6.283, r = 6 + (k % 3) * 5; return `<circle class="drop" cx="${x1 + Math.cos(a) * r}" cy="${y1 + Math.sin(a) * r}" r="${3 + (k % 3)}" fill="${BALL}" stroke="${EDGE}" stroke-width="1"/>`; }).join("") + `<circle cx="${x1}" cy="${y1}" r="10" fill="${BALL}" stroke="${EDGE}" stroke-width="1.5" class="drop"/>`;
+      sp.innerHTML = Array.from({ length: 9 }, (_, k) => { const a = k / 9 * 6.283, r = 6 + (k % 3) * 5; return `<circle class="splatd" cx="${x1 + Math.cos(a) * r}" cy="${y1 + Math.sin(a) * r}" r="${3 + (k % 3)}" fill="${BALL}" stroke="${EDGE}" stroke-width="1"/>`; }).join("") + `<circle cx="${x1}" cy="${y1}" r="10" fill="${BALL}" stroke="${EDGE}" stroke-width="1.5" class="splatd"/>`;
       target.classList.remove("hit"); void target.getBoundingClientRect(); target.classList.add("hit");
       if (mine) { bubble("bOp", pick(O.hit)); bubble("bMe", pick(["Gotcha!", "Yes!", "Bullseye!", "Take that!"])); }
       else { bubble("bOp", pick(O.win)); bubble("bMe", win ? pick(["Brrr!", "So cold!", "Hey!"]) : pick(["I'm soaked!", "Hey!", "So wet!"])); }
@@ -2939,7 +2943,7 @@ function catchGame(ids) {
   app().innerHTML = header("🧺 Catch", BACK) + `
   <section class="card catch-wrap"><div class="catch-hud"><span id="cq"></span><span>❤️ <b id="lives">3</b> · ✔ <b id="cs">0</b></span></div>
   <div class="sky" id="sky"></div><div class="hint">Tap the right word before it hits the ground.</div></section>`;
-  const sky = $("#sky"); let lives = 3, score = 0, qi = 0, speed = 0.55, raf = null, items = [], cur = null, alive = true, pause = false;
+  const sky = $("#sky"); let lives = 3, score = 0, qi = 0, speed = 0.55, raf = null, lastT = 0, items = [], cur = null, alive = true, pause = false;
   const next = () => {
     if (!alive) return;
     if (qi >= pool.length) qi = 0;
@@ -2951,7 +2955,7 @@ function catchGame(ids) {
       const el = document.createElement("button"); el.className = "drop"; el.textContent = o;
       sky.appendChild(el);
       const slot = W / opts.length; const x = Math.max(4, Math.min(W - el.offsetWidth - 4, slot * k + (slot - el.offsetWidth) / 2));
-      const it = { el, y: -40 - Math.random() * 90, x, o };
+      const it = { el, y: 4 + Math.random() * 40, x, o };
       el.style.left = x + "px"; el.style.top = it.y + "px";
       el.onclick = () => tap(it); items.push(it);
     });
@@ -2965,12 +2969,13 @@ function catchGame(ids) {
     $("#lives").textContent = lives; $("#cs").textContent = score;
     pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, correct(it.o) ? 450 : 1500);
   };
-  const loop = () => {
+  const loop = now => {
     if (!alive) return;
+    const f = lastT && now ? Math.min(3, (now - lastT) / 16.7) : 1; lastT = now || 0;   // same speed on 60 Hz and 120 Hz screens
     if (!pause) {
       const H = sky.clientHeight;
       for (const it of items) {
-        it.y += speed; it.el.style.top = it.y + "px";
+        it.y += speed * f; it.el.style.top = it.y + "px";
         if (it.y > H - 30 && correct(it.o)) {
           lives--; mark(cur, false); $("#lives").textContent = lives; it.el.classList.add("right"); toast("Missed! " + (cur.e || cur.o[0]));
           pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, 1500); break;
@@ -3217,9 +3222,9 @@ function soundsHub() {
   <div class="feed" id="feed">
     <section class="fcard intro"><div class="fin">
       <div class="big-ic">👋</div><h2>Your sounds</h2>
-      <p>Scroll <b>down</b> for the next sound.<br>Swipe <b>left</b> to practise the sound on the screen.</p>
+      <p>Swipe <b>up ⬆</b> for the next sound.<br>Swipe <b>left ⬅</b> to practise the sound on the screen.</p>
       <div class="mini-chart">${list.map((s, k) => `<button onclick="feedTo(${k + 1})" class="${S.sDone[s.sym] ? "ok" : ""}">/${s.sym}/${fresh.includes(s) ? "<i>new</i>" : ""}</button>`).join("")}</div>
-      <div class="hint">↓</div></div></section>
+      <button class="next-snd" onclick="feedNext(this)">⬆ Swipe up to start</button></div></section>
     ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2, 4) : "")).join("")}
     ${myWordsCard("all", 0)}
   </div>`;
@@ -3249,8 +3254,10 @@ function stepDots(el) {
 function stepFrame(id, sym, steps) {
   return `<div class="step-head"><span class="step-lab">${steps[0][0]}</span><span class="dots">${steps.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</span></div>
   <div class="steps" id="${id}" data-sym="${sym || ""}">${steps.map(([lab, html]) => `<div class="step" data-lab="${lab}">${html}</div>`).join("")}</div>
-  <div class="step-nav"><button class="ghost" onclick="stepGo($('#${id}'),-1)">‹</button><span class="hint">swipe ←</span><button class="ghost" onclick="stepGo($('#${id}'),1)">›</button></div>`;
+  <div class="step-nav"><button class="ghost" onclick="stepGo($('#${id}'),-1)">‹</button><span class="hint">swipe ←</span><button class="ghost" onclick="stepGo($('#${id}'),1)">›</button></div>
+  <button class="next-snd" onclick="feedNext(this)">⬆ Swipe up for the next card</button>`;
 }
+function feedNext(b) { const c = b.closest(".fcard"), n = c && c.nextElementSibling; if (n) n.scrollIntoView({ behavior: "smooth" }); else toast("That's the last card. Well done!"); }
 function soundCard(s, k) {
   const fresh = newSounds().includes(s);
   const words = soundWords(s);
