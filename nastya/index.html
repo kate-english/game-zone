@@ -3518,14 +3518,26 @@ function myWordsCard(part, n) {
   return `<section class="fcard prcard">${stepFrame(id, "", steps)}</section>`;
 }
 
-const REC = { stream: null, rec: null, urls: {} };
+const REC = { stream: null, rec: null, urls: {}, aloud: {} };
+/* phone fallback: no microphone → "I said it aloud" so she can go on */
+function micFallback(k, game, msg) {
+  toast(msg); REC.aloud[k] = false;
+  const btn = $("#rb" + k); if (btn) { btn.textContent = "✓ I said it aloud"; btn.classList.add("aloud"); }
+  const pb = $("#pb" + k); if (pb) pb.style.display = "none";
+}
+function aloudMark(k, game) {
+  if (REC.aloud[k]) return; REC.aloud[k] = true;
+  const btn = $("#rb" + k); if (btn) { btn.classList.add("on"); btn.disabled = true; }
+  addPts(1, null, game || "sounds");
+}
 const SAVE_REC = ["spin", "board", "scene", "compl"];
 async function toggleRec(k, game) {
   const btn = $("#rb" + k);
   if (REC.rec && REC.rec.state === "recording") { REC.rec.stop(); return; }
-  if (!navigator.mediaDevices || !window.MediaRecorder) return toast("Recording doesn't work in this browser.");
+  if (REC.aloud[k] !== undefined) return aloudMark(k, game);
+  if (!navigator.mediaDevices || !window.MediaRecorder) return micFallback(k, game, "Recording doesn't work in this browser.");
   try { REC.stream = REC.stream || await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { return toast("Please allow the microphone to record yourself."); }
+  catch (e) { return micFallback(k, game, "The microphone isn't available. Say it aloud instead."); }
   const chunks = []; REC.rec = new MediaRecorder(REC.stream);
   REC.rec.ondataavailable = e => chunks.push(e.data);
   REC.rec.onstop = () => {
@@ -3542,7 +3554,7 @@ async function toggleRec(k, game) {
   };
   REC.rec.start(); btn.classList.add("on"); btn.textContent = "⏹ Stop";
 }
-function playMine(k) { if (REC.urls[k]) new Audio(REC.urls[k]).play(); }
+function playMine(k) { if (REC.urls[k]) new Audio(REC.urls[k]).play(); else if (REC.aloud[k] !== undefined) toast("No recording: you said it aloud."); }
 
 /* ---------- FEEDBACK 👎 ---------- */
 const FB_REASONS = ["Too hard", "Too easy", "A mistake in the task", "Something doesn't work", "Boring", "I don't understand what to do"];
@@ -3589,16 +3601,28 @@ function hideIds() {
 function hideOpen() {
   if ($("#hdSheet")) return;
   const ids = hideIds(), onScreen = (app().innerText || "").toLowerCase();
-  let words = [...new Set(ids.flatMap(id => (VOC_ORIG[id] || T(id)).pairs.map(p => p[0])))].filter(w => !(S.hid || []).includes(w));
+  const hid = () => S.hid || [];
+  // every word of the student (all vocabulary topics), with its meaning / Russian, for the search
+  const ALL = []; KINDS.voc.ids.forEach(id => ((VOC_ORIG[id] || T(id) || {}).pairs || []).forEach(p => { if (!ALL.some(x => x[0] === p[0])) ALL.push(p); }));
+  let words = [...new Set(ids.flatMap(id => (VOC_ORIG[id] || T(id)).pairs.map(p => p[0])))];
   words.sort((a, b) => onScreen.includes(b.toLowerCase()) - onScreen.includes(a.toLowerCase()));
   document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="hdSheet"><div class="sheet"><h3>🙈 I know this word</h3>
-    <p class="hint">Tap a word you know well. It won't come up in games again (you can bring it back in ⚙️ Settings).</p>
-    <div class="fb-r">${words.map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+    <input id="hdQ" class="bigbox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="🔍 Find any word (English or Russian)">
+    <p class="hint" id="hdH">Tap a word you know well. It won't come up in games again (you can bring it back in ⚙️ Settings).</p>
+    <div class="fb-r" id="hdL"></div>
     <div class="row center"><button class="primary" id="hdX">Done</button></div></div></div>`);
-  document.querySelectorAll("#hdSheet .chip").forEach(b => b.onclick = () => {
-    S.hid = S.hid || []; if (!S.hid.includes(b.dataset.w)) S.hid.push(b.dataset.w); save(); applyHidden();
-    b.remove(); toast("Hidden: " + b.dataset.w);
-  });
+  const chip = w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`;
+  const draw = () => {
+    const q = $("#hdQ").value.trim().toLowerCase();
+    const list = q ? ALL.filter(p => (p[0] + " " + p[1]).toLowerCase().includes(q)).map(p => p[0]) : words;
+    const shown = list.filter(w => !hid().includes(w)).slice(0, 60);
+    $("#hdL").innerHTML = shown.map(chip).join("") || `<p class="hint">${q ? "Nothing found." : "All these words are hidden."}</p>`;
+    document.querySelectorAll("#hdL .chip").forEach(b => b.onclick = () => {
+      S.hid = hid(); if (!S.hid.includes(b.dataset.w)) S.hid.push(b.dataset.w); save(); applyHidden();
+      b.remove(); toast("Hidden: " + b.dataset.w);
+    });
+  };
+  $("#hdQ").oninput = draw; draw();
   $("#hdX").onclick = () => $("#hdSheet").remove();
   $("#hdSheet").onclick = e => { if (e.target.id === "hdSheet") $("#hdSheet").remove(); };
 }
@@ -4639,11 +4663,11 @@ function compl(ids) {
     $("#cpGo").onclick = () => {
       if (REC.rec && REC.rec.state === "recording") REC.rec.stop();
       const txt = $("#cpT").value.trim();
-      if (txt.split(/\s+/).length < 3 && !REC.urls[rk]) return toast("Say it (🎙️ Record) or write it first.");
+      if (txt.split(/\s+/).length < 3 && !REC.urls[rk] && !REC.aloud[rk]) return toast("Say it (🎙️ Record) or write it first.");
       $("#cpGo").remove();
       if (txt.split(/\s+/).length < 3) {
         // voice only: she checks herself
-        $("#fb").innerHTML = `<p class="hint">Listen to yourself. What did you say? Tick what you did.</p>
+        $("#fb").innerHTML = `<p class="hint">${REC.urls[rk] ? "Listen to yourself." : ""} What did you say? Tick what you did.</p>
           <div class="row center"><button class="ghost" onclick="playMine('${rk}')">▶ Listen to me</button></div>
           <div class="opts">${["A compliment", "A follow-up question or a comment", "I named the thing"].map((x, k) => `<button class="opt" data-k="${k}">${x}</button>`).join("")}</div>
           <div class="row"><button class="primary" id="selfOk">Done ✓</button></div>`;
