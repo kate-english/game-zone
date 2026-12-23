@@ -622,14 +622,18 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .clock-list{display:grid;gap:6px;text-align:left;margin:6px auto 10px;max-width:460px}
 .clock-list div{background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px}
 .clock-list span{color:var(--muted)}
-/* tower on a phone: tower on the ground at the bottom, card in front */
-@media (max-width:700px){
+/* tower (phone and computer): tower in the middle, on the ground at the bottom, card in front */
+@media all{
   .tower-wrap{display:block;position:relative}
   .tower-wrap .tower{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:0;min-height:0;padding-bottom:0;pointer-events:none}
   .tower-wrap .ground{width:100vw;height:14px;background:linear-gradient(#9C8B77,#7E6E5C);border-radius:0;margin-top:3px}
   .tower-wrap .blk{width:120px;height:30px}
   .tower-wrap .card{position:relative;z-index:1;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .tower-wrap{padding-bottom:40px}
+}
+@media (min-width:701px){
+  .tower-wrap .blk{width:170px;height:38px}
+  .tower-wrap .card{max-width:620px;margin-left:auto;margin-right:auto}
 }
 @media (max-width:480px){.bar .fbk{padding:4px 7px;font-size:.95rem;margin-right:4px}}
 .pv-hop{animation:pvHop 2.4s ease-in-out infinite}
@@ -652,6 +656,9 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .wl-row{display:flex;align-items:flex-start;gap:8px}.wl-row .wrongline{flex:1}
 .nm-q{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(160,140,220,.6);background:rgba(255,255,255,.7);color:#6B4E9B;font-weight:800;font-size:1rem;line-height:1;margin-top:4px;cursor:pointer}
 .next-snd{display:block;margin:6px auto 2px;border:0;background:rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-size:.85rem;color:#5A4A8A;cursor:pointer}
+.last-card{background:linear-gradient(150deg,rgba(255,244,214,.75),rgba(255,226,240,.6));border:1px solid rgba(255,255,255,.8)}
+.last-h{display:flex;gap:12px;align-items:center;margin-bottom:6px}.last-h .ic{font-size:2rem}
+.save-a{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 
 /* ---------- scene animations (all share one 6 s timeline) ---------- */
 .a{transform-box:fill-box;}
@@ -2182,6 +2189,69 @@ TOPICS.push({ id:"ru", name:"Main file: Say it in English", icon:"🇬🇧", fro
     ["to pill","скатываться в катышки"],["compared to","в сравнении с"],["frequency","частота"]
   ]});
 
+/* =====================================================================
+   MAIN FILE: LAST LESSON — rebuilt after every lesson from the newest entry
+   of the main file (plus the one before if it has fewer than 6 words).
+   Words of the last lesson are taken out of the other "Main file" topics
+   while they are here; next time they go back automatically.
+   ===================================================================== */
+const LAST = {
+  dates: ["17 Dec 2026", "3 Dec 2026"], short: "17 & 3 Dec",   // the two newest entries of the main file
+  pairs: [
+    ["stuff", "things in general (informal, uncountable): a lot of … from my childhood"],
+    ["dairy products", "milk products like cheese, butter and yoghurt"],
+    ["painful", "making you feel upset or embarrassed: … memories"],
+    ["trauma", "a very upsetting experience that affects you for a long time"],
+    ["to regret", "to feel sorry that you did (or didn't do) something"],
+    ["to feel sorry for yourself", "to be sad about your own problems and pity your own situation"],
+    ["compassion", "a strong feeling of sympathy for people who suffer and a wish to help"],
+    ["to be kind to yourself", "to treat your own self gently, not to criticise your own mistakes"],
+    ["to relive", "to remember an experience so strongly that you feel it again: … memories"],
+    ["to revisit old memories", "to think again about things from your past"],
+    ["to process emotions", "to slowly understand and accept feelings from the past"],
+    ["nearby", "close to here (adjective): a … town, … residents"],
+    ["to look back on sth with regret", "вспоминать что-то с сожалением"],
+    ["to memorise", "запоминать"],
+    ["to recall", "вспоминать (formal)"],
+    ["to go skating", "кататься на коньках"],
+    ["in three minutes", "через три минуты"],
+    ["it's a heavy process", "это тяжёлый процесс"],
+    // 3 Dec
+    ["How have you been?", "a friendly question when you haven't seen someone for a while (= What's new?)"],
+    ["to fly into a rage", "to suddenly become very angry (past: flew …)"],
+    ["to be on the way", "to be travelling to a place right now: I'm … to the station"],
+    ["to put sth off", "отложить (на потом, по времени)"],
+    ["to put sth aside", "отложить (в сторону)"],
+    ["to reconnect with sb", "возобновить общение с кем-то"],
+    ["noisy parties", "шумные вечеринки"],
+    ["at the metro station", "на станции метро"]
+  ],
+  speak: [
+    "Do you have a lot of stuff from your childhood? What do you keep and why?",
+    "Is there anything you regret? How do you look back on it now?",
+    "What helps you to be kind to yourself on a bad day?",
+    "When do you like to revisit old memories: photos, music, places?",
+    "How do you memorise new English words? What helps you to recall them later?",
+    "Would you like to learn to skate? Is there an ice rink nearby?",
+    "In your opinion, what is the best way to process difficult emotions?",
+    "How have you been lately? Tell me your news since our last lesson.",
+    "Have you ever reconnected with someone after a long time? How did it happen?",
+    "What do you often put off? What would help you to stop putting it off?"
+  ]
+};
+(function lastLesson() {
+  const mine = new Set(LAST.pairs.map(p => p[0].toLowerCase()));
+  const base = w => w.toLowerCase().replace(/^(to|an?) /, "");
+  const mineBase = new Set([...mine].map(base));
+  // keep the other main-file topics free of this lesson's words while they are here
+  ["fs", "fm", "ru"].forEach(id => { const t = TOPICS.find(x => x.id === id); if (!t) return;
+    const kept = t.pairs.filter(p => !mine.has(p[0].toLowerCase()) && !mineBase.has(base(p[0])));
+    if (kept.length >= 6) t.pairs = kept; });
+  TOPICS.unshift({ id: "ll", name: "Main file: Last lessons", icon: "📒", from: "Main file · our lessons on " + LAST.short,
+    rule: `<p>Words from our last two lessons (${LAST.short}). Practise them this week, while they are fresh.</p> <p class="hint">📒 All these words are in your <b>main file</b> (our lesson notes) under these dates. Open it and search (Ctrl+F / Find) to see the example.</p>`,
+    mc: [], type: [], pairs: LAST.pairs, speak: LAST.speak });
+})();
+
 /* Behind the door — scenes copied from Lesson 20 (lesson-20-game-room-changes-nastya.html) */
 function base(){
   return '<rect width="640" height="400" fill="#EAF0F6"/><rect y="300" width="640" height="100" fill="#D9B98B"/><rect y="292" width="640" height="10" fill="#C9D3DD"/><path d="M0 330H640M0 360H640M0 390H640" stroke="#C7A173" stroke-width="2"/>';
@@ -2582,6 +2652,8 @@ function home() {
     <div class="days">${days}</div>
     <p class="hint">${wp >= WEEK_GOAL ? "Goal reached this week. Brilliant! Show your report at the lesson." : "Play a little before the lesson. 30 points a week is the goal."}</p>
   </section>
+  <section class="card last-card"><div class="last-h"><span class="ic">📒</span><div><div class="lbl">Main file · last two lessons</div><b>${LAST.short}: ${LAST.pairs.length} new words</b></div></div>
+    <div class="row center"><button class="ghost" onclick="lastGo('voc')">💬 Words</button><button class="ghost" onclick="lastGo('spk')">🗣️ Speak</button><button class="ghost" onclick="go('sounds')">🔊 Say it</button></div></section>
   <h2 class="sec center-t">What do you want to do?</h2>
   <div class="big6">
     <button class="bigtile alt" onclick="go('games')"><span class="ic">🎮</span><b>Activities</b><small>Games with live previews</small></button>
@@ -2599,7 +2671,7 @@ function home() {
 let VIA = null, KIND = "gram";
 const KINDS = {
   gram: { title: "📚 Grammar", ids: ["vp", "tm", "pe", "lv", "pp", "iv", "rs"] },
-  voc:  { title: "💬 Vocabulary", ids: ["tr", "wd", "fe", "fm", "fs", "ru", "lt", "sg", "cp"] },
+  voc:  { title: "💬 Vocabulary", ids: ["ll", "tr", "wd", "fe", "fm", "fs", "ru", "lt", "sg", "cp"] },
   spk:  { title: "🗣️ Speaking", ids: [], games: ["scene", "spin", "board"] },
   mis:  { title: "🧱 Mistakes", ids: [], games: ["tower"] }
 };
@@ -2622,6 +2694,7 @@ function hubPick(kind) {
   if (p.game !== "any" && !hubGames(kind, p.topic).includes(p.game)) p.game = "any";
   return p;
 }
+function lastGo(kind) { const p = hubPick(kind); p.topic = ["ll"]; p.game = kind === "spk" ? "spin" : "any"; save(); go("topics", kind); }
 const ONLY_TOPIC = { compl: "cp" };   // games that belong to one topic only
 function hubGames(kind, topic) {
   if (KINDS[kind].games) return KINDS[kind].games.slice();
@@ -3225,6 +3298,7 @@ function soundsHub() {
       <p>Swipe <b>up ⬆</b> for the next sound.<br>Swipe <b>left ⬅</b> to practise the sound on the screen.</p>
       <div class="mini-chart">${list.map((s, k) => `<button onclick="feedTo(${k + 1})" class="${S.sDone[s.sym] ? "ok" : ""}">/${s.sym}/${fresh.includes(s) ? "<i>new</i>" : ""}</button>`).join("")}</div>
       <button class="next-snd" onclick="feedNext(this)">⬆ Swipe up to start</button></div></section>
+    ${lastPrCard()}
     ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2, 4) : "")).join("")}
     ${myWordsCard("all", 0)}
   </div>`;
@@ -3409,7 +3483,7 @@ function prOrder() {
   return myPrList().map((x, r) => ({ x, r: Math.random() })).sort((a, b) => {
     const A = st(a.x.w), B = st(b.x.w);
     const sc = s => (s.hard > s.ok ? 0 : s.n === 0 ? 1 : 2 + s.ok);
-    return sc(A) - sc(B) || A.n - B.n || a.r - b.r;
+    return sc(A) - sc(B) || LAST.dates.includes(b.x.d) - LAST.dates.includes(a.x.d) || A.n - B.n || a.r - b.r;
   }).map(o => o.x);
 }
 function prWordStep(x, id) {
@@ -3428,6 +3502,11 @@ function prMark(btn, ok) {
   box.querySelectorAll("button").forEach(b => b.disabled = true); btn.classList.add("on");
   addPts(1, null, "sounds");
 }
+function lastPrCard() {
+  const words = myPrList().filter(x => LAST.dates.includes(x.d)); if (!words.length) return "";
+  const intro = `<div class="big-ic">📒</div><h2>From our last lessons</h2><p>${words.length} words from ${LAST.short} that were hard to say. Start with them.</p><p class="hint">Swipe left ←</p>`;
+  return `<section class="fcard prcard">${stepFrame("stprL", "", [["Last lesson", intro]].concat(words.map((x, k) => prWordStep(x, "prL_" + k))))}</section>`;
+}
 function myWordsCard(part, n) {
   const all = prOrder();
   const words = n ? all.slice(part * n, part * n + n).concat(all.slice(0, Math.max(0, n - all.slice(part * n, part * n + n).length))) : all;
@@ -3440,6 +3519,7 @@ function myWordsCard(part, n) {
 }
 
 const REC = { stream: null, rec: null, urls: {} };
+const SAVE_REC = ["spin", "board", "scene", "compl"];
 async function toggleRec(k, game) {
   const btn = $("#rb" + k);
   if (REC.rec && REC.rec.state === "recording") { REC.rec.stop(); return; }
@@ -3449,8 +3529,15 @@ async function toggleRec(k, game) {
   const chunks = []; REC.rec = new MediaRecorder(REC.stream);
   REC.rec.ondataavailable = e => chunks.push(e.data);
   REC.rec.onstop = () => {
-    REC.urls[k] = URL.createObjectURL(new Blob(chunks, { type: REC.rec.mimeType || "audio/webm" }));
+    const type = REC.rec.mimeType || "audio/webm";
+    REC.urls[k] = URL.createObjectURL(new Blob(chunks, { type }));
     btn.classList.remove("on"); btn.textContent = "🎙️ Record"; const pb = $("#pb" + k); if (pb) pb.disabled = false;
+    if (SAVE_REC.includes(game)) {   // speaking: she can keep her answer as an audio file
+      const ext = /mp4|aac|m4a/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
+      const d = new Date(), name = `nastya-${game}-${today()}-${pad(d.getHours())}${pad(d.getMinutes())}.${ext}`;
+      const old = document.getElementById("sv" + k); if (old) old.remove();
+      (pb || btn).insertAdjacentHTML("afterend", `<a class="ghost save-a" id="sv${k}" href="${REC.urls[k]}" download="${name}">💾 Save</a>`);
+    }
     addPts(1, null, game || "sounds"); playMine(k);
   };
   REC.rec.start(); btn.classList.add("on"); btn.textContent = "⏹ Stop";
@@ -3582,7 +3669,7 @@ function sjItems(id) {
   const mc = (t.mc || []).filter(x => /___/.test(x.q) && x.o.every(o => o.length <= 22) && !/\(.*\)/.test(x.q))
     .map(x => ({ topic: id, q: x.q.replace("___", "___ (" + shuffle(x.o.slice()).join(" / ") + ")"), a: [x.o[0]].concat(x.ok || []), e: x.e }));
   let out = typ.concat(mc);
-  if (out.length < 6 && (id === "wd" || id === "ru" || DEFTOPICS.includes(id))) out = out.concat((t.pairs || []).filter(p => p[0].length <= 22)
+  if (out.length < 6 && (id === "wd" || id === "ru" || id === "ll" || DEFTOPICS.includes(id))) out = out.concat((t.pairs || []).filter(p => p[0].length <= 22)
     .map(([w, d]) => ({ topic: id, q: "___ (" + w.replace(/^(to|an?) /, "")[0] + "…): " + d, a: [w, w.replace(/^to /, ""), w.replace(/^an? /, "")] })));
   return out;
 }
