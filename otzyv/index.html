@@ -50,7 +50,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .msg{background:#E9EEFF;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #out{min-height:90px}#left{font-weight:600}#left.done{color:var(--good)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,.lid,.b,.s{animation:none}}
-#circle{background:#345EEB;border-color:#345EEB;color:#fff}#circle svg{float:right;width:88px;margin:0 0 8px 14px}#vkw{margin-top:16px}.vkm{background:#19191A;border-radius:16px;padding:14px 16px;margin-top:10px;max-width:320px}.vkm i{display:block;height:8px;border-radius:4px;background:#3A3A3D;margin-bottom:8px;width:92%}.vkm i+i{width:64%}.vkm div{display:flex;align-items:center;gap:10px;color:#E8E8EA;border:2px solid #C5F52E;border-radius:12px;padding:8px 12px;margin-top:12px}#circle p{font-size:18px}#circle .btn{color:#1C1D33;box-shadow:none;margin-top:8px}
+#circle{background:#345EEB;border-color:#345EEB;color:#fff}#circle svg{float:right;width:88px;margin:0 0 8px 14px}#vkw{margin-top:16px}.vkm{background:#19191A;border-radius:16px;padding:14px 16px;margin-top:10px;max-width:320px}.vkm i{display:block;height:8px;border-radius:4px;background:#3A3A3D;margin-bottom:8px;width:92%}.vkm i+i{width:64%}.vkm div{display:flex;align-items:center;gap:10px;color:#E8E8EA;border:2px solid #C5F52E;border-radius:12px;padding:8px 12px;margin-top:12px}#wait{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;padding:32px;font-size:20px;background:#DDFB7E;color:#1C1D33}#wait[hidden]{display:none}#circle p{font-size:18px}#circle .btn{color:#1C1D33;box-shadow:none;margin-top:8px}
 #nav{display:none}
 #deck.on{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #deck.on::-webkit-scrollbar{display:none}
@@ -81,7 +81,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .sl .garland{position:absolute;max-width:none;top:26px;margin:0}.garland+.yr{margin-top:auto}.sl h2+.say{margin-top:16px}@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr);margin-bottom:16px}}
 fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1/-1}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.yr svg{animation:none}#deck.on{scroll-behavior:auto}}
-</style></head><body>
+</style></head><body><div id="wait" role="status" hidden></div>
 <div id="deck"><div id="cards"></div>
 <div id="student">
 <main class="in">
@@ -262,8 +262,19 @@ addEventListener('keydown',e=>{if(!CS.length||/INPUT|TEXTAREA/.test(e.target.tag
 $('cards').onclick=e=>{const b=e.target.closest('.top button');if(!b)return;
   if(b.dataset.w){if(TTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.w.replace(/\//g,', '));u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}}
   else b.setAttribute('aria-expanded',b.classList.toggle('o'))};
-function boot(){p=E();const h=location.hash.slice(1);try{if(h.startsWith('p-'))p=dec(h.slice(2));else if(h.startsWith('g-'))p=unpack(h.slice(2))}catch{p=E()}
-  const t=h==='kate'||h.startsWith('kate-');student();if(!t)year();show(t);
+/* Короткая ссылка #s-<код>: данные лежат в d/ в зашифрованном виде, ключ получается только из кода в ссылке */
+const sha=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)));
+async function short(code){
+  const id=[...(await sha('id:'+code)).slice(0,8)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const r=await fetch('d/'+id+'.bin',{cache:'no-cache'});if(!r.ok)throw Error(r.status);
+  const b=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',await sha('key:'+code),'AES-GCM',false,['decrypt']);
+  return unpack(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}
+async function boot(){let q=E();const h=location.hash.slice(1),wait=$('wait');wait.hidden=true;
+  try{if(h.startsWith('p-'))q=dec(h.slice(2));else if(h.startsWith('g-'))q=unpack(h.slice(2))}catch{q=E()}
+  if(h.startsWith('s-')){wait.textContent='Секунду, открываю…';wait.hidden=false;
+    try{q=await short(h.slice(2))}catch{if(location.hash.slice(1)===h)wait.textContent='Не получилось загрузить страницу. Проверь интернет и открой ссылку ещё раз.';return}
+    if(location.hash.slice(1)!==h)return;wait.hidden=true}
+  p=q;const t=h==='kate'||h.startsWith('kate-');student();if(!t)year();show(t);
   if(t){let o=load('kate1');if(h[4]==='-')try{o=unpack(h.slice(5))}catch{}fill(o||E())}}
 boot();addEventListener('hashchange',boot);
 }
