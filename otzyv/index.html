@@ -123,7 +123,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 <label for="tZ">Слова на карточке «Спасибо»</label><textarea id="tZ" maxlength="400"></textarea><p class="hint">Если оставить пустым, будет текст, который виден в поле серым. Просьба об отзыве добавится сама.</p>
 <label>Просьба о кружочке про тренажёр</label><div class="row" style="margin:0"><button id="ky">Показать</button><button id="kn">Не показывать</button></div>
 </section><section><h2>Подсказка для отзыва</h2>
-<label for="tQ">Сообщение ученика (можно оставить пустым)</label><textarea id="tQ" maxlength="400"></textarea>
+<label for="tQ">Сообщение ученика (можно оставить пустым)</label><textarea id="tQ" maxlength="2000"></textarea>
 <div class="two"><div><label for="tD">Дата сообщения</label><input id="tD" type="date"></div><div><label for="tT">Время</label><input id="tT" type="time"></div></div>
 <p class="hint">Если указать только дату и время, страница подскажет найти это сообщение в вашем чате.</p>
 </section><section><h2>Сообщение для Telegram</h2><div class="msg" id="tOut"></div>
@@ -156,9 +156,11 @@ const pack=o=>{const b=[];for(const ch of JSON.stringify(KEYS.map(k=>o[k])))for(
 const unpack=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));let t='';for(let i=0;i<b.length;i++){const c=b.charCodeAt(i);
   t+=String.fromCharCode(c<128?c:c<255?c+0x380:b.charCodeAt(++i)*256+b.charCodeAt(++i))}
   const r=JSON.parse(t),o=E(),str=(v,n)=>String(v??'').slice(0,n),prs=v=>(Array.isArray(v)?v:[]).slice(0,5).map(z=>[0,1,2].map(i=>str(z?.[i],120)).slice(0,z?.[2]?3:2));
-  KEYS.forEach((k,i)=>o[k]=k==='v'?(r[i]?1:0):k==='m'||k==='s'?prs(r[i]):str(r[i],600));return o};
+  KEYS.forEach((k,i)=>o[k]=k==='v'?(r[i]?1:0):k==='m'||k==='s'?prs(r[i]):str(r[i],k==='q'?2000:600));return o};
 const MON='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
 const when=o=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(o.d);return m?`${+m[3]} ${MON[m[2]-1]}${o.t?', '+o.t:''}`:''};
+/* Длинное сообщение считаем готовым отзывом: вопросы не показываем, текст уже вставлен */
+const ready=()=>p.q.length>=300;
 const own=i=>a[i].trim().length;
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
@@ -166,36 +168,39 @@ async function copy(text,box){
   try{await navigator.clipboard.writeText(text);return true}catch{}
   const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();
   let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
-  if(!ok)getSelection().selectAllChildren(box);return ok}
+  if(!ok){box.hidden=false;getSelection().selectAllChildren(box)}return ok}
 
 const text=()=>a.map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join('\n\n');
 function upd(){
   QS.forEach((q,i)=>$('l'+i).classList.toggle('ok',own(i)>=10));
   const miss=QS.some((q,i)=>!q.o&&own(i)<10),t=text(),w=p.v;
   $('left').textContent=miss?'':'Всё есть, получился отличный отзыв!';
-  $('left').className='done';$('left').hidden=miss;
+  $('left').className='done';$('left').hidden=miss||ready();
   $('out').textContent=t||(w?'Здесь появится текст из ваших ответов.':'Здесь появится текст из твоих ответов.');
   $('copy').disabled=!t;save(key,{a})}
 function student(){
   const w=p.v;key='otzyv1:'+enc(p).slice(0,60);
-  const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));
+  const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));const R=ready();if(R&&!s)a[1]=p.q;
   $('hi').textContent=p.n?`${p.n}, ${w?'как вам наши уроки?':'как тебе наши уроки?'}`:'Отзыв об уроках с Катей';
+  if(R)$('hi').textContent=`${p.n?p.n+', спасибо':'Спасибо'} за такой тёплый отзыв!`;
   $('giftBox').hidden=hasYear(p);$('circle').hidden=!hasYear(p)||!!p.K;
   $('ciP').textContent=w?'Если вы уже заглядываете в тренажёр и хочется поделиться эмоциями, я буду очень рада вашему кружочку в Telegram.':'Если ты уже заглядываешь в тренажёр и хочется поделиться эмоциями, я буду очень рада твоему кружочку в Telegram.';
   $('ciQ').textContent=w?'А если вы не против, чтобы я показала его в своём блоге, напишите мне об этом рядом с кружочком. Вдруг кто-то посмотрит и тоже наконец поверит в свой английский!':'А если ты не против, чтобы я показала его в своём блоге, напиши мне об этом рядом с кружочком. Вдруг кто-то посмотрит и тоже наконец поверит в свой английский!';
    $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.';
   $('intro').textContent=w?'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.':'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.';
+  if(R)$('intro').textContent=w?'Он уже здесь, ниже. Можно опубликовать прямо так или что-нибудь поменять, как вам захочется.':'Он уже здесь, ниже. Можно опубликовать прямо так или что-нибудь поменять, как тебе захочется.';
   $('list').innerHTML=QS.map((q,i)=>`<li><a id="l${i}" href="#q${i}"><i></i><span>${q.s}${q.o?' <small>по желанию</small>':''}</span></a></li>`).join('');
   $('qs').innerHTML=QS.map((q,i)=>`<section id="q${i}"><h2>${q.s}</h2><p class="hint" id="h${i}">${q.h[w]}</p><textarea id="a${i}" aria-label="${q.s}" aria-describedby="h${i}"></textarea></section>`).join('');
+  $('list').hidden=$('out').hidden=R;if(R){QS.forEach((q,i)=>$('q'+i).hidden=i!==1);$('q1').querySelector('h2').textContent=w?'Ваш отзыв':'Твой отзыв';$('h1').textContent='';$('a1').setAttribute('aria-label',w?'Ваш отзыв':'Твой отзыв');$('a1').style.fieldSizing='content';$('a1').style.minHeight='260px'}
   a.forEach((x,i)=>{$('a'+i).value=x;$('a'+i).oninput=e=>{a[i]=e.target.value;upd()}});
   $('list').onclick=e=>{const l=e.target.closest('a');if(l){e.preventDefault();$('q'+l.id[1]).scrollIntoView();$('a'+l.id[1]).focus({preventScroll:true})}};
-  const dt=when(p);$('memo').hidden=!p.q&&!dt;
+  const dt=when(p);$('memo').hidden=R||!p.q&&!dt;
   $('memoH').textContent=p.q?(w?'Ваше сообщение':'Твоё сообщение')+(dt?` от ${dt}`:''):`Подсказка: ${w?'ваше':'твоё'} сообщение от ${dt}`;
   $('memoQ').hidden=$('take').hidden=!p.q;$('memoQ').textContent=p.q;
   $('memoP').textContent=p.q?(w?'Его можно взять за основу, если хочется. Оно видно только по этой личной ссылке.':'Его можно взять за основу, если хочется. Оно видно только по этой личной ссылке.'):(w?'Можно заглянуть в наш чат: там уже есть готовый кусочек отзыва.':'Можно заглянуть в наш чат: там уже есть готовый кусочек отзыва.');
   $('igP').textContent=w?'Мне хочется прочитать отзывы в рилсах. Если вы не против, пришлите мне это сообщение в Telegram. Если не хочется, ничего страшного, этот шаг можно пропустить.':'Мне хочется прочитать отзывы в рилсах. Если ты не против, пришли мне это сообщение в Telegram. Если не хочется, ничего страшного, этот шаг можно пропустить.';$('igS').textContent='';
   $('igO').hidden=$('ciO').hidden=!TG_USER;if(TG_USER){$('ciO').href='https://t.me/'+TG_USER;$('igO').href='https://t.me/'+TG_USER+'?text='+encodeURIComponent($('igT').textContent)}
-  $('finH').textContent=w?'Ваш отзыв':'Твой отзыв';
+  $('finH').textContent=R?'Осталось опубликовать':w?'Ваш отзыв':'Твой отзыв';
   $('priv').textContent=w?'Страница никуда не отправляет ваши ответы. Отзыв появится ВКонтакте, только когда вы сами его опубликуете.':'Страница никуда не отправляет твои ответы. Отзыв появится ВКонтакте, только когда ты его опубликуешь.';
   $('go').href=GROUP_URL;
   /* На телефоне ссылка открывает просто страницу группы, на компьютере сразу форму отзыва */
@@ -245,7 +250,7 @@ function cards(){
   if(o.s.length)add('#FF9F5E',`<h2>${w?'Ваши':'Твои'} любимые слова для произношения</h2><p>${TTS?(w?'Нажмите, чтобы послушать, и повторите вслух.':'Нажми, чтобы послушать, и повтори вслух.'):'Самое время повторить их вслух.'}</p><div class="top" data-k="s">${o.s.map((x,i)=>`<button data-w="${esc(x[0])}"><b>${i+1}</b><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span>${TTS?SPK:''}</button>`).join('')}</div>`);
   if(o.M)add('#C6F432',`<h2>Момент года</h2><p class="say">${esc(o.M)}</p><p>Я очень горжусь ${w?'вами':'тобой'}!</p>`);
   if(o.Y)add('#345EEB',`<h2>${w?'Желаю вам':'Желаю тебе'} в 2027 году</h2><p class="say">${esc(o.Y)}</p>`,1);
-  add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true">${'<i></i>'.repeat(14)}</div><h2 class="ty">Спасибо за этот год вместе!</h2><p>${esc(o.Z||HOPE[w])}</p><p class="ask">А для меня самым прекрасным подарком будет ${w?'ваш':'твой'} отзыв.</p>${$('art').outerHTML}`);
+  add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true">${'<i></i>'.repeat(14)}</div><h2 class="ty">Спасибо за этот год вместе!</h2><p>${esc(o.Z||HOPE[w])}</p><p class="ask">${o.q.length>=300?(w?'Ваш':'Твой')+' отзыв уже стал для меня прекрасным подарком.':`А для меня самым прекрасным подарком будет ${w?'ваш':'твой'} отзыв.`}</p>${$('art').outerHTML}`);
   return c}
 const HOPE=['Надеюсь, тебе понравились и наши уроки, и твои результаты, и новогодний подарок.','Надеюсь, вам понравились и наши уроки, и ваши результаты, и новогодний подарок.'];
 let CS=[],cur=0;
