@@ -111,7 +111,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 <label>Как обращаешься</label><div class="row" style="margin:0"><button id="ty">На «ты»</button><button id="vy">На «вы»</button></div>
 </section><section><h2>Итоги года</h2><p class="hint">Каждое заполненное поле станет карточкой. Пустые ученик не увидит, а если пусто всё, сразу откроется отзыв.</p>
 <div class="two"><div><label for="tL">Сколько было уроков</label><input id="tL" inputmode="numeric" maxlength="4"></div><div><label for="tN2">Сколько слов и фраз</label><input id="tN2" inputmode="numeric" maxlength="5"></div></div>
-<label for="tF">С чего начинали</label><input id="tF" maxlength="200" placeholder="Например: стеснялись говорить вслух">
 <label for="tW">Что получается теперь</label><input id="tW" maxlength="200">
 <label for="tT2">Темы через запятую</label><textarea id="tT2" maxlength="600"></textarea>
 <fieldset><label>Топ любимых ошибок</label><div class="pair tri"><input id="mt0" maxlength="120" aria-label="Тема ошибки 1" placeholder="Тема ошибки"><input id="mw0" maxlength="120" aria-label="Как было 1" placeholder="Как было"><input id="mr0" maxlength="120" aria-label="Как правильно 1" placeholder="Как правильно"></div><div class="pair tri"><input id="mt1" maxlength="120" aria-label="Тема ошибки 2" placeholder="Тема ошибки"><input id="mw1" maxlength="120" aria-label="Как было 2" placeholder="Как было"><input id="mr1" maxlength="120" aria-label="Как правильно 2" placeholder="Как правильно"></div><div class="pair tri"><input id="mt2" maxlength="120" aria-label="Тема ошибки 3" placeholder="Тема ошибки"><input id="mw2" maxlength="120" aria-label="Как было 3" placeholder="Как было"><input id="mr2" maxlength="120" aria-label="Как правильно 3" placeholder="Как правильно"></div><div class="pair tri"><input id="mt3" maxlength="120" aria-label="Тема ошибки 4" placeholder="Тема ошибки"><input id="mw3" maxlength="120" aria-label="Как было 4" placeholder="Как было"><input id="mr3" maxlength="120" aria-label="Как правильно 4" placeholder="Как правильно"></div><div class="pair tri"><input id="mt4" maxlength="120" aria-label="Тема ошибки 5" placeholder="Тема ошибки"><input id="mw4" maxlength="120" aria-label="Как было 5" placeholder="Как было"><input id="mr4" maxlength="120" aria-label="Как правильно 5" placeholder="Как правильно"></div></fieldset>
@@ -199,12 +198,12 @@ $('go').onclick=e=>{if(!text()){e.preventDefault();$('said').textContent=p.v?'З
 
 const link=()=>location.href.split('#')[0]+'#g-'+pack({...f,n:f.n.trim()});
 const tmsg=()=>{const v=f.v,n=f.n.trim();if(hasYear(f))return (v?`Здравствуйте${n?', '+n:''}! Я собрала для вас итоги нашего года с английским. Листайте карточки влево, а в конце я буду очень рада вашим впечатлениям об уроках:`:`Привет${n?', '+n:''}! Я собрала для тебя итоги нашего года с английским. Листай карточки влево, а в конце я буду очень рада твоим впечатлениям об уроках:`)+'\n\n'+link();return (v?`Здравствуйте${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут ваши впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`:`Привет${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут твои впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`)+'\n\n'+link()};
-const FM={tN:'n',tQ:'q',tD:'d',tT:'t',tL:'L',tN2:'N',tF:'F',tW:'W',tT2:'T',tM:'M',tY:'Y',tZ:'Z'};
+const FM={tN:'n',tQ:'q',tD:'d',tT:'t',tL:'L',tN2:'N',tW:'W',tT2:'T',tM:'M',tY:'Y',tZ:'Z'};
 function tupd(){$('tZ').placeholder=HOPE[f.v];for(const i in FM)f[FM[i]]=i==='tN'?$(i).value:$(i).value.trim();
   const get=(...k)=>[0,1,2,3,4].map(i=>k.map(x=>$(x+i).value.trim())).filter(z=>z[0]);f.m=get('mw','mr','mt').filter(z=>z[1]).map(z=>z[2]?z:z.slice(0,2));f.s=get('sw','sh');
   $('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);
   const m=tmsg();$('tOut').textContent=m;$('tSaid').textContent=m.length>4000?'Сообщение длиннее, чем принимает Telegram. Немного сократи тексты.':'';save('kate1',f)}
-function fill(o){f={...E(),...o};for(const i in FM)$(i).value=f[FM[i]];
+function fill(o){f={...E(),...o,F:''};for(const i in FM)$(i).value=f[FM[i]];
   for(const i of[0,1,2,3,4]){$('mt'+i).value=f.m[i]?.[2]??'';$('mw'+i).value=f.m[i]?.[0]??'';$('mr'+i).value=f.m[i]?.[1]??'';$('sw'+i).value=f.s[i]?.[0]??'';$('sh'+i).value=f.s[i]?.[1]??''}tupd()}
 $('teacher').addEventListener('input',tupd);
 let old=null;$('tNew').onclick=()=>{if(old){fill(old);old=null;$('tNew').textContent='Очистить форму'}else{old=f;fill(E());$('tNew').textContent='Вернуть, как было'}};
@@ -213,7 +212,7 @@ $('tCopy').onclick=async()=>$('tSaid').textContent=await copy(tmsg(),$('tOut'))?
 $('tSee').onclick=()=>open(link(),'_blank');
 function show(t){$('deck').hidden=$('nav').hidden=!!t;$('teacher').hidden=!t;scrollTo(0,0)}
 /* Итоги года */
-const hasYear=o=>!!(o.L||o.N||o.F||o.W||o.T||o.m.length||o.s.length||o.M||o.Y);
+const hasYear=o=>!!(o.L||o.N||o.W||o.T||o.m.length||o.s.length||o.M||o.Y);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const plu=(n,a,b,c)=>{n=Math.abs(+n)||0;const d=n%10,h=n%100;return h>10&&h<15?c:d===1?a:d>1&&d<5?b:c};
 const BALL='<svg viewBox="0 0 66 136" aria-hidden="true"><path d="M33 0V52" stroke="#1C1D33" stroke-width="2"/><rect x="25" y="48" width="16" height="13" rx="3" fill="#FFD84A"/><circle cx="33" cy="93" r="33" fill="#345EEB"/><path d="M1 87Q17 76 33 87T65 87V99Q49 110 33 99T1 99Z" fill="#FF8A3D"/><ellipse cx="21" cy="75" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-35 21 75)"/></svg>';
@@ -224,7 +223,7 @@ function cards(){
   if(!hasYear(o))return[];
   const add=(col,h,dark)=>c.push({col,h,dark});
   add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="yr" role="img" aria-label="2026"><span>2</span>${BALL}<span>26</span></div><h2>${n?n+', ':''}${w?(n?'вот':'Вот')+' итоги вашего года':(n?'вот':'Вот')+' итоги твоего года'} с английским и Катей</h2><p>${w?'Листайте влево':'Листай влево'}</p>`);
-  if(o.F||o.W)add('#BFEAF7',(o.F?`<h2>Начинали мы так</h2><p class="say">${esc(o.F)}</p>`:'')+(o.W?`<h2>А теперь</h2><p class="say me">${esc(o.W)}</p>`:''));
+  if(o.W)add('#BFEAF7',`<h2>Что получается теперь</h2><p class="say me">${esc(o.W)}</p>`);
   if(+o.L>0)add('#C6F432',`<div class="big">${+o.L}</div><h2>${plu(o.L,'урок','урока','уроков')} за этот год</h2><div class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(+o.L,150))}</div><p>Один кружок на каждый наш урок.</p>`);
   if(T.length)add('#FFD0A8',`<div class="big">${T.length}</div><h2>${plu(T.length,'тема','темы','тем')} позади</h2><div class="tags">${T.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
   if(+o.N>0)add('#345EEB',`<div class="big">${+o.N}</div><h2>${plu(o.N,'слово','слова','слов')} в ${w?'вашей':'твоей'} копилке</h2><p>Вместе с фразами, которые появились на наших уроках.</p>`,1);
