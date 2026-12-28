@@ -517,8 +517,8 @@ button,.ws-c,.opt,a{touch-action:manipulation}
 @keyframes throwArm{0%{transform:rotate(0)}40%{transform:rotate(-150deg)}100%{transform:rotate(0)}}
 .pp.hit .pp-body{animation:ppHit .5s}
 @keyframes ppHit{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-4deg)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.drop{animation:drop .9s ease-out forwards}
-@keyframes drop{0%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+circle.drop{animation:splash .9s ease-out forwards}
+@keyframes splash{0%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
 .sc-rec{align-items:center}
 .sc-rec .primary{margin-left:auto}
 .rec.on{background:rgba(0,170,220,.25)!important;border-color:#00AADC!important}
@@ -1736,19 +1736,19 @@ function catchGame(ids) {
   app().innerHTML = header("🧺 Catch", BACK) + `
   <section class="card catch-wrap"><div class="catch-hud"><span id="cq"></span><span>❤️ <b id="lives">3</b> · ✔ <b id="cs">0</b></span></div>
   <div class="sky" id="sky"></div><div class="hint">Tap the right word before it hits the ground.</div></section>`;
-  const sky = $("#sky"); let lives = 3, score = 0, qi = 0, speed = 0.55, raf = null, items = [], cur = null, alive = true, pause = false;
+  const sky = $("#sky"); let lives = 3, score = 0, qi = 0, speed = 0.55, raf = null, items = [], cur = null, alive = true, pause = false, last = 0;
   const next = () => {
     if (!alive) return;
     if (qi >= pool.length) qi = 0;
     cur = pool[qi++];
     $("#cq").textContent = cur.q;
     sky.innerHTML = ""; items = [];
-    const opts = shuffle(cur.o); const W = sky.clientWidth;
+    const opts = shuffle(cur.o); const W = sky.clientWidth, rows = shuffle(opts.map((_, k) => k)); last = 0;
     opts.forEach((o, k) => {
       const el = document.createElement("button"); el.className = "drop"; el.textContent = o;
       sky.appendChild(el);
       const slot = W / opts.length; const x = Math.max(4, Math.min(W - el.offsetWidth - 4, slot * k + (slot - el.offsetWidth) / 2));
-      const it = { el, y: -40 - Math.random() * 90, x, o };
+      const it = { el, y: 6 - rows[k] * 46, x, o };
       el.style.left = x + "px"; el.style.top = it.y + "px";
       el.onclick = () => tap(it); items.push(it);
     });
@@ -1762,12 +1762,13 @@ function catchGame(ids) {
     $("#lives").textContent = lives; $("#cs").textContent = score;
     pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, correct(it.o) ? 450 : 1500);
   };
-  const loop = () => {
+  const loop = now => {
     if (!alive) return;
+    const step = last && now ? Math.min(4, (now - last) / 16.7) : 1; last = now || 0;
     if (!pause) {
       const H = sky.clientHeight;
       for (const it of items) {
-        it.y += speed; it.el.style.top = it.y + "px";
+        it.y += speed * step; it.el.style.top = it.y + "px";
         if (it.y > H - 30 && correct(it.o)) {
           lives--; mark(cur, false); $("#lives").textContent = lives; it.el.classList.add("right"); toast("Missed! " + (cur.e || cur.o[0]));
           pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, 1500); break;
