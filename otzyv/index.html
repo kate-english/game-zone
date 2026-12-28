@@ -54,7 +54,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 #deck.on{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #deck.on::-webkit-scrollbar{display:none}
 #deck.on>*,#deck.on .sl{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}
-#cards{display:contents}#deck.on #student{scroll-behavior:smooth;padding-top:22px}
+#cards{display:contents}#deck.on #student{scroll-behavior:smooth;margin-top:24px;height:calc(100% - 24px)}
 .on~#nav{display:block}
 #bars{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;max-width:760px;margin:auto;padding:0 10px}
 #bars button{flex:1;min-width:0;min-height:30px;padding:0 2px;border:0;background:none;border-radius:6px}
@@ -100,6 +100,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 <p class="note" id="said" role="status"></p><p class="note" id="priv"></p></section>
 <section id="insta"><h2>Можно показать отзыв в Instagram без имени?</h2><p class="hint" id="igP"></p><div class="msg" id="igT">Катя, да, мой отзыв из ВКонтакте можно показать в Instagram, в том числе в рилсах, без имени, фото и ссылки на мою страницу.</div>
 <button id="igC">Скопировать сообщение</button><p class="note" id="igS" role="status"></p></section>
+<section id="circle" hidden><h2>Кружочек про тренажёр</h2><p id="ciP"></p><p id="ciQ"></p></section>
 </main></div>
 
 </div><div id="nav"><div id="bars"></div><button id="next">Дальше</button></div>
@@ -118,6 +119,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 <label for="tM">Момент года</label><textarea id="tM" maxlength="300" placeholder="Чем ученик особенно порадовал"></textarea>
 <label for="tY">Пожелание на 2027 год</label><textarea id="tY" maxlength="300"></textarea>
 <label for="tZ">Слова на карточке «Спасибо»</label><textarea id="tZ" maxlength="400"></textarea><p class="hint">Если оставить пустым, будет текст, который виден в поле серым. Просьба об отзыве добавится сама.</p>
+<label>Просьба о кружочке про тренажёр</label><div class="row" style="margin:0"><button id="ky">Показать</button><button id="kn">Не показывать</button></div>
 </section><section><h2>Подсказка для отзыва</h2>
 <label for="tQ">Сообщение ученика (можно оставить пустым)</label><textarea id="tQ" maxlength="400"></textarea>
 <div class="two"><div><label for="tD">Дата сообщения</label><input id="tD" type="date"></div><div><label for="tT">Время</label><input id="tT" type="time"></div></div>
@@ -136,7 +138,7 @@ const QS=[
  {s:'Что изменилось',h:['Что теперь даётся легче? Здорово, если вспомнится случай из жизни: разговор, фильм, работа или поездка.','Что теперь даётся легче? Здорово, если вспомнится случай из жизни: разговор, фильм, работа или поездка.']},
  {s:'Что нравится на уроках',h:['Почему хотелось продолжать? Может, запомнилось что-то особенное?','Почему хотелось продолжать? Может, запомнилось что-то особенное?']},
  {s:'Кому подойдут уроки',o:1,h:['Может, кто-то из друзей сразу приходит на ум?','Может, кто-то из друзей сразу приходит на ум?']}];
-const E=()=>({n:'',v:0,q:'',d:'',t:'',L:'',N:'',F:'',W:'',T:'',m:[],s:[],M:'',Y:'',Z:''}), KEYS='n v q d t L N F W T m s M Y Z'.split(' ');
+const E=()=>({n:'',v:0,q:'',d:'',t:'',L:'',N:'',F:'',W:'',T:'',m:[],s:[],M:'',Y:'',Z:'',K:''}), KEYS='n v q d t L N F W T m s M Y Z K'.split(' ');
 let p=E(), a=['','','',''], key='';
 let f=E();
 
@@ -174,7 +176,9 @@ function student(){
   const w=p.v;key='otzyv1:'+enc(p).slice(0,60);
   const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));
   $('hi').textContent=p.n?`${p.n}, ${w?'как вам наши уроки?':'как тебе наши уроки?'}`:'Отзыв об уроках с Катей';
-  $('giftBox').hidden=hasYear(p);
+  $('giftBox').hidden=hasYear(p);$('circle').hidden=!hasYear(p)||!!p.K;
+  $('ciP').textContent=w?'Если вы уже заглядываете в тренажёр и хочется поделиться эмоциями, я буду очень рада вашему кружочку в Telegram.':'Если ты уже заглядываешь в тренажёр и хочется поделиться эмоциями, я буду очень рада твоему кружочку в Telegram.';
+  $('ciQ').textContent=w?'А если вы не против, чтобы я показала его в своём блоге, напишите мне об этом рядом с кружочком. Так меня найдёт больше людей, и это очень поможет мне в новом году.':'А если ты не против, чтобы я показала его в своём блоге, напиши мне об этом рядом с кружочком. Так меня найдёт больше людей, и это очень поможет мне в новом году.';
    $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.';
   $('intro').textContent=w?'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.':'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.';
   $('list').innerHTML=QS.map((q,i)=>`<li><a id="l${i}" href="#q${i}"><i></i><span>${q.s}${q.o?' <small>по желанию</small>':''}</span></a></li>`).join('');
@@ -201,12 +205,13 @@ const tmsg=()=>{const v=f.v,n=f.n.trim();if(hasYear(f))return (v?`Здравст
 const FM={tN:'n',tQ:'q',tD:'d',tT:'t',tL:'L',tN2:'N',tW:'W',tT2:'T',tM:'M',tY:'Y',tZ:'Z'};
 function tupd(){$('tZ').placeholder=HOPE[f.v];for(const i in FM)f[FM[i]]=i==='tN'?$(i).value:$(i).value.trim();
   const get=(...k)=>[0,1,2,3,4].map(i=>k.map(x=>$(x+i).value.trim())).filter(z=>z[0]);f.m=get('mw','mr','mt').filter(z=>z[1]).map(z=>z[2]?z:z.slice(0,2));f.s=get('sw','sh');
-  $('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);
+  $('ky').setAttribute('aria-pressed',!f.K);$('kn').setAttribute('aria-pressed',!!f.K);$('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);
   const m=tmsg();$('tOut').textContent=m;$('tSaid').textContent=m.length>4000?'Сообщение длиннее, чем принимает Telegram. Немного сократи тексты.':'';save('kate1',f)}
 function fill(o){f={...E(),...o,F:''};for(const i in FM)$(i).value=f[FM[i]];
   for(const i of[0,1,2,3,4]){$('mt'+i).value=f.m[i]?.[2]??'';$('mw'+i).value=f.m[i]?.[0]??'';$('mr'+i).value=f.m[i]?.[1]??'';$('sw'+i).value=f.s[i]?.[0]??'';$('sh'+i).value=f.s[i]?.[1]??''}tupd()}
 $('teacher').addEventListener('input',tupd);
 let old=null;$('tNew').onclick=()=>{if(old){fill(old);old=null;$('tNew').textContent='Очистить форму'}else{old=f;fill(E());$('tNew').textContent='Вернуть, как было'}};
+$('ky').onclick=()=>{f.K='';tupd()};$('kn').onclick=()=>{f.K='1';tupd()};
 $('ty').onclick=()=>{f.v=0;tupd()};$('vy').onclick=()=>{f.v=1;tupd()};
 $('tCopy').onclick=async()=>$('tSaid').textContent=await copy(tmsg(),$('tOut'))?'Скопировано.':'Скопировать не получилось: текст выделен, скопируй его вручную.';
 $('tSee').onclick=()=>open(link(),'_blank');
