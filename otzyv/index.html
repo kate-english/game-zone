@@ -228,7 +228,7 @@ function cards(){
   const o=p,w=p.v,c=[],T=o.T.split(',').map(x=>x.trim()).filter(Boolean),n=esc(o.n);
   if(!hasYear(o))return[];
   const add=(col,h,dark)=>c.push({col,h,dark});
-  add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="yr" role="img" aria-label="2026"><span>2</span>${BALL}<span>26</span></div><h2>${n?n+', ':''}${w?(n?'вот':'Вот')+' итоги вашего года':(n?'вот':'Вот')+' итоги твоего года'} с английским и Катей</h2><p>${w?'Листайте влево':'Листай влево'}</p>`);
+  add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="yr" role="img" aria-label="2026"><span>2</span>${BALL}<span>26</span></div><h2>${n?n+', вот':'Вот'} какой год английского у нас получился!</h2><p>${w?'Листайте влево':'Листай влево'}</p>`);
   if(o.W)add('#BFEAF7',`<h2>Что получается теперь</h2><p class="say me">${esc(o.W)}</p>`);
   if(+o.L>0)add('#C6F432',`<div class="big">${+o.L}</div><h2>${plu(o.L,'урок','урока','уроков')} за этот год</h2><div class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(+o.L,150))}</div><p>Один кружок на каждый наш урок.</p>`);
   if(T.length)add('#FFD0A8',`<div class="big">${T.length}</div><h2>${plu(T.length,'тема','темы','тем')} позади</h2><div class="tags">${T.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
