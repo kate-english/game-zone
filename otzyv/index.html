@@ -17,12 +17,12 @@ header,section{border-radius:22px;padding:20px 18px;margin:0 0 14px;background:r
 header{position:relative;overflow:hidden;padding-top:50px;background:linear-gradient(125deg,rgba(198,244,50,.45),rgba(255,255,255,.6) 50%,rgba(0,170,220,.2))}
 header p{max-width:34em}.plain{padding-top:22px}#giftBox .garland i:nth-child(5n+3){background:#fff;color:#fff}
 #giftBox{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:8px 20px;padding:52px 22px 18px;background:linear-gradient(150deg,#D8F970,#C6F432 45%,#A9E9F5)}
-#gift{font:600 clamp(23px,4vw,28px)/1.25 Jost,Manrope,sans-serif;margin:0}#art{display:block;width:100%;max-width:300px;margin:auto;overflow:visible}
-#lid{transform-origin:226px 104px;animation:lid 5s ease-in-out infinite}.s{opacity:0;animation:pop 5s ease-out infinite}.b{animation:bl 1.6s ease-in-out infinite alternate}
+#gift{font:600 clamp(23px,4vw,28px)/1.25 Jost,Manrope,sans-serif;margin:0}.art{display:block;width:100%;max-width:300px;margin:auto;overflow:visible}
+.lid{transform-origin:226px 104px;animation:lid 5s ease-in-out infinite}.s{opacity:0;animation:pop 5s ease-out infinite}.b{animation:bl 1.6s ease-in-out infinite alternate}
 @keyframes lid{0%,18%,88%,100%{transform:none}24%{transform:rotate(-3deg)}28%{transform:rotate(3deg)}38%,74%{transform:translateY(-14px) rotate(24deg)}}
 @keyframes pop{0%,32%{opacity:0;transform:scale(.2)}38%{opacity:1}58%,68%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.15) rotate(40deg)}80%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14px)) scale(.7) rotate(60deg)}}
 @keyframes bl{from{opacity:.5}to{opacity:1}}
-@media(max-width:560px){#giftBox{grid-template-columns:minmax(0,1fr)}#art{max-width:250px}}
+@media(max-width:560px){#giftBox{grid-template-columns:minmax(0,1fr)}.art{max-width:250px}}
 .garland{position:absolute;left:0;right:0;top:0;height:30px;display:flex;justify-content:space-around;padding:0 12px}
 .garland::before{content:"";position:absolute;left:0;right:0;top:-14px;height:26px;border-bottom:1.5px solid rgba(28,29,51,.35);border-radius:0 0 50% 50%}
 .garland i{position:relative;width:10px;height:14px;margin-top:9px;border-radius:50% 50% 45% 45%;animation:tw 1.8s ease-in-out infinite alternate}
@@ -49,7 +49,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .msg{background:#E9EEFF;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #out{min-height:90px}#left{font-weight:600}#left.done{color:var(--good)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,#lid,.b,.s{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,.lid,.b,.s{animation:none}}
 #nav{display:none}
 #deck.on{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #deck.on::-webkit-scrollbar{display:none}
@@ -64,34 +64,34 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .w~#next{background:#fff;color:#1C1D33;border-color:#fff}
 .sl{margin:0;border:0;border-radius:0;box-shadow:none;position:relative;display:flex;flex-direction:column;padding:44px 24px 96px;background:var(--c,#C6F432)}
 .sl>*{width:100%;max-width:560px;margin-inline:auto}.sl>:first-child{margin-top:auto}.sl>:last-child{margin-bottom:auto}
-.sl h2{font-size:clamp(30px,8.4vw,42px);line-height:1.08;text-wrap:balance}.sl p{font-size:18px}.sl .yr+h2{margin-top:12px}
+.sl h2{font-size:clamp(30px,8.4vw,42px);line-height:1.08;text-wrap:balance}.sl p{font-size:18px}.sl .ty{margin-top:auto}.sl .ask{font:700 25px/1.2 Jost,Manrope,sans-serif;margin:14px auto}.sl .art{max-width:270px}.sl .yr+h2{margin-top:12px}
 .big{font:800 clamp(120px,40vw,210px)/.86 Jost,Manrope,sans-serif;letter-spacing:-.03em}
 .dots{display:flex;flex-wrap:wrap;gap:7px;margin-block:22px}.dots i{width:15px;height:15px;border-radius:50%;background:#345EEB}.dots i:nth-child(3n+2){background:#FF8A3D}.dots i:nth-child(3n){background:#fff}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}.tags span{background:rgba(255,255,255,.75);border-radius:20px;padding:7px 14px;font-weight:600;font-size:16px;overflow-wrap:anywhere}
 .top{display:grid;gap:10px;margin-block:20px}
 .top button{width:100%;background:#fff;border:0;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:18px;box-shadow:0 8px 20px rgba(28,29,51,.1);color:#1C1D33}
 .top b{font:800 34px/1 Jost,sans-serif;color:#345EEB}.top small{display:block;font:500 15.5px/1.35 Manrope,sans-serif;color:var(--muted);margin-top:3px}.top span{overflow-wrap:anywhere}
-.top .r{display:none;color:#1F6B0C}.top .o .r{display:block}.top .o .x{text-decoration:line-through;color:var(--muted);font-size:16px;font-weight:500}.top .o small{display:none}
+.top em{display:block;font:700 19px/1.2 Jost,sans-serif;margin-bottom:4px}.top em~.x{font-size:16.5px;font-weight:500}.top span span{display:block}.top .r{display:none;color:#1F6B0C}.top .o .r{display:block}.top .o .x{text-decoration:line-through;color:var(--muted);font-size:16px;font-weight:500}.top .o small{display:none}
 .top svg{width:26px;height:26px;fill:#345EEB}
 .say{background:#fff;color:#1C1D33;border-radius:22px 22px 22px 5px;padding:16px 20px;margin-block:8px 20px;font-size:20px!important;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}.say.me{border-radius:22px 22px 5px 22px;background:#345EEB;color:#fff}
 .yr{display:flex;align-items:flex-start;justify-content:center;font:800 clamp(104px,33vw,190px)/1 Jost,Manrope,sans-serif;letter-spacing:-.02em;margin-top:30px}
 .yr svg{width:.66em;height:1.36em;margin:-.44em .02em 0;overflow:visible;flex:none;transform-origin:50% 0;animation:sw 3.4s ease-in-out infinite alternate}
 @keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .sl .garland{position:absolute;max-width:none;top:26px;margin:0}.garland+.yr{margin-top:auto}.sl h2+.say{margin-top:16px}@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr);margin-bottom:16px}}
-fieldset{border:0;padding:0;margin:0;min-width:0}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1/-1}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.yr svg{animation:none}#deck.on{scroll-behavior:auto}}
 </style></head><body>
 <div id="deck"><div id="cards"></div>
 <div id="student">
 <main class="in">
-<section id="giftBox"><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="gift"></p><svg id="art" viewBox="0 0 260 170" aria-hidden="true">
+<section id="giftBox"><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="gift"></p><svg id="art" class="art" viewBox="0 0 260 170" aria-hidden="true">
 <ellipse cx="130" cy="160" rx="122" ry="8" fill="#1C1D33" opacity=".1"/>
 <rect x="63" y="138" width="18" height="22" rx="3" fill="#8A5A3C"/>
 <path fill="#1E7F56" d="M72 78 118 134Q121 141 112 141H32Q23 141 26 134Z"/><path fill="#289A68" d="M72 48 108 98Q111 104 103 104H41Q33 104 36 98Z"/><path fill="#35B57C" d="M72 18 97 64Q99 70 92 70H52Q45 70 47 64Z"/>
 <circle class="b" cx="62" cy="52" r="4.5" fill="#FF8A3D" style="animation-delay:-0s"/><circle class="b" cx="80" cy="60" r="4.5" fill="#C6F432" style="animation-delay:-0.6s"/><circle class="b" cx="50" cy="84" r="4.5" fill="#2DC9D6" style="animation-delay:-1.1s"/><circle class="b" cx="74" cy="90" r="4.5" fill="#FFD84A" style="animation-delay:-0.3s"/><circle class="b" cx="94" cy="86" r="4.5" fill="#FF8A3D" style="animation-delay:-0.9s"/><circle class="b" cx="38" cy="122" r="4.5" fill="#C6F432" style="animation-delay:-0.5s"/><circle class="b" cx="62" cy="128" r="4.5" fill="#FF8A3D" style="animation-delay:-1.3s"/><circle class="b" cx="86" cy="124" r="4.5" fill="#2DC9D6" style="animation-delay:-0.2s"/><circle class="b" cx="106" cy="118" r="4.5" fill="#FFD84A" style="animation-delay:-0.8s"/><path fill="#FFD84A" d="M72 4 76 14 87 15 78.500 22 81 32 72 26.500 63 32 65.500 22 57 15 68 14Z"/>
 <g transform="translate(186 98)"><path class="s" style="--x:-44px;--y:-58px;animation-delay:0s" fill="#FF8A3D" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:-20px;--y:-82px;animation-delay:0.1s" fill="#FFD84A" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:6px;--y:-92px;animation-delay:0.05s" fill="#2DC9D6" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:30px;--y:-78px;animation-delay:0.15s" fill="#FF8A3D" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:50px;--y:-54px;animation-delay:0.08s" fill="#345EEB" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/></g>
 <rect x="146" y="102" width="80" height="58" rx="6" fill="#345EEB"/><path d="M206 102h14q6 0 6 6v46q0 6-6 6h-14z" fill="#2440B8" opacity=".45"/><rect x="178" y="102" width="16" height="58" fill="#FF8A3D"/>
-<g id="lid"><path d="M186 84C160 82 156 58 170 58 180 58 184 72 186 84ZM186 84C212 82 216 58 202 58 192 58 188 72 186 84Z" fill="#FFB27A" stroke="#FF8A3D" stroke-width="5" stroke-linejoin="round"/><rect x="140" y="84" width="92" height="20" rx="6" fill="#4C74F5"/><rect x="178" y="84" width="16" height="20" fill="#FF8A3D"/></g></svg></section>
+<g class="lid"><path d="M186 84C160 82 156 58 170 58 180 58 184 72 186 84ZM186 84C212 82 216 58 202 58 192 58 188 72 186 84Z" fill="#FFB27A" stroke="#FF8A3D" stroke-width="5" stroke-linejoin="round"/><rect x="140" y="84" width="92" height="20" rx="6" fill="#4C74F5"/><rect x="178" y="84" width="16" height="20" fill="#FF8A3D"/></g></svg></section>
 <header class="plain"><h1 id="hi"></h1><p id="intro"></p><ul id="list"></ul></header>
 <section id="memo" hidden><h2 id="memoH"></h2><div class="msg" id="memoQ"></div><p class="hint" id="memoP"></p><button id="take">Вставить в отзыв</button></section>
 <div id="qs"></div>
@@ -114,11 +114,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.pair{display:grid;grid-templat
 <label for="tF">С чего начинали</label><input id="tF" maxlength="200" placeholder="Например: стеснялись говорить вслух">
 <label for="tW">Что получается теперь</label><input id="tW" maxlength="200">
 <label for="tT2">Темы через запятую</label><textarea id="tT2" maxlength="600"></textarea>
-<fieldset><label>Топ любимых ошибок</label><div class="pair"><input id="mw0" maxlength="90" aria-label="Как было 1" placeholder="Как было"><input id="mr0" maxlength="90" aria-label="Как правильно 1" placeholder="Как правильно"></div><div class="pair"><input id="mw1" maxlength="90" aria-label="Как было 2" placeholder=""><input id="mr1" maxlength="90" aria-label="Как правильно 2" placeholder=""></div><div class="pair"><input id="mw2" maxlength="90" aria-label="Как было 3" placeholder=""><input id="mr2" maxlength="90" aria-label="Как правильно 3" placeholder=""></div></fieldset>
-<fieldset><label>Топ слов для произношения</label><div class="pair"><input id="sw0" maxlength="90" aria-label="Слово 1" placeholder="Слово"><input id="sh0" maxlength="90" aria-label="Подсказка 1" placeholder="Подсказка"></div><div class="pair"><input id="sw1" maxlength="90" aria-label="Слово 2" placeholder=""><input id="sh1" maxlength="90" aria-label="Подсказка 2" placeholder=""></div><div class="pair"><input id="sw2" maxlength="90" aria-label="Слово 3" placeholder=""><input id="sh2" maxlength="90" aria-label="Подсказка 3" placeholder=""></div></fieldset>
+<fieldset><label>Топ любимых ошибок</label><div class="pair tri"><input id="mt0" maxlength="120" aria-label="Тема ошибки 1" placeholder="Тема ошибки"><input id="mw0" maxlength="120" aria-label="Как было 1" placeholder="Как было"><input id="mr0" maxlength="120" aria-label="Как правильно 1" placeholder="Как правильно"></div><div class="pair tri"><input id="mt1" maxlength="120" aria-label="Тема ошибки 2" placeholder="Тема ошибки"><input id="mw1" maxlength="120" aria-label="Как было 2" placeholder="Как было"><input id="mr1" maxlength="120" aria-label="Как правильно 2" placeholder="Как правильно"></div><div class="pair tri"><input id="mt2" maxlength="120" aria-label="Тема ошибки 3" placeholder="Тема ошибки"><input id="mw2" maxlength="120" aria-label="Как было 3" placeholder="Как было"><input id="mr2" maxlength="120" aria-label="Как правильно 3" placeholder="Как правильно"></div><div class="pair tri"><input id="mt3" maxlength="120" aria-label="Тема ошибки 4" placeholder="Тема ошибки"><input id="mw3" maxlength="120" aria-label="Как было 4" placeholder="Как было"><input id="mr3" maxlength="120" aria-label="Как правильно 4" placeholder="Как правильно"></div><div class="pair tri"><input id="mt4" maxlength="120" aria-label="Тема ошибки 5" placeholder="Тема ошибки"><input id="mw4" maxlength="120" aria-label="Как было 5" placeholder="Как было"><input id="mr4" maxlength="120" aria-label="Как правильно 5" placeholder="Как правильно"></div></fieldset>
+<fieldset><label>Топ слов для произношения</label><div class="pair"><input id="sw0" maxlength="120" aria-label="Слово или несколько 1" placeholder="Слово или несколько"><input id="sh0" maxlength="120" aria-label="Подсказка 1" placeholder="Подсказка"></div><div class="pair"><input id="sw1" maxlength="120" aria-label="Слово или несколько 2" placeholder="Слово или несколько"><input id="sh1" maxlength="120" aria-label="Подсказка 2" placeholder="Подсказка"></div><div class="pair"><input id="sw2" maxlength="120" aria-label="Слово или несколько 3" placeholder="Слово или несколько"><input id="sh2" maxlength="120" aria-label="Подсказка 3" placeholder="Подсказка"></div><div class="pair"><input id="sw3" maxlength="120" aria-label="Слово или несколько 4" placeholder="Слово или несколько"><input id="sh3" maxlength="120" aria-label="Подсказка 4" placeholder="Подсказка"></div><div class="pair"><input id="sw4" maxlength="120" aria-label="Слово или несколько 5" placeholder="Слово или несколько"><input id="sh4" maxlength="120" aria-label="Подсказка 5" placeholder="Подсказка"></div></fieldset>
 <label for="tM">Момент года</label><textarea id="tM" maxlength="300" placeholder="Чем ученик особенно порадовал"></textarea>
 <label for="tY">Пожелание на 2027 год</label><textarea id="tY" maxlength="300"></textarea>
-<label for="tZ">Слова перед просьбой об отзыве</label><textarea id="tZ" maxlength="400"></textarea><p class="hint">Если оставить пустым, будет текст, который виден в поле серым.</p>
+<label for="tZ">Слова на карточке «Спасибо»</label><textarea id="tZ" maxlength="400"></textarea><p class="hint">Если оставить пустым, будет текст, который виден в поле серым. Просьба об отзыве добавится сама.</p>
 </section><section><h2>Подсказка для отзыва</h2>
 <label for="tQ">Сообщение ученика (можно оставить пустым)</label><textarea id="tQ" maxlength="400"></textarea>
 <div class="two"><div><label for="tD">Дата сообщения</label><input id="tD" type="date"></div><div><label for="tT">Время</label><input id="tT" type="time"></div></div>
@@ -150,7 +150,7 @@ const pack=o=>{const b=[];for(const ch of JSON.stringify(KEYS.map(k=>o[k])))for(
   return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unpack=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));let t='';for(let i=0;i<b.length;i++){const c=b.charCodeAt(i);
   t+=String.fromCharCode(c<128?c:c<255?c+0x380:b.charCodeAt(++i)*256+b.charCodeAt(++i))}
-  const r=JSON.parse(t),o=E(),str=(v,n)=>String(v??'').slice(0,n),prs=v=>(Array.isArray(v)?v:[]).slice(0,3).map(z=>[str(z?.[0],90),str(z?.[1],90)]);
+  const r=JSON.parse(t),o=E(),str=(v,n)=>String(v??'').slice(0,n),prs=v=>(Array.isArray(v)?v:[]).slice(0,5).map(z=>[0,1,2].map(i=>str(z?.[i],120)).slice(0,z?.[2]?3:2));
   KEYS.forEach((k,i)=>o[k]=k==='v'?(r[i]?1:0):k==='m'||k==='s'?prs(r[i]):str(r[i],600));return o};
 const MON='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
 const when=o=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(o.d);return m?`${+m[3]} ${MON[m[2]-1]}${o.t?', '+o.t:''}`:''};
@@ -175,7 +175,8 @@ function student(){
   const w=p.v;key='otzyv1:'+enc(p).slice(0,60);
   const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));
   $('hi').textContent=p.n?`${p.n}, ${w?'как вам наши уроки?':'как тебе наши уроки?'}`:'Отзыв об уроках с Катей';
-  if(hasYear(p))$('gift').textContent=`А для меня самым лучшим подарком на Новый год будут ${w?'ваши':'твои'} впечатления о наших уроках.`;else $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.';
+  $('giftBox').hidden=hasYear(p);
+   $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.';
   $('intro').textContent=w?'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.':'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.';
   $('list').innerHTML=QS.map((q,i)=>`<li><a id="l${i}" href="#q${i}"><i></i><span>${q.s}${q.o?' <small>по желанию</small>':''}</span></a></li>`).join('');
   $('qs').innerHTML=QS.map((q,i)=>`<section id="q${i}"><h2>${q.s}</h2><p class="hint" id="h${i}">${q.h[w]}</p><textarea id="a${i}" aria-label="${q.s}" aria-describedby="h${i}"></textarea></section>`).join('');
@@ -200,11 +201,11 @@ const link=()=>location.href.split('#')[0]+'#g-'+pack({...f,n:f.n.trim()});
 const tmsg=()=>{const v=f.v,n=f.n.trim();if(hasYear(f))return (v?`Здравствуйте${n?', '+n:''}! Я собрала для вас итоги нашего года с английским. Листайте карточки влево, а в конце я буду очень рада вашим впечатлениям об уроках:`:`Привет${n?', '+n:''}! Я собрала для тебя итоги нашего года с английским. Листай карточки влево, а в конце я буду очень рада твоим впечатлениям об уроках:`)+'\n\n'+link();return (v?`Здравствуйте${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут ваши впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`:`Привет${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут твои впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`)+'\n\n'+link()};
 const FM={tN:'n',tQ:'q',tD:'d',tT:'t',tL:'L',tN2:'N',tF:'F',tW:'W',tT2:'T',tM:'M',tY:'Y',tZ:'Z'};
 function tupd(){$('tZ').placeholder=HOPE[f.v];for(const i in FM)f[FM[i]]=i==='tN'?$(i).value:$(i).value.trim();
-  const get=(x,y)=>[0,1,2].map(i=>[$(x+i).value.trim(),$(y+i).value.trim()]).filter(z=>z[0]);f.m=get('mw','mr').filter(z=>z[1]);f.s=get('sw','sh');
+  const get=(...k)=>[0,1,2,3,4].map(i=>k.map(x=>$(x+i).value.trim())).filter(z=>z[0]);f.m=get('mw','mr','mt').filter(z=>z[1]).map(z=>z[2]?z:z.slice(0,2));f.s=get('sw','sh');
   $('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);
   const m=tmsg();$('tOut').textContent=m;$('tSaid').textContent=m.length>4000?'Сообщение длиннее, чем принимает Telegram. Немного сократи тексты.':'';save('kate1',f)}
 function fill(o){f={...E(),...o};for(const i in FM)$(i).value=f[FM[i]];
-  for(const i of[0,1,2]){$('mw'+i).value=f.m[i]?.[0]??'';$('mr'+i).value=f.m[i]?.[1]??'';$('sw'+i).value=f.s[i]?.[0]??'';$('sh'+i).value=f.s[i]?.[1]??''}tupd()}
+  for(const i of[0,1,2,3,4]){$('mt'+i).value=f.m[i]?.[2]??'';$('mw'+i).value=f.m[i]?.[0]??'';$('mr'+i).value=f.m[i]?.[1]??'';$('sw'+i).value=f.s[i]?.[0]??'';$('sh'+i).value=f.s[i]?.[1]??''}tupd()}
 $('teacher').addEventListener('input',tupd);
 let old=null;$('tNew').onclick=()=>{if(old){fill(old);old=null;$('tNew').textContent='Очистить форму'}else{old=f;fill(E());$('tNew').textContent='Вернуть, как было'}};
 $('ty').onclick=()=>{f.v=0;tupd()};$('vy').onclick=()=>{f.v=1;tupd()};
@@ -227,13 +228,13 @@ function cards(){
   if(+o.L>0)add('#C6F432',`<div class="big">${+o.L}</div><h2>${plu(o.L,'урок','урока','уроков')} за этот год</h2><div class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(+o.L,150))}</div><p>Один кружок на каждый наш урок.</p>`);
   if(T.length)add('#FFD0A8',`<div class="big">${T.length}</div><h2>${plu(T.length,'тема','темы','тем')} позади</h2><div class="tags">${T.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
   if(+o.N>0)add('#345EEB',`<div class="big">${+o.N}</div><h2>${plu(o.N,'слово','слова','слов')} в ${w?'вашей':'твоей'} копилке</h2><p>Вместе с фразами, которые появились на наших уроках.</p>`,1);
-  if(o.m.length)add('#C9D6FF',`<h2>${w?'Ваши':'Твои'} самые любимые ошибки</h2><p>${w?'Помните, как правильно? Нажмите и проверьте.':'Помнишь, как правильно? Нажми и проверь.'}</p><div class="top" data-k="m">${o.m.map((x,i)=>`<button aria-expanded="false"><b>${i+1}</b><span><span class="x">${esc(x[0])}</span><span class="r">${esc(x[1])}</span><small>Нажать, чтобы исправить</small></span></button>`).join('')}</div>`);
+  if(o.m.length)add('#C9D6FF',`<h2>${w?'Ваши':'Твои'} самые любимые ошибки</h2><p>${w?'Помните, как правильно? Нажмите и проверьте.':'Помнишь, как правильно? Нажми и проверь.'}</p><div class="top" data-k="m">${o.m.map((x,i)=>`<button aria-expanded="false"><b>${i+1}</b><span>${x[2]?`<em>${esc(x[2])}</em>`:''}<span class="x">${esc(x[0])}</span><span class="r">${esc(x[1])}</span>${x[2]?'':'<small>Нажать, чтобы исправить</small>'}</span></button>`).join('')}</div>`);
   if(o.s.length)add('#FF9F5E',`<h2>${w?'Ваши':'Твои'} любимые слова для произношения</h2><p>${TTS?(w?'Нажмите, чтобы послушать, и повторите вслух.':'Нажми, чтобы послушать, и повтори вслух.'):'Самое время повторить их вслух.'}</p><div class="top" data-k="s">${o.s.map((x,i)=>`<button data-w="${esc(x[0])}"><b>${i+1}</b><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span>${TTS?SPK:''}</button>`).join('')}</div>`);
   if(o.M)add('#C6F432',`<h2>Момент года</h2><p class="say">${esc(o.M)}</p><p>Я очень горжусь ${w?'вами':'тобой'}!</p>`);
   if(o.Y)add('#345EEB',`<h2>${w?'Желаю вам':'Желаю тебе'} в 2027 году</h2><p class="say">${esc(o.Y)}</p>`,1);
-  add('linear-gradient(160deg,#FFD0A8,#FFF1E2 55%,#BFEAF7)',`<h2>Спасибо за этот год вместе!</h2><p class="say">${esc(o.Z||HOPE[w])}</p>`);
+  add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true">${'<i></i>'.repeat(14)}</div><h2 class="ty">Спасибо за этот год вместе!</h2><p>${esc(o.Z||HOPE[w])}</p><p class="ask">А для меня самым прекрасным подарком будет ${w?'ваш':'твой'} отзыв.</p>${$('art').outerHTML}`);
   return c}
-const HOPE=['Надеюсь, это время прошло для тебя с пользой и с удовольствием, результаты тебя радуют, а новогодний подарок, твой тренажёр, понравился.','Надеюсь, это время прошло для вас с пользой и с удовольствием, результаты вас радуют, а новогодний подарок, ваш тренажёр, понравился.'];
+const HOPE=['Надеюсь, тебе понравились и наши уроки, и твои результаты, и новогодний подарок.','Надеюсь, вам понравились и наши уроки, и ваши результаты, и новогодний подарок.'];
 let CS=[],cur=0;
 const deck=$('deck'),go=i=>deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 function mark(){const L=CS.length;cur=Math.min(L,Math.round(deck.scrollLeft/(deck.clientWidth||1)));
