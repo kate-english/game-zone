@@ -656,6 +656,7 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .wl-row{display:flex;align-items:flex-start;gap:8px}.wl-row .wrongline{flex:1}
 .nm-q{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(160,140,220,.6);background:rgba(255,255,255,.7);color:#6B4E9B;font-weight:800;font-size:1rem;line-height:1;margin-top:4px;cursor:pointer}
 .next-snd{display:block;margin:6px auto 2px;border:0;background:rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-size:.85rem;color:#5A4A8A;cursor:pointer}
+.rev-note{margin:18px 10px 4px;font-size:.98rem;line-height:1.45;text-align:center}.rev-note a{display:inline-block;padding:4px 2px;font-weight:700;color:inherit;text-underline-offset:3px}
 .last-card{background:linear-gradient(150deg,rgba(255,244,214,.75),rgba(255,226,240,.6));border:1px solid rgba(255,255,255,.8)}
 .last-h{display:flex;gap:12px;align-items:center;margin-bottom:6px}.last-h .ic{font-size:2rem}
 .save-a{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
@@ -2630,6 +2631,7 @@ function go(screen, arg) {
 }
 
 /* ---------- HOME ---------- */
+const REVIEW_NOTE = true;   // reminder to leave a review: set to false once it is left
 function home() {
   ADAPT = false; LASTGAME = null; HUB = null;
   const ws = weekStart(), wp = weekPts(ws);
@@ -2652,6 +2654,7 @@ function home() {
     <div class="days">${days}</div>
     <p class="hint">${wp >= WEEK_GOAL ? "Goal reached this week. Brilliant! Show your report at the lesson." : "Play a little before the lesson. 30 points a week is the goal."}</p>
   </section>
+  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовала Катю, своего учителя, новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="../otzyv/" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
   <section class="card last-card"><div class="last-h"><span class="ic">📒</span><div><div class="lbl">Main file · last two lessons</div><b>${LAST.short}: ${LAST.pairs.length} new words</b></div></div>
     <div class="row center"><button class="ghost" onclick="lastGo('voc')">💬 Words</button><button class="ghost" onclick="lastGo('spk')">🗣️ Speak</button><button class="ghost" onclick="go('sounds')">🔊 Say it</button></div></section>
   <h2 class="sec center-t">What do you want to do?</h2>
