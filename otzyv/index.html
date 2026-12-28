@@ -50,7 +50,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .msg{background:#E9EEFF;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #out{min-height:90px}#left{font-weight:600}#left.done{color:var(--good)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,.lid,.b,.s{animation:none}}
-#circle{background:#345EEB;border-color:#345EEB;color:#fff}#circle svg{float:right;width:88px;margin:0 0 8px 14px}#circle p{font-size:18px}#circle .btn{color:#1C1D33;box-shadow:none;margin-top:8px}
+#circle{background:#345EEB;border-color:#345EEB;color:#fff}#circle svg{float:right;width:88px;margin:0 0 8px 14px}#vkw{margin-top:16px}.vkm{background:#19191A;border-radius:16px;padding:14px 16px;margin-top:10px;max-width:320px}.vkm i{display:block;height:8px;border-radius:4px;background:#3A3A3D;margin-bottom:8px;width:92%}.vkm i+i{width:64%}.vkm div{display:flex;align-items:center;gap:10px;color:#E8E8EA;border:2px solid #C5F52E;border-radius:12px;padding:8px 12px;margin-top:12px}#circle p{font-size:18px}#circle .btn{color:#1C1D33;box-shadow:none;margin-top:8px}
 #nav{display:none}
 #deck.on{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #deck.on::-webkit-scrollbar{display:none}
@@ -97,6 +97,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 <section id="memo" hidden><h2 id="memoH"></h2><div class="msg" id="memoQ"></div><p class="hint" id="memoP"></p><button id="take">Вставить в отзыв</button></section>
 <div id="qs"></div>
 <section id="fin"><h2 id="finH"></h2><p id="left" aria-live="polite"></p><div class="msg" id="out"></div>
+<div id="vkw"><p id="vkT"></p><div class="vkm" aria-hidden="true"><i></i><i></i><div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#9A9CA5" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg><span>Нет отзывов</span></div></div></div>
 <div class="row"><a class="btn main" id="go" target="_blank" rel="noopener">Скопировать и открыть ВКонтакте</a><button id="copy">Только скопировать</button></div>
 <p class="note" id="said" role="status"></p><p class="note" id="priv"></p></section>
 <section id="insta"><h2>Можно показать отзыв в Instagram без имени?</h2><p class="hint" id="igP"></p><div class="msg" id="igT">Катя, да, мой отзыв из ВКонтакте можно показать в Instagram, в том числе в рилсах, без имени, фото и ссылки на мою страницу.</div>
@@ -197,6 +198,7 @@ function student(){
   $('finH').textContent=w?'Ваш отзыв':'Твой отзыв';
   $('priv').textContent=w?'Страница никуда не отправляет ваши ответы. Отзыв появится ВКонтакте, только когда вы сами его опубликуете.':'Страница никуда не отправляет твои ответы. Отзыв появится ВКонтакте, только когда ты его опубликуешь.';
   $('go').href=GROUP_URL;
+  $('vkT').textContent=w?'В группе вверху, под описанием, есть строчка об отзывах со звёздочкой. Пока там может быть написано «Нет отзывов» или No reviews. Нажмите на неё и вставьте текст.':'В группе вверху, под описанием, есть строчка об отзывах со звёздочкой. Пока там может быть написано «Нет отзывов» или No reviews. Нажми на неё и вставь текст.';
   $('said').textContent='';upd()}
 $('igC').onclick=async()=>$('igS').textContent=await copy($('igT').textContent,$('igT'))?(p.v?'Скопировано! Буду ждать в Telegram.':'Скопировано! Буду ждать в Telegram.'):'Скопировать не получилось: текст выделен, его можно скопировать вручную.';
 $('take').onclick=()=>{if(!a[1].includes(p.q)){a[1]=(a[1].trim()?a[1].trim()+'\n':'')+p.q;$('a1').value=a[1];upd()}$('q1').scrollIntoView();$('a1').focus({preventScroll:true})};
