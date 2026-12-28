@@ -15,7 +15,7 @@ h1{font-size:clamp(33px,8vw,44px)}h2{font-size:24px}p{margin:8px 0}
 .in{max-width:760px;margin:auto;padding:14px 14px 50px}
 header,section{border-radius:22px;padding:20px 18px;margin:0 0 14px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 34px rgba(40,20,90,.1)}
 header{position:relative;overflow:hidden;padding-top:50px;background:linear-gradient(125deg,rgba(198,244,50,.45),rgba(255,255,255,.6) 50%,rgba(0,170,220,.2))}
-header p{max-width:34em}
+header p{max-width:34em}#gift{font-size:19px;font-weight:600;margin:12px 0}
 .garland{position:absolute;left:0;right:0;top:0;height:30px;display:flex;justify-content:space-around;padding:0 12px}
 .garland::before{content:"";position:absolute;left:0;right:0;top:-14px;height:26px;border-bottom:1.5px solid rgba(28,29,51,.35);border-radius:0 0 50% 50%}
 .garland i{position:relative;width:10px;height:14px;margin-top:9px;border-radius:50% 50% 45% 45%;animation:tw 1.8s ease-in-out infinite alternate}
@@ -46,7 +46,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 </style></head><body>
 <div id="student">
 <main class="in">
-<header><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1 id="hi"></h1><p id="intro"></p><ul id="list"></ul></header>
+<header><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1 id="hi"></h1><p id="gift"></p><p id="intro"></p><ul id="list"></ul></header>
 <section id="memo" hidden><h2 id="memoH"></h2><div class="msg" id="memoQ"></div><p class="hint" id="memoP"></p><button id="take">Вставить в отзыв</button></section>
 <div id="qs"></div>
 <section id="fin"><h2 id="finH"></h2><p id="left" aria-live="polite"></p><div class="msg" id="out"></div>
@@ -74,8 +74,8 @@ const GROUP_URL='https://vk.ru/katitutor_english';
 
 const $=i=>document.getElementById(i);
 const QS=[
- {s:'С чего всё началось',h:['Зачем тебе был нужен английский и что мешало раньше?','Зачем вам был нужен английский и что мешало раньше?']},
- {s:'Что изменилось',h:['Лучше всего один случай из жизни: разговор, фильм, работа, поездка. Если изменилось не всё, что хотелось, так и напиши.','Лучше всего один случай из жизни: разговор, фильм, работа, поездка. Если изменилось не всё, что хотелось, так и напишите.']},
+ {s:'С чего всё началось',h:['Зачем тебе был нужен английский и что раньше не получалось?','Зачем вам был нужен английский и что раньше не получалось?']},
+ {s:'Что изменилось',h:['Лучше всего один случай из жизни: разговор, фильм, работа, поездка.','Лучше всего один случай из жизни: разговор, фильм, работа, поездка.']},
  {s:'Почему занятия продолжались',h:['Что нравилось на уроках? Что отличало их от прошлого опыта, если он был?','Что нравилось на уроках? Что отличало их от прошлого опыта, если он был?']},
  {s:'Кому подойдут уроки',o:1,h:['Кому из знакомых такие занятия были бы полезны?','Кому из знакомых такие занятия были бы полезны?']}];
 let p={n:'',v:0,q:'',d:'',t:''}, a=['','','',''], key='';
@@ -107,6 +107,7 @@ function student(){
   const w=p.v;key='otzyv1:'+enc(p).slice(0,60);
   const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));
   $('hi').textContent=p.n?`${p.n}, ${w?'расскажите':'расскажи'} об уроках`:'Отзыв об уроках с Катей';
+  $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год. Ваша Катя':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год. Твоя Катя';
   $('intro').textContent=w?'Ответьте на три вопроса, хватит одного-двух предложений на каждый. Страница соберёт из них отзыв. Пишите честно и своими словами.':'Ответь на три вопроса, хватит одного-двух предложений на каждый. Страница соберёт из них отзыв. Пиши честно и своими словами.';
   $('list').innerHTML=QS.map((q,i)=>`<li><a id="l${i}" href="#q${i}"><i></i><span>${q.s}${q.o?' <small>по желанию</small>':''}</span></a></li>`).join('');
   $('qs').innerHTML=QS.map((q,i)=>`<section id="q${i}"><h2>${q.s}</h2><p class="hint" id="h${i}">${q.h[w]}</p><textarea id="a${i}" aria-label="${q.s}" aria-describedby="h${i}"></textarea></section>`).join('');
@@ -128,7 +129,7 @@ $('copy').onclick=async()=>done(await copy(text(),$('out')));
 $('go').onclick=e=>{if(!text()){e.preventDefault();$('said').textContent=p.v?'Сначала ответьте хотя бы на один вопрос.':'Сначала ответь хотя бы на один вопрос.';return}copy(text(),$('out')).then(done)};
 
 const link=()=>location.origin+location.pathname+'#p-'+enc(f);
-const tmsg=()=>{const v=f.v,n=f.n.trim();return (v?`Здравствуйте${n?', '+n:''}! Буду очень рада вашему честному отзыву об уроках. Чтобы было легче, я сделала страничку с вопросами. Займёт пару минут:`:`Привет${n?', '+n:''}! Буду очень рада твоему честному отзыву об уроках. Чтобы было легче, я сделала страничку с вопросами. Займёт пару минут:`)+'\n\n'+link()};
+const tmsg=()=>{const v=f.v,n=f.n.trim();return (v?`Здравствуйте${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будет ваш отзыв: расскажите о своих впечатлениях об уроках. Чтобы было легче, я сделала страничку с вопросами. Займёт пару минут:`:`Привет${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будет твой отзыв: расскажи о своих впечатлениях об уроках. Чтобы было легче, я сделала страничку с вопросами. Займёт пару минут:`)+'\n\n'+link()};
 function tupd(){f={...f,n:$('tN').value,q:$('tQ').value.trim(),d:$('tD').value,t:$('tT').value};$('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);$('tOut').textContent=tmsg();$('tSaid').textContent=''}
 for(const i of['tN','tQ','tD','tT'])$(i).oninput=tupd;
 $('ty').onclick=()=>{f.v=0;tupd()};$('vy').onclick=()=>{f.v=1;tupd()};
