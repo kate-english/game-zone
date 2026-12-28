@@ -50,7 +50,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .msg{background:#E9EEFF;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #out{min-height:90px}#left{font-weight:600}#left.done{color:var(--good)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,.lid,.b,.s{animation:none}}
-#circle{background:#345EEB;border-color:#345EEB;color:#fff}#circle svg{float:right;width:88px;margin:0 0 8px 14px}#circle p{font-size:18px}
+#circle{background:#345EEB;border-color:#345EEB;color:#fff}#circle svg{float:right;width:88px;margin:0 0 8px 14px}#circle p{font-size:18px}#circle .btn{color:#1C1D33;box-shadow:none;margin-top:8px}
 #nav{display:none}
 #deck.on{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #deck.on::-webkit-scrollbar{display:none}
@@ -100,8 +100,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 <div class="row"><a class="btn main" id="go" target="_blank" rel="noopener">Скопировать и открыть ВКонтакте</a><button id="copy">Только скопировать</button></div>
 <p class="note" id="said" role="status"></p><p class="note" id="priv"></p></section>
 <section id="insta"><h2>Можно показать отзыв в Instagram без имени?</h2><p class="hint" id="igP"></p><div class="msg" id="igT">Катя, да, мой отзыв из ВКонтакте можно показать в Instagram, в том числе в рилсах, без имени, фото и ссылки на мою страницу.</div>
-<button id="igC">Скопировать сообщение</button><p class="note" id="igS" role="status"></p></section>
-<section id="circle" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><path d="M48 4A44 44 0 1 1 10 70" fill="none" stroke="#C6F432" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="48" r="35" fill="#FF8A3D"/><circle cx="37" cy="43" r="4.500" fill="#1C1D33"/><circle cx="59" cy="43" r="4.500" fill="#1C1D33"/><path d="M33 54Q48 74 63 54Z" fill="#fff"/></svg><h2>Кружочек про тренажёр</h2><p id="ciP"></p><p id="ciQ"></p></section>
+<div class="row"><a class="btn main" id="igO" target="_blank" rel="noopener" hidden>Отправить в Telegram</a><button id="igC">Скопировать сообщение</button></div><p class="note" id="igS" role="status"></p></section>
+<section id="circle" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><path d="M48 4A44 44 0 1 1 10 70" fill="none" stroke="#C6F432" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="48" r="35" fill="#FF8A3D"/><circle cx="37" cy="43" r="4.500" fill="#1C1D33"/><circle cx="59" cy="43" r="4.500" fill="#1C1D33"/><path d="M33 54Q48 74 63 54Z" fill="#fff"/></svg><h2>Кружочек про тренажёр</h2><p id="ciP"></p><p id="ciQ"></p><a class="btn main" id="ciO" target="_blank" rel="noopener" hidden>Открыть Telegram</a></section>
 </main></div>
 
 </div><div id="nav"><div id="bars"></div><button id="next">Дальше</button></div>
@@ -132,6 +132,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.tri :first-child{grid-column:1
 {
 /* Куда ведёт кнопка: заменить на прямую ссылку на отзывы, когда она будет */
 const GROUP_URL='https://vk.ru/katitutor_english';
+/* Имя в Telegram без @. Пока пусто, кнопок «Открыть Telegram» на странице нет */
+const TG_USER='';
 
 const $=i=>document.getElementById(i);
 const QS=[
@@ -191,6 +193,7 @@ function student(){
   $('memoQ').hidden=$('take').hidden=!p.q;$('memoQ').textContent=p.q;
   $('memoP').textContent=p.q?(w?'Его можно взять за основу, если хочется. Оно видно только по этой личной ссылке.':'Его можно взять за основу, если хочется. Оно видно только по этой личной ссылке.'):(w?'Можно заглянуть в наш чат: там уже есть готовый кусочек отзыва.':'Можно заглянуть в наш чат: там уже есть готовый кусочек отзыва.');
   $('igP').textContent=w?'Мне хочется прочитать отзывы в рилсах. Если вы не против, пришлите мне это сообщение в Telegram. Если не хочется, ничего страшного, этот шаг можно пропустить.':'Мне хочется прочитать отзывы в рилсах. Если ты не против, пришли мне это сообщение в Telegram. Если не хочется, ничего страшного, этот шаг можно пропустить.';$('igS').textContent='';
+  $('igO').hidden=$('ciO').hidden=!TG_USER;if(TG_USER){$('ciO').href='https://t.me/'+TG_USER;$('igO').href='https://t.me/'+TG_USER+'?text='+encodeURIComponent($('igT').textContent)}
   $('finH').textContent=w?'Ваш отзыв':'Твой отзыв';
   $('priv').textContent=w?'Страница никуда не отправляет ваши ответы. Отзыв появится ВКонтакте, только когда вы сами его опубликуете.':'Страница никуда не отправляет твои ответы. Отзыв появится ВКонтакте, только когда ты его опубликуешь.';
   $('go').href=GROUP_URL;
