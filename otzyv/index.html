@@ -50,7 +50,38 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .msg{background:#E9EEFF;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #out{min-height:90px}#left{font-weight:600}#left.done{color:var(--good)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,#lid,.b,.s{animation:none}}
+#nav{display:none}
+#deck.on{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#deck.on::-webkit-scrollbar{display:none}
+#deck.on>*,#deck.on .sl{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}
+#cards{display:contents}#deck.on #student{scroll-behavior:smooth;padding-top:22px}
+.on~#nav{display:block}
+#bars{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;max-width:760px;margin:auto;padding:0 10px}
+#bars button{flex:1;min-width:0;min-height:30px;padding:0 2px;border:0;background:none;border-radius:6px}
+#bars button::before{content:"";display:block;height:5px;border-radius:3px;background:rgba(28,29,51,.22)}#bars .p::before{background:#1C1D33}
+#bars.w button::before{background:rgba(255,255,255,.35)}#bars.w .p::before{background:#fff}
+#next{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#1C1D33;color:#fff;border-color:#1C1D33;padding:12px 26px;border-radius:30px;white-space:nowrap}
+.w~#next{background:#fff;color:#1C1D33;border-color:#fff}
+.sl{margin:0;border:0;border-radius:0;box-shadow:none;position:relative;display:flex;flex-direction:column;padding:44px 24px 96px;background:var(--c,#C6F432)}
+.sl>*{width:100%;max-width:560px;margin-inline:auto}.sl>:first-child{margin-top:auto}.sl>:last-child{margin-bottom:auto}
+.sl h2{font-size:clamp(30px,8.4vw,42px);line-height:1.08;text-wrap:balance}.sl p{font-size:18px}.sl .yr+h2{margin-top:12px}
+.big{font:800 clamp(120px,40vw,210px)/.86 Jost,Manrope,sans-serif;letter-spacing:-.03em}
+.dots{display:flex;flex-wrap:wrap;gap:7px;margin-block:22px}.dots i{width:15px;height:15px;border-radius:50%;background:#345EEB}.dots i:nth-child(3n+2){background:#FF8A3D}.dots i:nth-child(3n){background:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}.tags span{background:rgba(255,255,255,.75);border-radius:20px;padding:7px 14px;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.top{display:grid;gap:10px;margin-block:20px}
+.top button{width:100%;background:#fff;border:0;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:18px;box-shadow:0 8px 20px rgba(28,29,51,.1);color:#1C1D33}
+.top b{font:800 34px/1 Jost,sans-serif;color:#345EEB}.top small{display:block;font:500 15.5px/1.35 Manrope,sans-serif;color:var(--muted);margin-top:3px}.top span{overflow-wrap:anywhere}
+.top .r{display:none;color:#1F6B0C}.top .o .r{display:block}.top .o .x{text-decoration:line-through;color:var(--muted);font-size:16px;font-weight:500}.top .o small{display:none}
+.top svg{width:26px;height:26px;fill:#345EEB}
+.say{background:#fff;color:#1C1D33;border-radius:22px 22px 22px 5px;padding:16px 20px;margin-block:8px 20px;font-size:20px!important;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}.say.me{border-radius:22px 22px 5px 22px;background:#345EEB;color:#fff}
+.yr{display:flex;align-items:flex-start;justify-content:center;font:800 clamp(104px,33vw,190px)/1 Jost,Manrope,sans-serif;letter-spacing:-.02em;margin-top:30px}
+.yr svg{width:.66em;height:1.36em;margin:-.44em .02em 0;overflow:visible;flex:none;transform-origin:50% 0;animation:sw 3.4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.sl .garland{position:absolute;max-width:none;top:26px;margin:0}.garland+.yr{margin-top:auto}.sl h2+.say{margin-top:16px}@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr);margin-bottom:16px}}
+fieldset{border:0;padding:0;margin:0;min-width:0}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){.yr svg{animation:none}#deck.on{scroll-behavior:auto}}
 </style></head><body>
+<div id="deck"><div id="cards"></div>
 <div id="student">
 <main class="in">
 <section id="giftBox"><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="gift"></p><svg id="art" viewBox="0 0 260 170" aria-hidden="true">
@@ -71,16 +102,29 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 <button id="igC">Скопировать сообщение</button><p class="note" id="igS" role="status"></p></section>
 </main></div>
 
+</div><div id="nav"><div id="bars"></div><button id="next">Дальше</button></div>
+
 <div id="teacher" hidden>
 <main class="in">
-<header><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Личная ссылка для ученика</h1><p>Ученик откроет страницу со своим именем и своим сообщением. Эти данные есть только в самой ссылке: на сайте они не хранятся.</p></header><section>
+<header><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Личная ссылка для ученика</h1><p>Ученик увидит свои итоги года, а после них страницу отзыва. Эти данные есть только в самой ссылке: на сайте они не хранятся.</p></header><section>
 <label for="tN">Имя ученика</label><input id="tN" maxlength="40" autocomplete="off">
 <label>Как обращаешься</label><div class="row" style="margin:0"><button id="ty">На «ты»</button><button id="vy">На «вы»</button></div>
+</section><section><h2>Итоги года</h2><p class="hint">Каждое заполненное поле станет карточкой. Пустые ученик не увидит, а если пусто всё, сразу откроется отзыв.</p>
+<div class="two"><div><label for="tL">Сколько было уроков</label><input id="tL" inputmode="numeric" maxlength="4"></div><div><label for="tN2">Сколько слов и фраз</label><input id="tN2" inputmode="numeric" maxlength="5"></div></div>
+<label for="tF">С чего начинали</label><input id="tF" maxlength="200" placeholder="Например: стеснялись говорить вслух">
+<label for="tW">Что получается теперь</label><input id="tW" maxlength="200">
+<label for="tT2">Темы через запятую</label><textarea id="tT2" maxlength="600"></textarea>
+<fieldset><label>Топ любимых ошибок</label><div class="pair"><input id="mw0" maxlength="90" aria-label="Как было 1" placeholder="Как было"><input id="mr0" maxlength="90" aria-label="Как правильно 1" placeholder="Как правильно"></div><div class="pair"><input id="mw1" maxlength="90" aria-label="Как было 2" placeholder=""><input id="mr1" maxlength="90" aria-label="Как правильно 2" placeholder=""></div><div class="pair"><input id="mw2" maxlength="90" aria-label="Как было 3" placeholder=""><input id="mr2" maxlength="90" aria-label="Как правильно 3" placeholder=""></div></fieldset>
+<fieldset><label>Топ слов для произношения</label><div class="pair"><input id="sw0" maxlength="90" aria-label="Слово 1" placeholder="Слово"><input id="sh0" maxlength="90" aria-label="Подсказка 1" placeholder="Подсказка"></div><div class="pair"><input id="sw1" maxlength="90" aria-label="Слово 2" placeholder=""><input id="sh1" maxlength="90" aria-label="Подсказка 2" placeholder=""></div><div class="pair"><input id="sw2" maxlength="90" aria-label="Слово 3" placeholder=""><input id="sh2" maxlength="90" aria-label="Подсказка 3" placeholder=""></div></fieldset>
+<label for="tM">Момент года</label><textarea id="tM" maxlength="300" placeholder="Чем ученик особенно порадовал"></textarea>
+<label for="tY">Пожелание на 2027 год</label><textarea id="tY" maxlength="300"></textarea>
+<label for="tZ">Слова перед просьбой об отзыве</label><textarea id="tZ" maxlength="400"></textarea><p class="hint">Если оставить пустым, будет текст, который виден в поле серым.</p>
+</section><section><h2>Подсказка для отзыва</h2>
 <label for="tQ">Сообщение ученика (можно оставить пустым)</label><textarea id="tQ" maxlength="400"></textarea>
 <div class="two"><div><label for="tD">Дата сообщения</label><input id="tD" type="date"></div><div><label for="tT">Время</label><input id="tT" type="time"></div></div>
 <p class="hint">Если указать только дату и время, страница подскажет найти это сообщение в вашем чате.</p>
 </section><section><h2>Сообщение для Telegram</h2><div class="msg" id="tOut"></div>
-<div class="row"><button class="main" id="tCopy">Скопировать сообщение</button><button id="tSee">Посмотреть глазами ученика</button></div><p class="note" id="tSaid" role="status"></p></section></main></div>
+<div class="row"><button class="main" id="tCopy">Скопировать сообщение</button><button id="tSee">Посмотреть глазами ученика</button><button id="tNew">Очистить форму</button></div><p class="note" id="tSaid" role="status"></p></section></main></div>
 
 <script>
 {
@@ -93,12 +137,21 @@ const QS=[
  {s:'Что изменилось',h:['Что теперь даётся легче? Здорово, если вспомнится случай из жизни: разговор, фильм, работа или поездка.','Что теперь даётся легче? Здорово, если вспомнится случай из жизни: разговор, фильм, работа или поездка.']},
  {s:'Что нравится на уроках',h:['Почему хотелось продолжать? Может, запомнилось что-то особенное?','Почему хотелось продолжать? Может, запомнилось что-то особенное?']},
  {s:'Кому подойдут уроки',o:1,h:['Может, кто-то из друзей сразу приходит на ум?','Может, кто-то из друзей сразу приходит на ум?']}];
-let p={n:'',v:0,q:'',d:'',t:''}, a=['','','',''], key='';
-let f={n:'',v:0,q:'',d:'',t:''};
+const E=()=>({n:'',v:0,q:'',d:'',t:'',L:'',N:'',F:'',W:'',T:'',m:[],s:[],M:'',Y:'',Z:''}), KEYS='n v q d t L N F W T m s M Y Z'.split(' ');
+let p=E(), a=['','','',''], key='';
+let f=E();
 
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([o.n,o.v,o.q,o.d,o.t])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>{const r=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-  const t=(x,n)=>String(x??'').slice(0,n);return{n:t(r[0],40),v:r[1]?1:0,q:t(r[2],400),d:t(r[3],10),t:t(r[4],5)}};
+  const t=(x,n)=>String(x??'').slice(0,n);return{...E(),n:t(r[0],40),v:r[1]?1:0,q:t(r[2],400),d:t(r[3],10),t:t(r[4],5)}};
+/* Короткая запись для ссылки: кириллица занимает один байт */
+const pack=o=>{const b=[];for(const ch of JSON.stringify(KEYS.map(k=>o[k])))for(let i=0;i<ch.length;i++){const c=ch.charCodeAt(i);
+  if(c<128)b.push(c);else if(c>=0x400&&c<0x460)b.push(c-0x380);else b.push(255,c>>8,c&255)}
+  return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unpack=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));let t='';for(let i=0;i<b.length;i++){const c=b.charCodeAt(i);
+  t+=String.fromCharCode(c<128?c:c<255?c+0x380:b.charCodeAt(++i)*256+b.charCodeAt(++i))}
+  const r=JSON.parse(t),o=E(),str=(v,n)=>String(v??'').slice(0,n),prs=v=>(Array.isArray(v)?v:[]).slice(0,3).map(z=>[str(z?.[0],90),str(z?.[1],90)]);
+  KEYS.forEach((k,i)=>o[k]=k==='v'?(r[i]?1:0):k==='m'||k==='s'?prs(r[i]):str(r[i],600));return o};
 const MON='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
 const when=o=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(o.d);return m?`${+m[3]} ${MON[m[2]-1]}${o.t?', '+o.t:''}`:''};
 const own=i=>a[i].trim().length;
@@ -122,7 +175,7 @@ function student(){
   const w=p.v;key='otzyv1:'+enc(p).slice(0,60);
   const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));
   $('hi').textContent=p.n?`${p.n}, ${w?'как вам наши уроки?':'как тебе наши уроки?'}`:'Отзыв об уроках с Катей';
-  $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.';
+  if(hasYear(p))$('gift').textContent=`А для меня самым лучшим подарком на Новый год будут ${w?'ваши':'твои'} впечатления о наших уроках.`;else $('gift').textContent=w?'Если вы поделитесь впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.':'Если ты поделишься впечатлениями о наших уроках, это будет для меня самым прекрасным подарком на Новый год.';
   $('intro').textContent=w?'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.':'Ниже несколько вопросов, чтобы было легче начать. Пары предложений на каждый вполне хватит, а страница сама соберёт из них отзыв.';
   $('list').innerHTML=QS.map((q,i)=>`<li><a id="l${i}" href="#q${i}"><i></i><span>${q.s}${q.o?' <small>по желанию</small>':''}</span></a></li>`).join('');
   $('qs').innerHTML=QS.map((q,i)=>`<section id="q${i}"><h2>${q.s}</h2><p class="hint" id="h${i}">${q.h[w]}</p><textarea id="a${i}" aria-label="${q.s}" aria-describedby="h${i}"></textarea></section>`).join('');
@@ -143,15 +196,61 @@ const done=ok=>$('said').textContent=ok?(p.v?'Скопировано! Остал
 $('copy').onclick=async()=>done(await copy(text(),$('out')));
 $('go').onclick=e=>{if(!text()){e.preventDefault();$('said').textContent=p.v?'Здесь пока пусто. Хватит и пары слов в любом из вопросов.':'Здесь пока пусто. Хватит и пары слов в любом из вопросов.';return}copy(text(),$('out')).then(done)};
 
-const link=()=>location.origin+location.pathname+'#p-'+enc(f);
-const tmsg=()=>{const v=f.v,n=f.n.trim();return (v?`Здравствуйте${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут ваши впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`:`Привет${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут твои впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`)+'\n\n'+link()};
-function tupd(){f={...f,n:$('tN').value,q:$('tQ').value.trim(),d:$('tD').value,t:$('tT').value};$('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);$('tOut').textContent=tmsg();$('tSaid').textContent=''}
-for(const i of['tN','tQ','tD','tT'])$(i).oninput=tupd;
+const link=()=>location.href.split('#')[0]+'#g-'+pack({...f,n:f.n.trim()});
+const tmsg=()=>{const v=f.v,n=f.n.trim();if(hasYear(f))return (v?`Здравствуйте${n?', '+n:''}! Я собрала для вас итоги нашего года с английским. Листайте карточки влево, а в конце я буду очень рада вашим впечатлениям об уроках:`:`Привет${n?', '+n:''}! Я собрала для тебя итоги нашего года с английским. Листай карточки влево, а в конце я буду очень рада твоим впечатлениям об уроках:`)+'\n\n'+link();return (v?`Здравствуйте${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут ваши впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`:`Привет${n?', '+n:''}! Самым прекрасным подарком на Новый год для меня будут твои впечатления об уроках. Чтобы было легче, я сделала страничку с вопросами, это займёт пару минут:`)+'\n\n'+link()};
+const FM={tN:'n',tQ:'q',tD:'d',tT:'t',tL:'L',tN2:'N',tF:'F',tW:'W',tT2:'T',tM:'M',tY:'Y',tZ:'Z'};
+function tupd(){$('tZ').placeholder=HOPE[f.v];for(const i in FM)f[FM[i]]=i==='tN'?$(i).value:$(i).value.trim();
+  const get=(x,y)=>[0,1,2].map(i=>[$(x+i).value.trim(),$(y+i).value.trim()]).filter(z=>z[0]);f.m=get('mw','mr').filter(z=>z[1]);f.s=get('sw','sh');
+  $('ty').setAttribute('aria-pressed',!f.v);$('vy').setAttribute('aria-pressed',!!f.v);
+  const m=tmsg();$('tOut').textContent=m;$('tSaid').textContent=m.length>4000?'Сообщение длиннее, чем принимает Telegram. Немного сократи тексты.':'';save('kate1',f)}
+function fill(o){f={...E(),...o};for(const i in FM)$(i).value=f[FM[i]];
+  for(const i of[0,1,2]){$('mw'+i).value=f.m[i]?.[0]??'';$('mr'+i).value=f.m[i]?.[1]??'';$('sw'+i).value=f.s[i]?.[0]??'';$('sh'+i).value=f.s[i]?.[1]??''}tupd()}
+$('teacher').addEventListener('input',tupd);
+let old=null;$('tNew').onclick=()=>{if(old){fill(old);old=null;$('tNew').textContent='Очистить форму'}else{old=f;fill(E());$('tNew').textContent='Вернуть, как было'}};
 $('ty').onclick=()=>{f.v=0;tupd()};$('vy').onclick=()=>{f.v=1;tupd()};
 $('tCopy').onclick=async()=>$('tSaid').textContent=await copy(tmsg(),$('tOut'))?'Скопировано.':'Скопировать не получилось: текст выделен, скопируй его вручную.';
 $('tSee').onclick=()=>open(link(),'_blank');
-function show(t){$('student').hidden=!!t;$('teacher').hidden=!t;scrollTo(0,0)}
-function boot(){p={n:'',v:0,q:'',d:'',t:''};const h=location.hash.slice(1);if(h.startsWith('p-'))try{p=dec(h.slice(2))}catch{}student();show(h==='kate')}
-tupd();boot();addEventListener('hashchange',boot);
+function show(t){$('deck').hidden=$('nav').hidden=!!t;$('teacher').hidden=!t;scrollTo(0,0)}
+/* Итоги года */
+const hasYear=o=>!!(o.L||o.N||o.F||o.W||o.T||o.m.length||o.s.length||o.M||o.Y);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plu=(n,a,b,c)=>{n=Math.abs(+n)||0;const d=n%10,h=n%100;return h>10&&h<15?c:d===1?a:d>1&&d<5?b:c};
+const BALL='<svg viewBox="0 0 66 136" aria-hidden="true"><path d="M33 0V52" stroke="#1C1D33" stroke-width="2"/><rect x="25" y="48" width="16" height="13" rx="3" fill="#FFD84A"/><circle cx="33" cy="93" r="33" fill="#345EEB"/><path d="M1 87Q17 76 33 87T65 87V99Q49 110 33 99T1 99Z" fill="#FF8A3D"/><ellipse cx="21" cy="75" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-35 21 75)"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.200v7.600a4.200 4.200 0 0 0 0-7.600zM15 3.500v2.200a6.500 6.500 0 0 1 0 12.600v2.200a8.700 8.700 0 0 0 0-17z"/></svg>';
+const TTS='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
+function cards(){
+  const o=p,w=p.v,c=[],T=o.T.split(',').map(x=>x.trim()).filter(Boolean),n=esc(o.n);
+  if(!hasYear(o))return[];
+  const add=(col,h,dark)=>c.push({col,h,dark});
+  add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="yr" role="img" aria-label="2026"><span>2</span>${BALL}<span>26</span></div><h2>${n?n+', ':''}${w?(n?'вот':'Вот')+' итоги вашего года':(n?'вот':'Вот')+' итоги твоего года'} с английским и Катей</h2><p>${w?'Листайте влево':'Листай влево'}</p>`);
+  if(o.F||o.W)add('#BFEAF7',(o.F?`<h2>Начинали мы так</h2><p class="say">${esc(o.F)}</p>`:'')+(o.W?`<h2>А теперь</h2><p class="say me">${esc(o.W)}</p>`:''));
+  if(+o.L>0)add('#C6F432',`<div class="big">${+o.L}</div><h2>${plu(o.L,'урок','урока','уроков')} за этот год</h2><div class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(+o.L,150))}</div><p>Один кружок на каждый наш урок.</p>`);
+  if(T.length)add('#FFD0A8',`<div class="big">${T.length}</div><h2>${plu(T.length,'тема','темы','тем')} позади</h2><div class="tags">${T.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
+  if(+o.N>0)add('#345EEB',`<div class="big">${+o.N}</div><h2>${plu(o.N,'слово','слова','слов')} в ${w?'вашей':'твоей'} копилке</h2><p>Вместе с фразами, которые появились на наших уроках.</p>`,1);
+  if(o.m.length)add('#C9D6FF',`<h2>${w?'Ваши':'Твои'} самые любимые ошибки</h2><p>${w?'Помните, как правильно? Нажмите и проверьте.':'Помнишь, как правильно? Нажми и проверь.'}</p><div class="top" data-k="m">${o.m.map((x,i)=>`<button aria-expanded="false"><b>${i+1}</b><span><span class="x">${esc(x[0])}</span><span class="r">${esc(x[1])}</span><small>Нажать, чтобы исправить</small></span></button>`).join('')}</div>`);
+  if(o.s.length)add('#FF9F5E',`<h2>${w?'Ваши':'Твои'} любимые слова для произношения</h2><p>${TTS?(w?'Нажмите, чтобы послушать, и повторите вслух.':'Нажми, чтобы послушать, и повтори вслух.'):'Самое время повторить их вслух.'}</p><div class="top" data-k="s">${o.s.map((x,i)=>`<button data-w="${esc(x[0])}"><b>${i+1}</b><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span>${TTS?SPK:''}</button>`).join('')}</div>`);
+  if(o.M)add('#C6F432',`<h2>Момент года</h2><p class="say">${esc(o.M)}</p><p>Я очень горжусь ${w?'вами':'тобой'}!</p>`);
+  if(o.Y)add('#345EEB',`<h2>${w?'Желаю вам':'Желаю тебе'} в 2027 году</h2><p class="say">${esc(o.Y)}</p>`,1);
+  add('linear-gradient(160deg,#FFD0A8,#FFF1E2 55%,#BFEAF7)',`<h2>Спасибо за этот год вместе!</h2><p class="say">${esc(o.Z||HOPE[w])}</p>`);
+  return c}
+const HOPE=['Надеюсь, это время прошло для тебя с пользой и с удовольствием, результаты тебя радуют, а новогодний подарок, твой тренажёр, понравился.','Надеюсь, это время прошло для вас с пользой и с удовольствием, результаты вас радуют, а новогодний подарок, ваш тренажёр, понравился.'];
+let CS=[],cur=0;
+const deck=$('deck'),go=i=>deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function mark(){const L=CS.length;cur=Math.min(L,Math.round(deck.scrollLeft/(deck.clientWidth||1)));
+  [...$('bars').children].forEach((b,i)=>b.classList.toggle('p',i<=cur));$('bars').className=CS[cur]?.dark?'w':'';$('next').hidden=cur>=L;$('next').textContent=cur===L-1?'К отзыву':'Дальше'}
+function year(){CS=cards();const on=CS.length>0;$('cards').innerHTML=CS.map(x=>`<section class="sl" style="--c:${x.col};${x.dark?'color:#fff':''}">${x.h}</section>`).join('');
+  deck.classList.toggle('on',on);$('bars').innerHTML=on?[...CS,0].map((x,i)=>`<button aria-label="Карточка ${i+1} из ${CS.length+1}"></button>`).join(''):'';deck.scrollLeft=0;if(on)mark()}
+deck.addEventListener('scroll',()=>{if(CS.length)mark()},{passive:true});
+addEventListener('resize',()=>{if(CS.length)deck.scrollTo({left:cur*deck.clientWidth,behavior:'instant'})});
+$('bars').onclick=e=>{const i=[...$('bars').children].indexOf(e.target);if(i>=0)go(i)};
+$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(!CS.length||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(Math.max(0,cur-1))});
+$('cards').onclick=e=>{const b=e.target.closest('.top button');if(!b)return;
+  if(b.dataset.w){if(TTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.w.replace(/\//g,', '));u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}}
+  else b.setAttribute('aria-expanded',b.classList.toggle('o'))};
+function boot(){p=E();const h=location.hash.slice(1);try{if(h.startsWith('p-'))p=dec(h.slice(2));else if(h.startsWith('g-'))p=unpack(h.slice(2))}catch{p=E()}
+  const t=h==='kate'||h.startsWith('kate-');student();if(!t)year();show(t);
+  if(t){let o=load('kate1');if(h[4]==='-')try{o=unpack(h.slice(5))}catch{}fill(o||E())}}
+boot();addEventListener('hashchange',boot);
 }
 </script></body></html>
