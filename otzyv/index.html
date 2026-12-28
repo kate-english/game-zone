@@ -15,7 +15,14 @@ h1{font-size:clamp(33px,8vw,44px)}h2{font-size:24px}p{margin:8px 0}
 .in{max-width:760px;margin:auto;padding:14px 14px 50px}
 header,section{border-radius:22px;padding:20px 18px;margin:0 0 14px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 34px rgba(40,20,90,.1)}
 header{position:relative;overflow:hidden;padding-top:50px;background:linear-gradient(125deg,rgba(198,244,50,.45),rgba(255,255,255,.6) 50%,rgba(0,170,220,.2))}
-header p{max-width:34em}#giftBox{background:var(--lime);border-color:var(--lime);padding:24px 20px}#gift{font:600 23px/1.3 Jost,Manrope,sans-serif;margin:0;text-wrap:balance}
+header p{max-width:34em}.plain{padding-top:22px}#giftBox .garland i:nth-child(5n+3){background:#fff;color:#fff}
+#giftBox{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:8px 20px;padding:52px 22px 18px;background:linear-gradient(150deg,#D8F970,#C6F432 45%,#A9E9F5)}
+#gift{font:600 clamp(23px,4vw,28px)/1.25 Jost,Manrope,sans-serif;margin:0}#art{display:block;width:100%;max-width:300px;margin:auto;overflow:visible}
+#lid{transform-origin:226px 104px;animation:lid 5s ease-in-out infinite}.s{opacity:0;animation:pop 5s ease-out infinite}.b{animation:bl 1.6s ease-in-out infinite alternate}
+@keyframes lid{0%,18%,88%,100%{transform:none}24%{transform:rotate(-3deg)}28%{transform:rotate(3deg)}38%,74%{transform:translateY(-14px) rotate(24deg)}}
+@keyframes pop{0%,32%{opacity:0;transform:scale(.2)}38%{opacity:1}58%,68%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.15) rotate(40deg)}80%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14px)) scale(.7) rotate(60deg)}}
+@keyframes bl{from{opacity:.5}to{opacity:1}}
+@media(max-width:560px){#giftBox{grid-template-columns:minmax(0,1fr)}#art{max-width:250px}}
 .garland{position:absolute;left:0;right:0;top:0;height:30px;display:flex;justify-content:space-around;padding:0 12px}
 .garland::before{content:"";position:absolute;left:0;right:0;top:-14px;height:26px;border-bottom:1.5px solid rgba(28,29,51,.35);border-radius:0 0 50% 50%}
 .garland i{position:relative;width:10px;height:14px;margin-top:9px;border-radius:50% 50% 45% 45%;animation:tw 1.8s ease-in-out infinite alternate}
@@ -42,13 +49,20 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .msg{background:#E9EEFF;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #out{min-height:90px}#left{font-weight:600}#left.done{color:var(--good)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.garland i,#lid,.b,.s{animation:none}}
 </style></head><body>
 <div id="student">
 <main class="in">
-<header><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1 id="hi"></h1><p id="intro"></p><ul id="list"></ul></header>
+<section id="giftBox"><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="gift"></p><svg id="art" viewBox="0 0 260 170" aria-hidden="true">
+<ellipse cx="130" cy="160" rx="122" ry="8" fill="#1C1D33" opacity=".1"/>
+<rect x="63" y="138" width="18" height="22" rx="3" fill="#8A5A3C"/>
+<path fill="#1E7F56" d="M72 78 118 134Q121 141 112 141H32Q23 141 26 134Z"/><path fill="#289A68" d="M72 48 108 98Q111 104 103 104H41Q33 104 36 98Z"/><path fill="#35B57C" d="M72 18 97 64Q99 70 92 70H52Q45 70 47 64Z"/>
+<circle class="b" cx="62" cy="52" r="4.5" fill="#FF8A3D" style="animation-delay:-0s"/><circle class="b" cx="80" cy="60" r="4.5" fill="#C6F432" style="animation-delay:-0.6s"/><circle class="b" cx="50" cy="84" r="4.5" fill="#2DC9D6" style="animation-delay:-1.1s"/><circle class="b" cx="74" cy="90" r="4.5" fill="#FFD84A" style="animation-delay:-0.3s"/><circle class="b" cx="94" cy="86" r="4.5" fill="#FF8A3D" style="animation-delay:-0.9s"/><circle class="b" cx="38" cy="122" r="4.5" fill="#C6F432" style="animation-delay:-0.5s"/><circle class="b" cx="62" cy="128" r="4.5" fill="#FF8A3D" style="animation-delay:-1.3s"/><circle class="b" cx="86" cy="124" r="4.5" fill="#2DC9D6" style="animation-delay:-0.2s"/><circle class="b" cx="106" cy="118" r="4.5" fill="#FFD84A" style="animation-delay:-0.8s"/><path fill="#FFD84A" d="M72 4 76 14 87 15 78.500 22 81 32 72 26.500 63 32 65.500 22 57 15 68 14Z"/>
+<g transform="translate(186 98)"><path class="s" style="--x:-44px;--y:-58px;animation-delay:0s" fill="#FF8A3D" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:-20px;--y:-82px;animation-delay:0.1s" fill="#FFD84A" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:6px;--y:-92px;animation-delay:0.05s" fill="#2DC9D6" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:30px;--y:-78px;animation-delay:0.15s" fill="#FF8A3D" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/><path class="s" style="--x:50px;--y:-54px;animation-delay:0.08s" fill="#345EEB" d="M0-8 2.2-2.4 8-2 3.5 1.7 5 7.5 0 4.3-5 7.5-3.5 1.7-8-2-2.2-2.4Z"/></g>
+<rect x="146" y="102" width="80" height="58" rx="6" fill="#345EEB"/><path d="M206 102h14q6 0 6 6v46q0 6-6 6h-14z" fill="#2440B8" opacity=".45"/><rect x="178" y="102" width="16" height="58" fill="#FF8A3D"/>
+<g id="lid"><path d="M186 84C160 82 156 58 170 58 180 58 184 72 186 84ZM186 84C212 82 216 58 202 58 192 58 188 72 186 84Z" fill="#FFB27A" stroke="#FF8A3D" stroke-width="5" stroke-linejoin="round"/><rect x="140" y="84" width="92" height="20" rx="6" fill="#4C74F5"/><rect x="178" y="84" width="16" height="20" fill="#FF8A3D"/></g></svg></section>
+<header class="plain"><h1 id="hi"></h1><p id="intro"></p><ul id="list"></ul></header>
 <section id="memo" hidden><h2 id="memoH"></h2><div class="msg" id="memoQ"></div><p class="hint" id="memoP"></p><button id="take">Вставить в отзыв</button></section>
-<section id="giftBox"><p id="gift"></p></section>
 <div id="qs"></div>
 <section id="fin"><h2 id="finH"></h2><p id="left" aria-live="polite"></p><div class="msg" id="out"></div>
 <div class="row"><a class="btn main" id="go" target="_blank" rel="noopener">Скопировать и открыть ВКонтакте</a><button id="copy">Только скопировать</button></div>
