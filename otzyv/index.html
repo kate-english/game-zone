@@ -167,9 +167,9 @@ async function copy(text,box){
 const text=()=>a.map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join('\n\n');
 function upd(){
   QS.forEach((q,i)=>$('l'+i).classList.toggle('ok',own(i)>=10));
-  const miss=QS.filter((q,i)=>!q.o&&own(i)<10).map(q=>'«'+q.s+'»'),t=text(),w=p.v;
-  $('left').textContent=miss.length?'Можно ещё рассказать: '+miss.join(', '):'Всё есть, получился отличный отзыв!';
-  $('left').className=miss.length?'':'done';
+  const miss=QS.some((q,i)=>!q.o&&own(i)<10),t=text(),w=p.v;
+  $('left').textContent=miss?'':'Всё есть, получился отличный отзыв!';
+  $('left').className='done';$('left').hidden=miss;
   $('out').textContent=t||(w?'Здесь появится текст из ваших ответов.':'Здесь появится текст из твоих ответов.');
   $('copy').disabled=!t;save(key,{a})}
 function student(){
