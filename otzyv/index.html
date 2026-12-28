@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Отзыв для Кейт</title>
+<title>Отзыв для Кати</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap">
@@ -52,7 +52,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 <section id="fin"><h2 id="finH"></h2><p id="left" aria-live="polite"></p><div class="msg" id="out"></div>
 <div class="row"><a class="btn main" id="go" target="_blank" rel="noopener">Скопировать и открыть ВКонтакте</a><button id="copy">Только скопировать</button></div>
 <p class="note" id="said" role="status"></p><p class="note" id="priv"></p></section>
-<section id="insta"><h2>Можно показать отзыв в Instagram без имени?</h2><p class="hint" id="igP"></p><div class="msg" id="igT">Кейт, я разрешаю показать мой отзыв из ВКонтакте в Instagram, в том числе в рилсах: без имени, фото и ссылки на мою страницу.</div>
+<section id="insta"><h2>Можно показать отзыв в Instagram без имени?</h2><p class="hint" id="igP"></p><div class="msg" id="igT">Катя, я разрешаю показать мой отзыв из ВКонтакте в Instagram, в том числе в рилсах: без имени, фото и ссылки на мою страницу.</div>
 <button id="igC">Скопировать разрешение</button><p class="note" id="igS" role="status"></p></section>
 </main></div>
 
@@ -106,7 +106,7 @@ function upd(){
 function student(){
   const w=p.v;key='otzyv1:'+enc(p).slice(0,60);
   const s=load(key);a=['','','',''];if(s)a=a.map((x,i)=>String(s.a?.[i]??''));
-  $('hi').textContent=p.n?`${p.n}, ${w?'расскажите':'расскажи'} об уроках`:'Отзыв об уроках с Кейт';
+  $('hi').textContent=p.n?`${p.n}, ${w?'расскажите':'расскажи'} об уроках`:'Отзыв об уроках с Катей';
   $('intro').textContent=w?'Ответьте на три вопроса, хватит одного-двух предложений на каждый. Страница соберёт из них отзыв. Пишите честно и своими словами.':'Ответь на три вопроса, хватит одного-двух предложений на каждый. Страница соберёт из них отзыв. Пиши честно и своими словами.';
   $('list').innerHTML=QS.map((q,i)=>`<li><a id="l${i}" href="#q${i}"><i></i><span>${q.s}${q.o?' <small>по желанию</small>':''}</span></a></li>`).join('');
   $('qs').innerHTML=QS.map((q,i)=>`<section id="q${i}"><h2>${q.s}</h2><p class="hint" id="h${i}">${q.h[w]}</p><textarea id="a${i}" aria-label="${q.s}" aria-describedby="h${i}"></textarea></section>`).join('');
@@ -116,12 +116,12 @@ function student(){
   $('memoH').textContent=p.q?(w?'Ваше сообщение':'Твоё сообщение')+(dt?` от ${dt}`:''):`Подсказка: ${w?'ваше':'твоё'} сообщение от ${dt}`;
   $('memoQ').hidden=$('take').hidden=!p.q;$('memoQ').textContent=p.q;
   $('memoP').textContent=p.q?(w?'Его можно взять за основу и дописать. Оно видно только по этой личной ссылке.':'Его можно взять за основу и дописать. Оно видно только по этой личной ссылке.'):(w?'Найдите его в нашем чате: в нём уже есть часть отзыва.':'Найди его в нашем чате: в нём уже есть часть отзыва.');
-  $('igP').textContent=w?'Кейт хочет прочитать отзывы в рилсах. Если вы не против, отправьте ей это сообщение в Telegram. Если против, просто пропустите этот шаг.':'Кейт хочет прочитать отзывы в рилсах. Если ты не против, отправь ей это сообщение в Telegram. Если против, просто пропусти этот шаг.';$('igS').textContent='';
+  $('igP').textContent=w?'Катя хочет прочитать отзывы в рилсах. Если вы не против, отправьте ей это сообщение в Telegram. Если против, просто пропустите этот шаг.':'Катя хочет прочитать отзывы в рилсах. Если ты не против, отправь ей это сообщение в Telegram. Если против, просто пропусти этот шаг.';$('igS').textContent='';
   $('finH').textContent=w?'Ваш отзыв':'Твой отзыв';
   $('priv').textContent=w?'Страница никуда не отправляет ваши ответы. Отзыв появится ВКонтакте, только когда вы сами его опубликуете.':'Страница никуда не отправляет твои ответы. Отзыв появится ВКонтакте, только когда ты его опубликуешь.';
   $('go').href=GROUP_URL;
   $('said').textContent='';upd()}
-$('igC').onclick=async()=>$('igS').textContent=await copy($('igT').textContent,$('igT'))?(p.v?'Скопировано. Отправьте его Кейт в Telegram.':'Скопировано. Отправь его Кейт в Telegram.'):'Скопировать не получилось: текст выделен, скопируйте его вручную.';
+$('igC').onclick=async()=>$('igS').textContent=await copy($('igT').textContent,$('igT'))?(p.v?'Скопировано. Отправьте его Кате в Telegram.':'Скопировано. Отправь его Кате в Telegram.'):'Скопировать не получилось: текст выделен, скопируйте его вручную.';
 $('take').onclick=()=>{if(!a[1].includes(p.q)){a[1]=(a[1].trim()?a[1].trim()+'\n':'')+p.q;$('a1').value=a[1];upd()}$('q1').scrollIntoView();$('a1').focus({preventScroll:true})};
 const done=ok=>$('said').textContent=ok?(p.v?'Скопировано. Вставьте текст в отзыв ВКонтакте и отправьте.':'Скопировано. Вставь текст в отзыв ВКонтакте и отправь.'):'Скопировать не получилось: текст выделен, скопируйте его вручную.';
 $('copy').onclick=async()=>done(await copy(text(),$('out')));
