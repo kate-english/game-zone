@@ -239,9 +239,6 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .bcell.here{box-shadow:0 0 0 3px var(--gold)}
 .token{position:absolute;top:-10px;right:-4px;font-style:normal;font-size:1.3rem}
 .dice{font-size:2.6rem;line-height:1}
-.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.bcell2{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:80px;padding:8px;font-weight:600;font-size:.92rem}
-.bcell2.hit{background:#FFF2CC;border-color:var(--gold)}
 /* home like Tolik's: two big choices */
 .center-t{text-align:center;margin-top:26px}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -517,7 +514,7 @@ button,.ws-c,.opt,a{touch-action:manipulation}
 @keyframes throwArm{0%{transform:rotate(0)}40%{transform:rotate(-150deg)}100%{transform:rotate(0)}}
 .pp.hit .pp-body{animation:ppHit .5s}
 @keyframes ppHit{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-4deg)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.drop{animation:drop .9s ease-out forwards}
+circle.drop{animation:drop .9s ease-out forwards}
 @keyframes drop{0%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
 .sc-rec{align-items:center}
 .sc-rec .primary{margin-left:auto}
@@ -634,8 +631,6 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 @media (max-width:480px){.bar .fbk{padding:4px 7px;font-size:.95rem;margin-right:4px}}
 .pv-hop{animation:pvHop 2.4s ease-in-out infinite}
 @keyframes pvHop{0%{transform:translate(0,0)}25%{transform:translate(18px,-8px)}50%{transform:translate(36px,0)}75%{transform:translate(54px,-8px)}100%{transform:translate(72px,0)}}
-.bingo-check{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.6)}
-.bingo.free{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .wchips span.wchip{cursor:default}
 .expect{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(160,140,220,.35);backdrop-filter:blur(8px)}
 .expect p{margin:6px 0;line-height:1.45}
@@ -888,6 +883,10 @@ body::before{background:
 .sg .map{width:100%;max-width:600px;display:block;margin:0 auto;background:#f6f9fc;border-radius:16px}
 .sg .map circle{cursor:pointer}
 .sg .map text{font-size:15px;font-weight:700;fill:#0F2233;pointer-events:none}
+.predone a.save,.predone a.save-a{display:none}[hidden]{display:none!important}mark{background:#E9F9A8;border-radius:5px;padding:0 3px}.model{line-height:1.6;text-align:left}
+.gm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:8px 0 18px}.gm-r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.6);color:#161620;font:inherit;text-align:left;opacity:.6}.gm-r.on{opacity:1}.gm-r i{flex:none;position:relative;width:40px;height:24px;border-radius:12px;background:#C9C9D6}.gm-r i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.gm-r.on i{background:#6952EB}.gm-r.on i::after{transform:translateX(16px)}
+.ex-l{margin-top:6px;font-weight:400;font-size:.95rem;color:#4A4A5E}.clock-list .ex-l{margin:2px 0 6px}.pr-ex{margin:8px auto;max-width:420px;line-height:1.5;color:#2c2c3a}
+.brev{max-height:46vh;overflow-y:auto;text-align:left;margin:10px 0}.br-r{padding:7px 10px;margin:6px 0;border-radius:10px;border-left:4px solid;line-height:1.45}.br-bad{background:#FFEDEE;border-color:#D9485F}.br-ok{background:#ECF8EC;border-color:#3E9B55}.br-mid{background:#FFF7DC;border-color:#D9A514}.askb{background:#E9F9A8;border-radius:5px;padding:0 4px}
 </style></head><body><div id="app"></div>
 <script>
 /* =====================================================================
@@ -910,7 +909,7 @@ const TRICKY = [["walk","wɔːk","L15 · no l sound"],["who","huː","L15 · no w
 const MY_PR = [["who","huː","wh = /h/, no w sound","29.12.26"],["whose","huːz","no w sound, se = /z/","29.12.26"],["brother","ˈbrʌðə","th = /ð/, voice ON","29.12.26"],["aren't","ɑːnt","British: no r sound","26.12.26"],["us","ʌs","u = /ʌ/ as in bus","26.12.26"],["goes","ɡəʊz","oe = /əʊ/, two sounds","26.12.26"],["anime","ˈænɪmeɪ","a-ni-mei, stress on a-","26.12.26"],["husband","ˈhʌzbənd","s = /z/","26.12.26"],["trousers","ˈtraʊzəz","ou = /aʊ/, s = /z/","26.12.26"],["metro","ˈmetrəʊ","e = /e/, o = /əʊ/","26.12.26"],["walk","wɔːk","no l sound","26.12.26"],["because","bɪˈkɒz","au = /ɒ/, se = /z/","26.12.26"],["three","θriː","th = /θ/, not tree","26.12.26"],["pomelo","ˈpɒmələʊ","stress on po-","22.12.26"],["what","wɒt","noted 6 times! wh = /w/, a = /ɒ/ as in not","18.08–05.09.26"],["tea","tiː","ea = long iː; the a is silent","13.08.26"],["clothes","kləʊðz","one syllable, as in close","22.12.26"],["why","waɪ","wh = /w/","08.09.26"],["walk","wɔːk","no l sound","24.11.26"],["temperature","ˈtemprətʃə","4 letters disappear: tem-pre-cha","03.10.26"],["responsible","rɪˈspɒnsəbl","stress on -spon-","12.09.26"],["quiet","ˈkwaɪət","two syllables: kwai-ət","05.11.26"],["parents","ˈpeərənts","pa = /peə/","29.10.26"],["latte","ˈlɑːteɪ","long ɑː","03.10.26"],["dialogue","ˈdaɪəlɒɡ","-gue = /ɡ/","05.09.26"],["comfortable","ˈkʌmftəbl","three syllables: kumf-tə-bl","12.09.26"],["cafe","ˈkæfeɪ","or /kæˈfeɪ/","17.11.26"],["autumn","ˈɔːtəm","silent n at the end","19.09.26"],["nurse","nɜːs","ur = ɜː, no r","07.11.26"],["keyboard","ˈkiːbɔːd","key = /kiː/","19.12.26"],["scarf","skɑːf","long ɑː, no r","19.12.26"],["pineapple","ˈpaɪnæpl","pine = /paɪn/","19.12.26"],["cucumber","ˈkjuːkʌmbə","cu = /kjuː/","19.12.26"],["hotel","həʊˈtel","stress on the 2nd syllable","05.12.26"],["shower","ˈʃaʊə","sh = /ʃ/ as in shoes","05.12.26"],["money","ˈmʌni","o = /ʌ/ as in mother","24.11.26"],["many","ˈmeni","a = /e/ as in bed","24.11.26"],["polite","pəˈlaɪt","stress on -lite","17.11.26"],["would","wʊd","silent l","17.11.26"],["anything else","ˈeniθɪŋ els","any = /eni/","17.11.26"],["Coke","kəʊk","long əʊ","17.11.26"],["lemon","ˈlemən","short e","17.11.26"],["grilled","ɡrɪld","-ed = /d/","17.11.26"],["women","ˈwɪmɪn","wo = /wɪ/!","14.11.26"],["mean","miːn","ea = iː","07.11.26"],["hour","ˈaʊə","silent h","07.11.26"],["Lithuania","ˌlɪθjuˈeɪniə","th = /θ/","07.11.26"],["Türkiye","ˈtʊəkijə","","07.11.26"],["Tuesday","ˈtjuːzdeɪ","Tues = /tjuːz/","05.11.26"],["Thursday","ˈθɜːzdeɪ","Th = /θ/, ur = ɜː","05.11.26"],["area","ˈeəriə","three syllables","05.11.26"],["cousin","ˈkʌzn","ou = /ʌ/","05.11.26"],["bank","bæŋk","open æ","29.10.26"],["bag","bæɡ","open æ","29.10.26"],["fan","fæn","open æ","29.10.26"],["weather","ˈweðə","ea = /e/","17.10.26"],["circle","ˈsɜːkl","ir = ɜː","17.10.26"],["hat","hæt","open æ","17.10.26"],["jacket","ˈdʒækɪt","open æ","17.10.26"],["Monday","ˈmʌndeɪ","o = /ʌ/","13.10.26"],["spicy","ˈspaɪsi","i = /aɪ/","13.10.26"],["expression","ɪkˈspreʃn","-ssion = /ʃn/","13.10.26"],["woman","ˈwʊmən","wo = /wʊ/","03.10.26"],["whose","huːz","no w sound","24.09.26"],["large","lɑːdʒ","long ɑː","24.09.26"],["take","teɪk","a = /eɪ/","24.09.26"],["cocoa","ˈkəʊkəʊ","silent a","19.09.26"],["theatre","ˈθɪətə","th = /θ/","19.09.26"],["photographer","fəˈtɒɡrəfə","stress on -tog-","19.09.26"],["headphones","ˈhedfəʊnz","ph = /f/","19.09.26"],["notebook","ˈnəʊtbʊk","","19.09.26"],["person","ˈpɜːsn","er = ɜː","19.09.26"],["keys","kiːz","-s = /z/","19.09.26"],["son","sʌn","o = /ʌ/ as in sun","19.09.26"],["order","ˈɔːdə","or = ɔː","17.09.26"],["house","haʊs","ou = /aʊ/","17.09.26"],["daughter","ˈdɔːtə","augh = ɔː","17.09.26"],["police officer","pəˈliːs ˈɒfɪsə","stress: po-LICE","17.09.26"],["potatoes","pəˈteɪtəʊz","stress on -ta-","12.09.26"],["colleague","ˈkɒliːɡ","-gue = /ɡ/","12.09.26"],["all","ɔːl","a = ɔː","12.09.26"],["lecture","ˈlektʃə","-ture = /tʃə/","12.09.26"],["technology","tekˈnɒlədʒi","ch = /k/","12.09.26"],["July","dʒuˈlaɪ","stress on -ly","12.09.26"],["fifteen","ˌfɪfˈtiːn","stress on -teen","08.09.26"],["thirty","ˈθɜːti","th = /θ/","08.09.26"],["who","huː","no w sound","08.09.26"],["fact","fækt","open æ","08.09.26"],["now","naʊ","ow = /aʊ/","08.09.26"],["ticket","ˈtɪkɪt","","08.09.26"],["euro","ˈjʊərəʊ","eu = /jʊə/","08.09.26"],["object","ˈɒbdʒɪkt","stress on ob-","05.09.26"],["at","ət","weak: /ət/","05.09.26"],["match","mætʃ","open æ","05.09.26"],["phrase","freɪz","ph = /f/","05.09.26"],["fit","fɪt","short ɪ","05.09.26"],["almost","ˈɔːlməʊst","al = ɔːl","05.09.26"],["sentence","ˈsentəns","plural: sentences /ˈsentənsɪz/","01.09.26"],["heart","hɑːt","ea = ɑː","01.09.26"],["correct","kəˈrekt","stress on -rect","01.09.26"],["change","tʃeɪndʒ","a = /eɪ/","01.09.26"],["description","dɪˈskrɪpʃn","-tion = /ʃn/","01.09.26"],["build","bɪld","ui = /ɪ/","01.09.26"],["task","tɑːsk","long ɑː","01.09.26"],["gap","ɡæp","open æ","01.09.26"],["call","kɔːl","a = ɔː","01.09.26"],["lazy","ˈleɪzi","a = /eɪ/","27.08.26"],["tired","ˈtaɪəd","two parts: tai-əd","27.08.26"],["how","haʊ","ow = /aʊ/","18.08.26"],["nervous","ˈnɜːvəs","er = ɜː","18.08.26"],["lecturer","ˈlektʃərə","","18.08.26"],["interested","ˈɪntrəstɪd","three syllables: in-trest-id","18.08.26"],["kind","kaɪnd","i = /aɪ/","18.08.26"],["us","ʌs","short ʌ","18.08.26"],["here","hɪə","ere = ɪə","18.08.26"],["or","ɔː","","18.08.26"],["busy","ˈbɪzi","u = /ɪ/!","18.08.26"],["great","ɡreɪt","ea = /eɪ/","13.08.26"],["stressed","strest","-ed = /t/","13.08.26"],["advice","ədˈvaɪs","c = /s/","13.08.26"],["morning","ˈmɔːnɪŋ","or = ɔː","13.08.26"],["name","neɪm","a = /eɪ/","13.08.26"]];
 const LAST = {"dates":["29.12.26","26.12.26"],"words":[["to suit","подходить (о цвете, одежде): Red suits you.",0],["retired people","пенсионеры",0],["kind","friendly and good to other people",1],["news","новости (без -s и без a: good news)",0],["to mean","значить",0],["What do you mean?","Что ты имеешь в виду?",0],["a meaning","значение",0],["poor","with very little money",1],["a wedding","the day when two people get married",1],["discounts","lower prices in a shop",1],["a sound","something that you hear",1],["noise","a loud sound that you don't like",1],["noisy","making a lot of noise",1],["to make somebody do something","заставить кого-то что-то сделать",0],["own","it is yours, not somebody else's",1],["neighbours","people who live next to you",1],["thin walls","тонкие стены",0],["on my way to work","по дороге на работу",0],["to listen to a podcast","слушать подкаст",0]],"speak":[{"q":"Are your neighbours noisy? What sounds do you hear at home?","help":"neighbours · noisy · noise · a sound · thin walls · I can hear"},{"q":"What do you do on your way to work?","help":"on my way to work · listen to music · listen to a podcast · take the metro · walk"},{"q":"What colour suits you? What colour doesn't suit you?","help":"to suit · it suits me · red · black · a colour · because"},{"q":"Where do you buy clothes? Do you like discounts?","help":"clothes · to wear · discounts · cheap · a shop"},{"q":"Do you have any good news this week?","help":"news · good news · bad news · I have news · last"},{"q":"Do you have your own car? Your own room?","help":"own · our own · we don't have · a flat · a room"},{"q":"What do retired people usually do in your city?","help":"retired people · usually · go for a walk · the park · their grandchildren"},{"q":"What does \"nice\" mean for you? Who is a nice person?","help":"to mean · a meaning · nice · kind · a person · because"}]};
 const DEFTOPICS = ["jobs","food","mf_feel","mf_home","mf_day"];
-const BINGO = ["because","for example","I think","usually","also","and","but","then","every day"];
+
 const TOPIC_GAMES = {"qw":["build","sort"],"beq":["build"],"dodoes":["build"],"bedo":["build","sort"],"cafe":["build","sort"],"be":["build","sort"],"order":["build","sort"],"poss":["build","sort"],"ps":["build","sort"],"art":["build","sort"],"isare":["build","sort"],"det":["build","sort"],"plural":["sort"],"words":["sort"],"jobs":["guess","wordsearch"],"food":["guess","wordsearch"],"mf_feel":["guess","wordsearch"],"mf_home":["guess","wordsearch"],"mf_day":["guess","wordsearch"]}, HUNT = {}, SORTS = {"be":{"from":"Lessons 2–5, 12","task":"Put every word in the right basket.","groups":["am","is","are"],"items":[["I",["am"]],["my husband",["is"]],["the cat",["is"]],["it",["is"]],["she",["is"]],["you",["are"]],["we",["are"]],["they",["are"]],["my parents",["are"]],["the weather",["is"]],["I … at home",["am"]],["I … from Moscow",["am"]],["I … tired today",["am"]],["Kate",["is"]],["your mother",["is"]],["the coffee",["is"]],["this flat",["is"]],["my colleague",["is"]],["the soup",["is"]],["Moscow",["is"]],["our office",["is"]],["the area",["is"]],["her dress",["is"]],["your cat",["is"]],["he",["is"]],["your cats",["are"]],["my friends",["are"]],["Tom and Anna",["are"]],["the chips",["are"]],["you and your husband",["are"]],["our neighbours",["are"]],["the shops",["are"]]]},"order":{"from":"Lessons 4–6, 13","task":"Put every word in the right basket.","groups":["to be","action verb"],"items":[["tired",["to be"]],["happy",["to be"]],["a teacher",["to be"]],["from Moscow",["to be"]],["at home",["to be"]],["hungry",["to be"]],["work",["action verb"]],["like",["action verb"]],["live",["action verb"]],["eat",["action verb"]],["read",["action verb"]],["cook",["action verb"]],["a nurse",["to be"]],["retired",["to be"]],["in the centre",["to be"]],["ready",["to be"]],["cold",["to be"]],["at work",["to be"]],["married",["to be"]],["interesting",["to be"]],["from Spain",["to be"]],["have",["action verb"]],["drive",["action verb"]],["watch TV",["action verb"]],["start",["action verb"]],["go",["action verb"]],["take a shower",["action verb"]],["buy",["action verb"]],["sleep",["action verb"]],["want",["action verb"]]]},"qw":{"from":"Lessons 6–7, 12, 15, 19–20, 26–27","task":"Put every word in the right basket.","groups":["What time…?","How long…?"],"items":[["at nine o'clock",["What time…?"]],["15 minutes",["How long…?"]],["eight thirty",["What time…?"]],["two hours",["How long…?"]],["at 7 p.m.",["What time…?"]],["about an hour",["How long…?"]],["at noon",["What time…?"]],["ninety minutes",["How long…?"]],["at eight",["What time…?"]],["at half past six",["What time…?"]],["at 10 a.m.",["What time…?"]],["at midnight",["What time…?"]],["at eleven o'clock",["What time…?"]],["at five in the evening",["What time…?"]],["at 12 p.m.",["What time…?"]],["30 minutes",["How long…?"]],["three hours",["How long…?"]],["a week",["How long…?"]],["ten minutes",["How long…?"]],["all day",["How long…?"]],["half an hour",["How long…?"]],["five minutes",["How long…?"]],["two days",["How long…?"]]]},"poss":{"from":"Lessons 8–12","task":"Put every word in the right basket.","groups":["'s = is","'s = whose"],"items":[["She's tired.",["'s = is"]],["It's Kate's bag.",["'s = whose"]],["He's a doctor.",["'s = is"]],["Tom's car is new.",["'s = whose"]],["It's cold.",["'s = is"]],["my husband's mother",["'s = whose"]],["What's your name?",["'s = is"]],["Anna's cat",["'s = whose"]],["Where's your bag?",["'s = is"]],["It's my cat.",["'s = is"]],["He's from Moscow.",["'s = is"]],["She's a nurse.",["'s = is"]],["It's nine o'clock.",["'s = is"]],["My husband's at home.",["'s = is"]],["Who's your teacher?",["'s = is"]],["That's my flat.",["'s = is"]],["Kate's flat",["'s = whose"]],["It's my mother's car.",["'s = whose"]],["Julia's cat is lazy.",["'s = whose"]],["my sister's son",["'s = whose"]],["Is this Tom's phone?",["'s = whose"]],["the cat's bed",["'s = whose"]],["my friend's house",["'s = whose"]]]},"ps":{"from":"Lessons 13–14, 17–18, 20, 23","task":"Put every word in the right basket.","groups":["verb + -s","verb (no -s)"],"items":[["he",["verb + -s"]],["she",["verb + -s"]],["my husband",["verb + -s"]],["the cat",["verb + -s"]],["my colleague",["verb + -s"]],["my day",["verb + -s"]],["I",["verb (no -s)"]],["you",["verb (no -s)"]],["we",["verb (no -s)"]],["they",["verb (no -s)"]],["my parents",["verb (no -s)"]],["Anna and Tom",["verb (no -s)"]],["Kate",["verb + -s"]],["your mother",["verb + -s"]],["my son",["verb + -s"]],["Tom",["verb + -s"]],["the shop",["verb + -s"]],["our teacher",["verb + -s"]],["my boss",["verb + -s"]],["it",["verb + -s"]],["my friends",["verb (no -s)"]],["Tom and Anna",["verb (no -s)"]],["my colleagues",["verb (no -s)"]],["the children",["verb (no -s)"]],["you and I",["verb (no -s)"]],["our neighbours",["verb (no -s)"]],["your cats",["verb (no -s)"]]]},"bedo":{"from":"Lessons 19–21","task":"Put every word in the right basket.","groups":["Is / Are…?","Do / Does…?"],"items":[["… hungry?",["Is / Are…?"]],["… tired?",["Is / Are…?"]],["… a student?",["Is / Are…?"]],["… at home?",["Is / Are…?"]],["… retired?",["Is / Are…?"]],["… a cook?",["Is / Are…?"]],["… like fish?",["Do / Does…?"]],["… work at night?",["Do / Does…?"]],["… have a car?",["Do / Does…?"]],["… live in Moscow?",["Do / Does…?"]],["… eat meat?",["Do / Does…?"]],["… know this city?",["Do / Does…?"]],["… ready?",["Is / Are…?"]],["… married?",["Is / Are…?"]],["… from Spain?",["Is / Are…?"]],["… at work?",["Is / Are…?"]],["… a nurse?",["Is / Are…?"]],["… in the centre?",["Is / Are…?"]],["… cold?",["Is / Are…?"]],["… have a cat?",["Do / Does…?"]],["… drive a car?",["Do / Does…?"]],["… go shopping?",["Do / Does…?"]],["… watch TV?",["Do / Does…?"]],["… start at eight?",["Do / Does…?"]],["… take the bus?",["Do / Does…?"]],["… want a coffee?",["Do / Does…?"]]]},"cafe":{"from":"Lessons 10–12, 21–24","task":"Put every word in the right basket.","groups":["Waiter 🤵","Customer 🙋"],"items":[["Would you like some drinks?",["Waiter 🤵"]],["Do you have a table for two?",["Customer 🙋"]],["Are you ready to order?",["Waiter 🤵"]],["A water for me, please.",["Customer 🙋"]],["What would you like?",["Waiter 🤵"]],["I'd like the chicken, please.",["Customer 🙋"]],["And for you?",["Waiter 🤵"]],["How much is the tomato salad?",["Customer 🙋"]],["Anything else?",["Waiter 🤵"]],["The bill, please.",["Customer 🙋"]],["Here's the menu.",["Waiter 🤵"]],["Here you are.",["Waiter 🤵"]],["Is everything OK?",["Waiter 🤵"]],["That's 12 euros.",["Waiter 🤵"]],["Something to drink?",["Waiter 🤵"]],["For here or to take away?",["Waiter 🤵"]],["A table for two?",["Waiter 🤵"]],["Here's your change.",["Waiter 🤵"]],["Can I have the menu, please?",["Customer 🙋"]],["I'd like a coffee.",["Customer 🙋"]],["Not for me, thanks.",["Customer 🙋"]],["My tea's not hot.",["Customer 🙋"]],["Can I pay by card?",["Customer 🙋"]],["How much are the chips?",["Customer 🙋"]],["Nothing else, thanks.",["Customer 🙋"]],["Just water, please.",["Customer 🙋"]]]},"plural":{"from":"Lessons 23–25","task":"Put every word in the right basket.","groups":["+ s","+ es","y → ies","irregular"],"items":[["cake",["+ s"]],["burger",["+ s"]],["sandwich",["+ es"]],["tomato",["+ es"]],["dish",["+ es"]],["city",["y → ies"]],["baby",["y → ies"]],["party",["y → ies"]],["man",["irregular"]],["woman",["irregular"]],["child",["irregular"]],["person",["irregular"]],["apple",["+ s"]],["banana",["+ s"]],["shop",["+ s"]],["flat",["+ s"]],["bag",["+ s"]],["friend",["+ s"]],["potato",["+ es"]],["box",["+ es"]],["bus",["+ es"]],["glass",["+ es"]],["watch",["+ es"]],["family",["y → ies"]],["country",["y → ies"]],["strawberry",["y → ies"]],["lady",["y → ies"]]]},"art":{"from":"Lessons 26–28","task":"Put every word in the right basket.","groups":["a","an","—"],"items":[["sofa",["a"]],["car",["a"]],["hotel room",["a"]],["new phone",["a"]],["umbrella",["an"]],["apple",["an"]],["egg",["an"]],["old book",["an"]],["English class",["an"]],["clothes",["—"]],["bread",["—"]],["money",["—"]],["cats",["—"]],["weather",["—"]],["nurse",["a"]],["bus driver",["a"]],["big flat",["a"]],["cup of tea",["a"]],["tomato",["a"]],["sandwich",["a"]],["orange",["an"]],["office",["an"]],["interesting job",["an"]],["ice cream",["an"]],["easy question",["an"]],["water",["—"]],["rice",["—"]],["jeans",["—"]],["children",["—"]],["tea",["—"]],["cheese",["—"]],["people",["—"]]]},"isare":{"from":"Lessons 27–28","task":"Put every word in the right basket.","groups":["A · no plural (is)","B · always plural (are)","C · two forms"],"items":[["water",["A · no plural (is)"]],["milk",["A · no plural (is)"]],["cheese",["A · no plural (is)"]],["sugar",["A · no plural (is)"]],["money",["A · no plural (is)"]],["hair",["A · no plural (is)"]],["jeans",["B · always plural (are)"]],["glasses",["B · always plural (are)"]],["shorts",["B · always plural (are)"]],["clothes",["B · always plural (are)"]],["children",["C · two forms"]],["women",["C · two forms"]],["people",["C · two forms"]],["shoes",["C · two forms"]],["oranges",["C · two forms"]],["bread",["A · no plural (is)"]],["rice",["A · no plural (is)"]],["tea",["A · no plural (is)"]],["fruit",["A · no plural (is)"]],["weather",["A · no plural (is)"]],["meat",["A · no plural (is)"]],["trousers",["B · always plural (are)"]],["men",["C · two forms"]],["tomatoes",["C · two forms"]],["cities",["C · two forms"]],["potatoes",["C · two forms"]],["sandwiches",["C · two forms"]]]},"words":{"from":"Lessons 19–28","task":"Put every word in the right basket.","groups":["take","go","buy","get"],"items":[["a shower",["take"]],["the bus",["take"]],["a photo",["take"]],["the train",["take"]],["on holiday",["go"]],["shopping",["go"]],["to the park",["go"]],["clothes",["buy"]],["a book",["buy"]],["an umbrella",["buy"]],["a taxi",["take"]],["the metro",["take"]],["a break",["take"]],["medicine",["take"]],["home",["go"]],["to work",["go"]],["for a walk",["go"]],["to bed",["go"]],["on a trip",["go"]],["food",["buy"]],["a ticket",["buy"]],["bread",["buy"]],["a new phone",["buy"]],["married",["get"]],["a bonus",["get"]],["up early",["get"]],["home late",["get"]],["a present",["get"]]]},"det":{"from":"Lesson 31 · 29.12","task":"Right or wrong? Put every phrase in the right basket.","groups":["Right ✓","Wrong ✗"],"items":[["my friend",["Right ✓"]],["a friend",["Right ✓"]],["my new phone",["Right ✓"]],["Kate's bag",["Right ✓"]],["Kate's red bag",["Right ✓"]],["this big house",["Right ✓"]],["these old books",["Right ✓"]],["an old car",["Right ✓"]],["our small flat",["Right ✓"]],["their cats",["Right ✓"]],["your red dress",["Right ✓"]],["the blue bag",["Right ✓"]],["his old car",["Right ✓"]],["her new job",["Right ✓"]],["a my friend",["Wrong ✗"]],["the my car",["Wrong ✗"]],["the Kate's bag",["Wrong ✗"]],["a Kate's bag",["Wrong ✗"]],["my a new phone",["Wrong ✗"]],["a new my phone",["Wrong ✗"]],["this my house",["Wrong ✗"]],["these my books",["Wrong ✗"]],["an our flat",["Wrong ✗"]],["the their cats",["Wrong ✗"]],["a your dress",["Wrong ✗"]],["new my phone",["Wrong ✗"]]]}}, MEMO = {}, WSEARCH = {"jobs":[{"w":"nurse","c":"a person who helps doctors and looks after ill people. Say one sentence about you with this word."},{"w":"waiter","c":"a man who brings food and drinks in a café. Say one sentence about you with this word."},{"w":"teacher","c":"a person who gives lessons at school. Say one sentence about you with this word."},{"w":"doctor","c":"a person who looks after ill people and gives them medicine. Say one sentence about you with this word."},{"w":"manager","c":"a person who runs an office or a team. Say one sentence about you with this word."},{"w":"artist","c":"a person who paints pictures. Say one sentence about you with this word."},{"w":"lecturer","c":"a person who gives talks to students at a university. Say one sentence about you with this word."},{"w":"retired","c":"not working any more because you are old. Say one sentence about you with this word."},{"w":"colleague","c":"a person who works with you. Say one sentence about you with this word."},{"w":"uniform","c":"special clothes for work, the same for everyone. Say one sentence about you with this word."},{"w":"customer","c":"a person who buys something in a shop or a café. Say one sentence about you with this word."}],"food":[{"w":"menu","c":"a list of the food and drinks in a café. Say one sentence about you with this word."},{"w":"bill","c":"the paper that says how much you pay at the end. Say one sentence about you with this word."},{"w":"dessert","c":"something sweet after the main dish. Say one sentence about you with this word."},{"w":"chips","c":"long pieces of fried potato. Say one sentence about you with this word."},{"w":"prawns","c":"small sea animals that we eat, pink when cooked. Say one sentence about you with this word."},{"w":"spicy","c":"with a hot taste, for example curry. Say one sentence about you with this word."},{"w":"tasty","c":"good to eat. Say one sentence about you with this word."},{"w":"polite","c":"saying please and thank you. Say one sentence about you with this word."},{"w":"expensive","c":"it costs a lot of money. Say one sentence about you with this word."},{"w":"change","c":"the money you get back when you pay too much. Say one sentence about you with this word."},{"w":"breakfast","c":"the first meal of the day. Say one sentence about you with this word."},{"w":"bake","c":"to cook in the oven, for example a cake. Say one sentence about you with this word."},{"w":"fry","c":"to cook in hot oil in a pan. Say one sentence about you with this word."}],"mf_feel":[{"w":"happy","c":"feeling very good. Say one sentence about you with this word."},{"w":"bored","c":"you have nothing interesting to do. Say one sentence about you with this word."},{"w":"boring","c":"not interesting at all (a film, a book). Say one sentence about you with this word."},{"w":"worried","c":"you think something bad can happen. Say one sentence about you with this word."},{"w":"tired","c":"you need to rest or sleep. Say one sentence about you with this word."},{"w":"nervous","c":"a bit afraid before something, for example an exam. Say one sentence about you with this word."},{"w":"lazy","c":"you don't want to work or do anything. Say one sentence about you with this word."},{"w":"shy","c":"quiet and a bit afraid of new people. Say one sentence about you with this word."},{"w":"kind","c":"good and nice to other people. Say one sentence about you with this word."},{"w":"calm","c":"quiet and not worried. Say one sentence about you with this word."},{"w":"curious","c":"you want to know about everything. Say one sentence about you with this word."},{"w":"busy","c":"you have a lot of things to do. Say one sentence about you with this word."},{"w":"hungry","c":"you want to eat. Say one sentence about you with this word."},{"w":"angry","c":"very unhappy with someone. Say one sentence about you with this word."},{"w":"thirsty","c":"you want to drink. Say one sentence about you with this word."},{"w":"stressed","c":"you feel bad because of too much work or problems. Say one sentence about you with this word."},{"w":"energetic","c":"full of power, you want to do a lot. Say one sentence about you with this word."}],"mf_home":[{"w":"wardrobe","c":"a tall cupboard for clothes. Say one sentence about you with this word."},{"w":"cupboard","c":"a small place with doors for plates, food or things. Say one sentence about you with this word."},{"w":"bookcase","c":"furniture with shelves for novels and dictionaries. Say one sentence about you with this word."},{"w":"sofa","c":"a long soft seat for two or three people. Say one sentence about you with this word."},{"w":"lamp","c":"it gives light in a room. Say one sentence about you with this word."},{"w":"bedroom","c":"the place in a flat where you sleep. Say one sentence about you with this word."},{"w":"mug","c":"a big cup for tea or coffee. Say one sentence about you with this word."},{"w":"light","c":"with a lot of sun, not dark (a room). Say one sentence about you with this word."},{"w":"dirty","c":"not clean. Say one sentence about you with this word."},{"w":"heavy","c":"difficult to carry. Say one sentence about you with this word."},{"w":"broken","c":"it doesn't work any more. Say one sentence about you with this word."},{"w":"clothes","c":"jeans, shirts, dresses and jackets. Say one sentence about you with this word."}],"mf_day":[{"w":"usually","c":"nearly always, most days. Say one sentence about you with this word."},{"w":"early","c":"at the start of the day, before the usual time. Say one sentence about you with this word."},{"w":"until","c":"up to a time: I work … 9 p.m.. Say one sentence about you with this word."},{"w":"a.m.","c":"the time from midnight to midday. Say one sentence about you with this word."},{"w":"p.m.","c":"the time from midday to midnight. Say one sentence about you with this word."},{"w":"lunch","c":"the meal in the middle of the day. Say one sentence about you with this word."},{"w":"dinner","c":"the meal in the evening. Say one sentence about you with this word."},{"w":"vacation","c":"time when you don't work and often travel (American English). Say one sentence about you with this word."},{"w":"outside","c":"not in a building, in the street. Say one sentence about you with this word."},{"w":"quiet","c":"with no noise. Say one sentence about you with this word."}]}, DIALOGS = {}, DIALOG_TASKS = {}, BOARD_EXPECT = {"be":["I am · he / she / it is · you / we / they are Short forms: I'm · you're · he's · she's · it's · we're · they're · isn't · aren't.","Short answers have no short form: Yes, I am."],"order":["Word order: who + verb + what: My husband loves anime.","One main verb in a sentence: to be (I am tired) or an action verb (I like coffee)."],"qw":["What = что · Where = где · Who = кто · When = когда · Why = почему · How = как · Whose = чей What time → a time on the clock (at 9 o'clock).","How long → minutes, hours (15 minutes)."],"beq":["Question: Am / Is / Are + who + …? → Are you tired? Is she at home? One verb only: Are she be tired? → Is she tired? Short answer: Yes / No + he, she, it, they (not her, him) + the verb from the question: Yes, it is.","No, I'm not."],"poss":["I → my · you → your · he → his · she → her · we → our · they → their · it → its Name + 's + thing: Anna's bag · my husband's mother · Gina and Ethan's teacher.","'s can also be is: She's tired = She is tired."],"ps":["A fact about he / she / it: the verb gets -s: my day starts, he lives, she has.","Negative: don't (I, you, we, they) · doesn't (he, she, it) + verb without -s."],"dodoes":["Question with an action verb: Do (I, you, we, they) / Does (he, she, it) + who + verb without -s: Does he have a car? Short answer repeats the helper: Yes, I do.","No, she doesn't."],"bedo":["Is there an action verb (live, like, work, have)? → Do / Does.","No action verb: an adjective (hungry), a noun (a cook) or a place (at home) after who → Is / Are."],"cafe":["Waiter: Would you like a menu? · Are you ready to order? · What would you like? · Anything else? · That's … euros.","Customer: Do you have a table for two? · I'd like the chicken, please."],"plural":["+ s: cakes · + es after s, sh, ch, o: sandwiches, tomatoes · y → ies: cities Irregular: man → men · woman → women · child → children · person → people No plural: rice, bread, meat, money, fruit (in general), water.","No one, no a, no -s."],"art":["a + one thing: a car, a big hotel · an + a, e, i, o, u sound: an apple, an old book, an English class — (nothing) with many things and things we can't count: clothes, shoes, bread, weather, money, hair Look at the next word: a car → an old car."],"isare":["A · no plural → is / it: money, hair, bread, rice, water, milk, cheese, fruit, weather B · always plural → are / they: clothes, jeans, trousers, shorts, glasses C · two forms: a shoe → shoes · a person → people · a child → children In Russian деньги, волосы are plural.","In English money, hair are is."],"words":["Verb + word: take a shower / the bus / a photo · go on holiday · go shopping · get married · buy clothes · read a book · want a coffee Opposites: old – new · big – small · hot – cold · good – bad · difficult – easy · expensive – cheap"],"det":["Before a noun we use one determiner: a / an · the · my / your / his / her / our / their · this / these · Kate's.Then an adjective, then the noun: my new phone · this big house · Kate's red bag.Not two determiners: a my friend → my friend or a friend · the Kate's bag → Kate's bag."]};
 const LETTER_PARTS = [], BUILD = [["Where do you live?","qw"],["What time is the lesson?","qw"],["How long is the lesson?","qw"],["Whose bag is this?","qw"],["Why are you tired?","qw"],["Are you tired today?","beq"],["Is your flat big?","beq"],["Where is your bag?","beq"],["Why are you tired?","beq"],["Is the soup hot?","beq"],["Are your parents at home?","beq"],["Do you like it?","dodoes"],["Does he have a car?","dodoes"],["Do your parents live in a village?","dodoes"],["Does your husband work in an office?","dodoes"],["Do you know this city?","dodoes"],["Where does your husband work?","bedo"],["What do you eat for breakfast?","bedo"],["Where are your cats now?","bedo"],["What does your mother do?","bedo"],["Are you hungry?","bedo"],["Does your father like his job?","bedo"],["Would you like a menu?","cafe"],["How much are the chips?","cafe"],["Are you ready to order?","cafe"],["Do you have a table for two?","cafe"],["Our house is near the bus stop.","be"],["My husband is a fan of football.","be"],["My parents are retired.","be"],["My husband is a fan of Spartak.","be"],["My colleagues are interesting women.","be"],["He is a really nice person!","be"],["I work in a bank.","order"],["We live in Moscow.","order"],["My husband loves anime.","order"],["My wife cooks a tasty dinner.","order"],["An expensive notebook is next to a book.","order"],["She is a nurse.","order"],["She works in a school.","order"],["We are from Spain.","order"],["I have breakfast at eight.","order"],["This is a tasty coffee.","order"],["I go for a walk with my husband.","order"],["What time is the class?","qw"],["How long is the coffee break?","qw"],["How long is it?","qw"],["How old is your cat?","qw"],["How much is the coffee?","qw"],["What do you do?","qw"],["Where is your office?","qw"],["What time does she start work?","qw"],["Who does your sister live with?","qw"],["How long does it take?","qw"],["Why do you like your job?","qw"],["What time is the party?","qw"],["How long is the class?","qw"],["Is the area quiet?","beq"],["Are your cats at home?","beq"],["Are your parents retired?","beq"],["What colour is your bag?","beq"],["Who is your teacher?","beq"],["Is her dress yellow?","beq"],["Are you a student?","beq"],["This is Sheron's father.","poss"],["Does he love his job?","poss"],["My husband's mother likes tea.","poss"],["Tom loves his job.","poss"],["Anna's cat is black.","poss"],["This is Gina and Ethan's teacher.","poss"],["Whose bag is it?","poss"],["Anna and her husband live in Moscow.","poss"],["My parents love their house.","poss"],["Do you like your job?","poss"],["My son doesn't like meat.","ps"],["It doesn't take a long time.","ps"],["My mum and dad don't have a big house.","ps"],["She doesn't live near here.","ps"],["My day starts at 8 o'clock.","ps"],["She has a new car.","ps"],["I don't like meat.","ps"],["Ann lives in the north.","ps"],["My parents live in a village.","ps"],["My husband has a car.","ps"],["The cat sleeps on the sofa.","ps"],["My parents don't live in a city.","ps"],["She doesn't work in the centre.","ps"],["We don't have a car.","ps"],["Tom lives in a flat.","ps"],["My teacher likes to travel.","ps"],["My day starts at 8 a.m.","ps"],["We don't like this city.","ps"],["My colleague lives in the city.","ps"],["He drives a bus.","ps"],["My work starts at 12 p.m.","ps"],["I don't have money.","ps"],["Does she work in an office?","dodoes"],["Does Nastya live near the centre?","dodoes"],["Do you have a brother?","dodoes"],["Does your sister live in the north?","dodoes"],["Do your parents have a car?","dodoes"],["Do you live near a road?","dodoes"],["Do you love your job?","dodoes"],["Does the cat sleep on the sofa?","dodoes"],["Does your cat sleep a lot?","dodoes"],["Do you have prawns?","dodoes"],["Does she work in a school?","dodoes"],["How much is your phone?","bedo"],["Does she like fish?","bedo"],["Where does he live?","bedo"],["Do your friends like coffee?","bedo"],["Where does your girlfriend work?","bedo"],["What time do you start work?","bedo"],["What does the cat eat?","bedo"],["Where is the metro station?","bedo"],["Does your colleague live in the city?","bedo"],["What does your husband do?","bedo"],["Are your children at school?","bedo"],["Where is my bag?","bedo"],["Does your husband sleep?","bedo"],["Where do your parents live?","bedo"],["Is your husband a cook?","bedo"],["Would you like some drinks?","cafe"],["How much is the rice?","cafe"],["He reads an old book.","art"],["She has long hair.","art"],["I want some bread.","art"],["My husband has a new car.","art"],["He reads an old book on the train.","art"],["It's an English class.","art"],["We need a hotel room for two.","art"],["I have an apple.","art"],["Do you want an avocado?","art"],["My hair is long.","isare"],["The people in my office are friendly.","isare"],["These jeans are new.","isare"],["Do you take the bus to work?","isare"],["Is your hair long?","isare"],["Are clothes expensive in your town?","isare"],["Is fruit cheap in winter?","isare"],["Are your jeans new?","isare"],["Is money important for you?","isare"],["Do you buy clothes online?","isare"],["My hair is long and dark.","isare"],["Her new clothes are from Italy.","isare"],["Money is not everything.","isare"],["The bread in this shop is very good.","isare"],["Fruit is expensive in winter.","isare"],["His trousers are black.","isare"],["Her children are at school.","isare"],["The chips are hot.","isare"],["She is my sister.","det"],["This is my car.","det"],["My friend lives in Moscow.","det"],["I have a new phone.","det"],["My new phone is black.","det"],["These old books are Tom's.","det"],["Kate's red bag is big.","det"],["Our flat is small.","det"],["I like her new dress.","det"],["This is my friend Anna.","det"],["My new phone is on the table.","det"],["Is this Kate's bag?","det"],["I have an old car.","det"],["These shoes are new.","det"],["Their flat is big.","det"],["I like your red dress.","det"],["We live in a small house.","det"],["This book is interesting.","det"],["Our cats are lazy.","det"]], JUDGE = [], BOARD = [], DIALOG_MIX = [], REACTS = [], RX_WORDS = [], SCENES = [], ARR = [], ROUNDS = [];
 function sceneSVG() { return ""; }
@@ -1138,9 +1137,9 @@ function home() {
     <div class="days">${days}</div>
     <p class="hint">${wp >= WEEK_GOAL ? "Goal reached this week. Brilliant! Show your report at the lesson." : "Play a little before the lesson. 30 points a week is the goal."}</p>
   </section>
-  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовала своего учителя новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="../otzyv/#trainer" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
+  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовала своего учителя новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="https://kate-english.github.io/game-zone/otzyv/#trainer" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
   ${lastWords().length ? `<section class="card center"><b>📒 ${esc(LAST.dates[0])}: ${lastWords().length} new words</b>
-    <div class="row center"><button class="primary" onclick="rules('last')">Words</button>${(LAST.speak || []).length ? `<button class="ghost" onclick="HUB=null;startGame('board',['last'])">Speak</button>` : ""}${lastPr().length ? `<button class="ghost" onclick="go('sounds')">Say it</button>` : ""}</div></section>` : ""}
+    <div class="row center"><button class="primary" onclick="rules('last')">Words</button>${(LAST.speak || []).length && !isOff("spin") ? `<button class="ghost" onclick="HUB=null;startGame('board',['last'])">Speak</button>` : ""}${lastPr().length ? `<button class="ghost" onclick="go('sounds')">Say it</button>` : ""}</div></section>` : ""}
   <h2 class="sec center-t">What do you want to do?</h2>
   <div class="big6">
     <button class="bigtile alt" onclick="go('games')"><span class="ic">🎮</span><b>Activities</b><small>Games with live previews</small></button>
@@ -1166,7 +1165,8 @@ const GEN = { id: "gen", icon: "📝", name: "Everyday English", from: "All less
 const TI = id => id === "gen" ? GEN : T(id);
 let HUB = null;
 const HUBI = { mix: { icon: "🌈", name: "Mix of all", sub: "All topics together" }, random: { icon: "🎲", name: "Random topic", sub: "A new surprise every time" } };
-function kindIds(kind) {
+function kindIdsAll(kind) {
+function kindIds(kind) { const all = kindIdsAll(kind); if (kind !== "gram" && kind !== "voc") return all; return all.filter(id => (TOPIC_GAMES[id] || []).length); }
   if (kind === "spk") return TOPICS.filter(t => (t.speak || []).length).map(t => t.id);
   if (kind === "mis") { const n = {}; live().forEach(m => n[m.t] = (n[m.t] || 0) + 1); return Object.keys(n).sort((a, b) => n[b] - n[a]); }
   return KINDS[kind].ids;
@@ -1182,7 +1182,7 @@ function hubPick(kind) {
   return p;
 }
 function hubGames(kind, topic) {
-  if (KINDS[kind].games) return KINDS[kind].games.slice();
+  if (KINDS[kind].games) return KINDS[kind].games.filter(g => !isOff(g));
   const ids = Array.isArray(topic) ? topic : HUBI[topic] ? kindIds(kind) : [topic];
   const out = [];
   ids.forEach(id => (TOPIC_GAMES[id] || []).forEach(g => { if (!out.includes(g)) out.push(g); }));
@@ -1192,6 +1192,8 @@ function topicsList(kind) {
   VIA = null; ADAPT = false; LASTGAME = null; HUB = null; KIND = kind || KIND;
   const p = hubPick(KIND), sel = selOf(p), one = sel && sel.length === 1;
   const t = !sel ? HUBI[p.topic] : one ? TI(sel[0]) : { icon: "🧩", name: sel.length + " topics", from: sel.map(id => TI(id).name).join(" · ") };
+  if (Array.isArray(p.topic) && !hubGames(KIND, p.topic).length) { p.topic = "mix"; return topicsList(KIND); }
+  if (p.game !== "any" && isOff(p.game)) p.game = "any";
   const games = hubGames(KIND, p.topic), single = games.length === 1;
   const g = single ? G(games[0]) : p.game === "any" ? { icon: "✨", name: "Any game" } : G(p.game);
   const kids = kindIds(KIND);
@@ -1211,7 +1213,7 @@ function topicsList(kind) {
   else side = `<section class="card hubstats"><div class="lbl">Your progress in ${secName}</div>
       <div class="hs-row"><div><b>${learnt}</b><small>answers you know</small></div><div><b>${again}</b><small>to practise again</small></div><div><b>${played}/${kids.length}</b><small>topics played</small></div></div>
       <p class="hint">${p.topic === "mix" ? "Mix of all gives you more of what you got wrong and of the topics you haven't played yet." : p.topic === "random" ? "Random topic picks one topic for you each time." : "Tip: tick the topics of your next lesson."}</p></section>`;
-  const stories = KIND === "gram" && sel ? Object.keys(STORY).filter(g => STORY[g].some(id => sel.includes(id))) : [];
+  const stories = KIND === "gram" && sel ? Object.keys(STORY).filter(g => !isOff(g) && STORY[g].some(id => sel.includes(id))) : [];
   if (stories.length) side += `<section class="card hubstory"><div class="lbl">🎬 Try it in a story</div><div class="row">${stories.map(g => `<button class="ghost" onclick="HUB={kind:'gram',adapt:false};startGame('${g}',['${STORY[g][0]}'])">${G(g).icon} ${G(g).name}</button>`).join("")}</div></section>`;
   app().innerHTML = header(KINDS[KIND].title) + `
   <div class="hub">
@@ -1317,7 +1319,7 @@ function preview(id) {
 }
 function gamesList() {
   VIA = null; HUB = null;
-  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && (topicsOf(id).length || SPEAK.includes(id) || STORY[id]));
+  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && !isOff(id) && (topicsOf(id).length || SPEAK.includes(id) || STORY[id]));
   app().innerHTML = header("🎮 Activities") + `<p class="hint">Choose an activity and play. It picks the questions for you: a mix at first, then more of what you got wrong and of the topics you haven't played yet.</p>
   <div class="acts">${ids.map(id => `<button class="act" onclick="go('game','${id}')">${preview(id)}<span class="act-t"><b>${G(id).icon} ${G(id).name}</b><small>${G(id).desc}</small><em class="tag">${STORY_TRAINS[id] ? "Trains: " + STORY_TRAINS[id] : TRAINS[id] || "Grammar + Words"}</em></span></button>`).join("")}</div>`;
 }
@@ -1357,7 +1359,7 @@ function rules(id) {
 function speakHub() {
   HUB = null;
   app().innerHTML = header("🗣️ Speaking") + `<p class="hint">Say your answers out loud. You can record a voice message and send it to Kate.</p>
-  <div class="grid">${SPEAK.map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
+  <div class="grid">${SPEAK.filter(g => !isOff(g)).map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
 }
 
 /* ---------- TOWER SETUP ---------- */
@@ -1380,9 +1382,9 @@ function startGame(gid, ids) {
   if (ADAPT && SPECIAL.includes(gid) && !MULTI_OK.includes(gid) && !BACKLIST) { const all = topicsOf(gid).map(t => t.id); if (all.length > 1) ids = [pickTopic(all)]; }
   BACKLIST = false;
   if (ids[0] === "__speak") ids = gid === "spin" ? TOPICS.map(t => t.id) : ids;
-  ({ house: house, whose: whose, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
+  ({ ask: askGame, house: house, whose: whose, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
      skyjump: skyjump, hunt: hunt, sort: sortGame, letter: letter, door: door, build: build, judge: judge, tf: tfGame, guess: guess,
-     board: board, bingo: bingo, wordsearch: wordsearch, scene: scene, react: react, alias: alias, shop: RUN.shop, buffet: RUN.buffet, rooms: RUN.rooms, cafe: RUN.cafe, job: RUN.job, metro: RUN.metro })[gid](ids);
+     board: board, wordsearch: wordsearch, scene: scene, react: react, alias: alias, shop: RUN.shop, buffet: RUN.buffet, rooms: RUN.rooms, cafe: RUN.cafe, job: RUN.job, metro: RUN.metro })[gid](ids);
 }
 function endScreen(title, lines, gid, ids) {
   app().innerHTML = header(title, BACK) + `<section class="card center"><div class="end-ic">🎉</div>${lines}
@@ -1615,6 +1617,7 @@ function tower(ids) {
 
 /* ---------- BLITZ (Grammar only) ---------- */
 function blitz(ids) {
+  BLOG.length = 0;
   let pool = smartPick(itemsFor(ids, "mc"), 30);
   if (!pool.length) return toast("No questions here yet.");
   let t = 60, right = 0, wrong = 0, qi = 0, timer, lock = false;
@@ -1629,7 +1632,7 @@ function blitz(ids) {
       <div class="opts">${shuffle(it.o).map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
     document.querySelectorAll("#bq .opt").forEach(b => b.onclick = () => {
       if (lock) return; lock = true; const ok = b.dataset.v === it.o[0] || (it.ok && it.ok.includes(b.dataset.v));
-      mark(it, ok);
+      mark(it, ok); BLOG.push({ q: it.q, a: b.dataset.v, right: it.o[0], ok });
       if (ok) { right++; addPts(1, it.topic, "blitz"); b.classList.add("right"); setTimeout(next, 250); }
       else { wrong++; b.classList.add("wrong"); document.querySelectorAll("#bq .opt").forEach(x => { if (x.dataset.v === it.o[0]) x.classList.add("right"); }); setTimeout(next, 1100); }
       $("#br").textContent = right; $("#bw").textContent = wrong;
@@ -1640,7 +1643,7 @@ function blitz(ids) {
     clearInterval(timer); const key = ids.slice().sort().join("+"); const best = S.best[key] || 0;
     if (right > best) { S.best[key] = right; save(); }
     if (right >= 10) addPts(3, null, "blitz");
-    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids);
+    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids); blitzReview();
   };
   CLEANUP = () => clearInterval(timer);
   next();
@@ -1847,7 +1850,7 @@ function clock(ids) {
   timer = setInterval(() => { time--; const t = $("#t"); if (t) t.textContent = time; if (time <= 0) finish(false); }, 1000);
   const finish = ok => { clearInterval(timer); if (ok) addPts(3, null, "clock");
     endScreen("Beat the clock", `<h2>${ok ? "All matched with " + time + "s left!" : "Time's up!"}</h2><p>${matched} of ${pairs.length} pairs${ok ? " · +3 bonus" : ""}</p>
-      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span></div>`).join("")}</div>`, "clock", ids); };
+      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span>${exLine(x.p[0])}</div>`).join("")}</div>`, "clock", ids); };
   CLEANUP = () => clearInterval(timer);
 }
 
@@ -1874,15 +1877,458 @@ function memory(ids) {
 }
 
 /* ---------- SPIN & SPEAK ---------- */
-function wordsFor(id, n = 9) {
-  const t = T(id); if (!t) return [];
-  let c = [];
-  if (id === "iv") c = VERBS.map(v => v[1].split(" / ")[0]);
-  (t.pairs || []).forEach(p => c.push(DEFTOPICS.includes(id) || id === "tr" || id === "ru" || id === "last" ? p[0] : p[1]));
-  if (SORTS[id]) SORTS[id].items.forEach(x => c.push(x[0]));
-  if (HUNT[id]) c = c.concat(HUNT[id].yes);
-  c = [...new Set(c)].filter(w => w.length <= 32);
-  return shuffle(c).slice(0, n);
+/* Every speaking question: words to use (taken from its answer) and one possible answer. */
+const SPEAK_WORDS = {
+"Are your neighbours noisy? What sounds do you hear at home?": [
+"a little noisy",
+"music",
+"children",
+"thin walls"
+],
+"What do you do on your way to work?": [
+"On my way to work",
+"listen to a podcast",
+"listen to music",
+"metro"
+],
+"What colour suits you? What colour doesn't suit you?": [
+"Red suits me",
+"Yellow doesn't suit me",
+"like"
+],
+"Where do you buy clothes? Do you like discounts?": [
+"clothes",
+"shopping centre",
+"like discounts",
+"cheaper"
+],
+"Do you have any good news this week?": [
+"have good news",
+"friend",
+"new job"
+],
+"Do you have your own car? Your own room?": [
+"don't have a car",
+"have my own room"
+],
+"What do retired people usually do in your city?": [
+"Retired people",
+"walk in the park",
+"spend time",
+"family"
+],
+"What does \"nice\" mean for you? Who is a nice person?": [
+"\"Nice\" means",
+"pleasant",
+"kind",
+"polite"
+],
+"Tell me about your family.": [
+"husband",
+"cat",
+"parents",
+"retired",
+"happy"
+],
+"Tell me about your husband.": [
+"husband",
+"kind",
+"responsible",
+"works",
+"likes"
+],
+"Tell me about your mother (or your father).": [
+"mother",
+"retired",
+"calm",
+"kind",
+"likes"
+],
+"Tell me about your cat.": [
+"cat",
+"lazy",
+"sleeps",
+"likes",
+"sofa"
+],
+"Tell me about a friend.": [
+"friend",
+"energetic",
+"nurse",
+"go for a walk"
+],
+"Tell me about your husband’s family.": [
+"husband's family",
+"big",
+"mother",
+"nice",
+"live",
+"us"
+],
+"Whose bag is it?": [
+"Anna's bag",
+"her bag",
+"hers"
+],
+"Whose car is it?": [
+"Tom's car",
+"his car",
+"new"
+],
+"Whose house is it?": [
+"my parents' house",
+"their house",
+"big"
+],
+"Whose cat is it?": [
+"my friend's cat",
+"her cat",
+"very lazy"
+],
+"Whose laptop is it?": [
+"my husband's laptop",
+"his laptop",
+"old"
+],
+"Whose ball is it?": [
+"the boy's ball",
+"his ball",
+"small"
+],
+"Whose phone is it?": [
+"my phone",
+"mine",
+"broken"
+],
+"Whose sofa is it?": [
+"our sofa",
+"ours",
+"comfortable"
+],
+"Whose book is it?": [
+"the teacher's book",
+"her book",
+"on the table"
+],
+"Tell me about your typical day.": [
+"wake up",
+"have breakfast",
+"go to work",
+"finish work",
+"have dinner"
+],
+"Tell me about the typical day of your husband.": [
+"gets up",
+"goes to work",
+"has lunch",
+"watches TV"
+],
+"What do you do at the weekend?": [
+"go shopping",
+"cook",
+"go for a walk",
+"don't work"
+],
+"What does your husband do at the weekend?": [
+"sleeps",
+"watches football",
+"goes for a walk"
+],
+"Tell me about the typical day of your cat.": [
+"wakes up",
+"eats",
+"sleeps",
+"sofa"
+],
+"Tell me about the typical day of a friend or of your mother.": [
+"gets up",
+"cooks",
+"calls"
+],
+"Read it aloud twice, slowly and then faster: He starts work at nine and finishes at six.": [
+"He starts work",
+"finishes"
+],
+"Read it aloud twice, slowly and then faster: My husband works in an office.": [
+"My husband works",
+"office"
+],
+"Read it aloud twice, slowly and then faster: She likes burgers and sandwiches.": [
+"She likes",
+"burgers",
+"sandwiches"
+],
+"Read it aloud twice, slowly and then faster: Two orange juices, three cakes and five sandwiches, please.": [
+"orange juices",
+"cakes",
+"sandwiches"
+],
+"Read it aloud twice, slowly and then faster: My cat loves chips and prawns.": [
+"loves",
+"chips",
+"prawns"
+],
+"Read it aloud twice, slowly and then faster: He watches films and eats burgers.": [
+"watches films",
+"eats burgers"
+],
+"Ask the teacher about her family.": [
+"Do you have",
+"Where do"
+],
+"Ask the teacher about her typical day.": [
+"What time do you",
+"Do you",
+"When do you"
+],
+"Ask the teacher what she likes to eat.": [
+"What do you",
+"Do you like",
+"Do you"
+],
+"Ask the teacher about her work.": [
+"Where do you",
+"Do you like",
+"What time do you"
+],
+"Ask the teacher about her weekend.": [
+"What do you",
+"Do you"
+],
+"Ask the teacher about a café she likes.": [
+"Do you have",
+"Where is it",
+"What do you"
+],
+"What does a waiter usually do at work?": [
+"takes orders",
+"brings food",
+"brings the bill"
+],
+"What does a nurse usually do at work?": [
+"helps people",
+"works in a hospital",
+"wears a uniform"
+],
+"What does a teacher usually do at work?": [
+"teaches students",
+"gives tasks",
+"explains"
+],
+"What does a taxi driver usually do at work?": [
+"drives a car",
+"takes people"
+],
+"What does a chef usually do at work?": [
+"cooks food",
+"café",
+"bakes",
+"fries"
+],
+"What does a shop assistant usually do at work?": [
+"helps customers",
+"works in a shop",
+"gives change"
+],
+"What does a pilot usually do at work?": [
+"flies a plane",
+"wears a uniform",
+"travels"
+],
+"Guess my job.": [
+"Do you work",
+"Do you help",
+"Do you wear",
+"Are you a doctor"
+],
+"Order for two people.": [
+"Can we have",
+"coffees",
+"two sandwiches",
+"That's all"
+],
+"Tell the waiter about the problem.": [
+"Excuse me",
+"soup is",
+"spicy"
+],
+"You are the waiter.": [
+"What would you like",
+"Anything else",
+"Here you are"
+],
+"Ask the price.": [
+"How much is it",
+"How much is",
+"cake"
+],
+"You want to pay.": [
+"Can I have the bill",
+"Can I pay"
+],
+"You are the waiter. The customer asks: “Do you have prawns?”": [
+"we do",
+"We have",
+"Would you like"
+],
+"Order for you and your husband.": [
+"I'd like",
+"salad",
+"would like",
+"chips",
+"Two juices"
+],
+"What do you like to eat? And what don’t you like?": [
+"like",
+"soup",
+"salad",
+"don't like",
+"mushrooms"
+],
+"What does your husband like to eat? What doesn’t he like?": [
+"likes",
+"burgers",
+"potatoes",
+"doesn't like",
+"fish"
+],
+"What do you like for breakfast, lunch and dinner?": [
+"For breakfast",
+"For lunch",
+"For dinner",
+"salad"
+],
+"What drinks do you like?": [
+"like",
+"tea",
+"juice",
+"don't like",
+"Coke"
+],
+"Answer with it or them.": [
+"like it",
+"don't like them"
+],
+"What do you like? Say 3 things (not food).": [
+"like",
+"films",
+"walks",
+"books"
+],
+"What does your cat like? What doesn’t she / he like?": [
+"likes",
+"the sofa",
+"prawns",
+"doesn't like",
+"baths"
+],
+"What does she have?": [
+"She has",
+"hat",
+"scarf"
+],
+"What does he have?": [
+"He has",
+"ball",
+"dog"
+],
+"Who is in the picture?": [
+"It's",
+"woman",
+"She is",
+"nurse"
+],
+"What do you see?": [
+"I see",
+"table",
+"chairs",
+"lamp"
+],
+"Say 3 foods with a plural and 3 foods with no plural.": [
+"With a plural",
+"apples",
+"eggs",
+"potatoes",
+"No plural",
+"bread"
+]
+};
+const SPEAK_MODELS = {
+"Are your neighbours noisy? What sounds do you hear at home?": "Yes, they are a little noisy. At home I hear music and children. We have thin walls.",
+"What do you do on your way to work?": "On my way to work I listen to a podcast. Sometimes I listen to music in the metro.",
+"What colour suits you? What colour doesn't suit you?": "Red suits me. Yellow doesn't suit me. I like black too.",
+"Where do you buy clothes? Do you like discounts?": "I buy clothes in a shopping centre. Yes, I like discounts because it is cheaper.",
+"Do you have any good news this week?": "Yes, I have good news. My friend has a new job.",
+"Do you have your own car? Your own room?": "No, I don't have a car. But I have my own room.",
+"What do retired people usually do in your city?": "Retired people usually walk in the park. They spend time with their family.",
+"What does \"nice\" mean for you? Who is a nice person?": "\"Nice\" means good and pleasant. A nice person is kind and polite.",
+"Tell me about your family.": "I have a husband and a cat. My parents are retired. We are happy together.",
+"Tell me about your husband.": "My husband is kind and responsible. He works a lot. He likes football.",
+"Tell me about your mother (or your father).": "My mother is retired. She is calm and kind. She likes cooking.",
+"Tell me about your cat.": "My cat is lazy. It sleeps all day and likes the sofa.",
+"Tell me about a friend.": "My friend is energetic. She is a nurse. We go for a walk on Sunday.",
+"Tell me about your husband’s family.": "My husband's family is big. His mother is nice. They live near us.",
+"Whose bag is it?": "It's Anna's bag. It's her bag. It's hers.",
+"Whose car is it?": "It's Tom's car. It's his car. It's new.",
+"Whose house is it?": "It's my parents' house. It's their house. It's big.",
+"Whose cat is it?": "It's my friend's cat. It's her cat. It's very lazy.",
+"Whose laptop is it?": "It's my husband's laptop. It's his laptop. It's old.",
+"Whose ball is it?": "It's the boy's ball. It's his ball. It's small.",
+"Whose phone is it?": "It's my phone. It's mine. It's broken.",
+"Whose sofa is it?": "It's our sofa. It's ours. It's very comfortable.",
+"Whose book is it?": "It's the teacher's book. It's her book. It's on the table.",
+"Tell me about your typical day.": "I wake up at seven. I have breakfast and go to work. I finish work at six. Then I have dinner.",
+"Tell me about the typical day of your husband.": "My husband gets up early. He goes to work by car. He has lunch at one. In the evening he watches TV.",
+"What do you do at the weekend?": "At the weekend I go shopping. I cook and go for a walk. I don't work.",
+"What does your husband do at the weekend?": "My husband sleeps late. He watches football and goes for a walk with me.",
+"Tell me about the typical day of your cat.": "My cat wakes up early. It eats breakfast. Then it sleeps on the sofa all day.",
+"Tell me about the typical day of a friend or of your mother.": "My mother gets up at six. She cooks breakfast. She calls me in the evening.",
+"Read it aloud twice, slowly and then faster: He starts work at nine and finishes at six.": "He starts work at nine and finishes at six.",
+"Read it aloud twice, slowly and then faster: My husband works in an office.": "My husband works in an office.",
+"Read it aloud twice, slowly and then faster: She likes burgers and sandwiches.": "She likes burgers and sandwiches.",
+"Read it aloud twice, slowly and then faster: Two orange juices, three cakes and five sandwiches, please.": "Two orange juices, three cakes and five sandwiches, please.",
+"Read it aloud twice, slowly and then faster: My cat loves chips and prawns.": "My cat loves chips and prawns.",
+"Read it aloud twice, slowly and then faster: He watches films and eats burgers.": "He watches films and eats burgers.",
+"Ask the teacher about her family.": "Do you have a big family? Where do your parents live? Do you have a brother?",
+"Ask the teacher about her typical day.": "What time do you get up? Do you work on Saturdays? When do you have lunch?",
+"Ask the teacher what she likes to eat.": "What do you like to eat? Do you like fish? Do you cook at home?",
+"Ask the teacher about her work.": "Where do you work? Do you like your job? What time do you start?",
+"Ask the teacher about her weekend.": "What do you do at the weekend? Do you go for a walk? Do you sleep late?",
+"Ask the teacher about a café she likes.": "Do you have a favourite café? Where is it? What do you order there?",
+"What does a waiter usually do at work?": "A waiter takes orders and brings food. He brings the bill too.",
+"What does a nurse usually do at work?": "A nurse helps people. She works in a hospital and wears a uniform.",
+"What does a teacher usually do at work?": "A teacher teaches students. She gives tasks and explains the rules.",
+"What does a taxi driver usually do at work?": "A taxi driver drives a car. He takes people to places.",
+"What does a chef usually do at work?": "A chef cooks food in a café. He bakes and fries.",
+"What does a shop assistant usually do at work?": "A shop assistant helps customers. She works in a shop and gives change.",
+"What does a pilot usually do at work?": "A pilot flies a plane. He wears a uniform and travels a lot.",
+"Guess my job.": "Do you work in an office? Do you help people? Do you wear a uniform? Are you a doctor?",
+"Order for two people.": "Can we have two coffees, please? And two sandwiches. That's all, thank you.",
+"Tell the waiter about the problem.": "Excuse me, my soup is too spicy.",
+"You are the waiter.": "Hello! What would you like? Anything else? Here you are.",
+"Ask the price.": "How much is it? How much is the cake?",
+"You want to pay.": "Can I have the bill, please? Can I pay by card?",
+"You are the waiter. The customer asks: “Do you have prawns?”": "Yes, we do. We have pizza with prawns. Would you like one?",
+"Order for you and your husband.": "I'd like a salad and my husband would like fish and chips. Two juices, please.",
+"What do you like to eat? And what don’t you like?": "I like soup and salad. I don't like mushrooms.",
+"What does your husband like to eat? What doesn’t he like?": "My husband likes burgers and potatoes. He doesn't like fish.",
+"What do you like for breakfast, lunch and dinner?": "For breakfast I like eggs. For lunch I like soup. For dinner I like salad.",
+"What drinks do you like?": "I like tea and juice. I don't like Coke.",
+"Answer with it or them.": "Yes, I like it. No, I don't like them.",
+"What do you like? Say 3 things (not food).": "I like films, walks and books.",
+"What does your cat like? What doesn’t she / he like?": "My cat likes the sofa and prawns. She doesn't like baths.",
+"What does she have?": "She has a hat and a scarf.",
+"What does he have?": "He has a ball and a dog.",
+"Who is in the picture?": "It's a woman. She is a nurse.",
+"What do you see?": "I see a table, two chairs and a lamp.",
+"Say 3 foods with a plural and 3 foods with no plural.": "With a plural: apples, eggs, potatoes. No plural: bread, rice, milk."
+};
+const LINK3 = ["because", "for example", "to be honest"];
+const wordsYouCanUse = q => { const w = SPEAK_WORDS[q]; return w && w.length ? w.slice(0, 6) : LINK3; };
+const chips = ws => `<div class="lbl" style="margin-top:10px">Words you can use</div><div class="wchips">${ws.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>`;
+function marked(text, words) {
+  const re = new RegExp("(" + words.slice().sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  return text.split(re).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
 }
 function spin(ids) {
   const prompts = shuffle(itemsFor(ids, "speak").length ? ids.flatMap(id => (T(id).speak || []).map(s => ({ s, topic: id }))) : []);
@@ -1899,37 +2345,26 @@ function spin(ids) {
     $("#wh").style.transform = `rotate(${rot}deg)`; $("#pr").innerHTML = "";
     setTimeout(() => {
       const p = prompts[idx]; let t = 60;
-      const words = wordsFor(p.topic, 9), rk = "spin" + Date.now();
-      if (words.length) {
-        const LINK = shuffle(["because","for example","to be honest","actually","I think","in my opinion","first of all","anyway","also"]);
-        while (words.length < 9 && LINK.length) words.push(LINK.shift()); }
+      const words = wordsYouCanUse(p.s), model = SPEAK_MODELS[p.s], rk = "spin" + Date.now();
       $("#pr").innerHTML = `<div class="prompt">${esc(p.s)}</div><div class="hint">${T(p.topic).icon} ${T(p.topic).name} · Talk for one minute and record yourself.</div>
-      ${words.length ? `<div class="lbl" style="margin-top:10px">Words worth using</div><div class="wchips">${words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+      ${chips(words)}
       <div class="big" id="tt">1:00</div>
       <div class="row center"><button class="primary" id="go1">Start 1:00 ▶</button></div>
-      <div class="row center"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled>▶ Listen to me</button></div>
-      <div class="row center"><button class="primary" id="dn">${words.length ? "Check my answer: Bingo 🎯" : "I've done it ✓"}</button></div><div id="bgo"></div>`;
+      <div class="row center predone" id="recrow"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled hidden>▶ Listen to me</button></div>
+      <div class="row center"><button class="primary" id="dn">I've done it ✓</button></div><div id="after"></div>`;
       $("#go1").onclick = () => { $("#go1").remove(); clearInterval(timer);
         timer = setInterval(() => { t--; const el = $("#tt"); if (!el) return clearInterval(timer); el.textContent = "0:" + pad(Math.max(0, t)); if (t <= 0) { clearInterval(timer); el.textContent = "Time!"; } }, 1000); };
       $("#dn").onclick = () => {
         clearInterval(timer); if (REC.rec && REC.rec.state === "recording") REC.rec.stop();
         addPts(2, p.topic, "spin");
-        if (!words.length) { $("#pr").innerHTML = `<div class="good">Well done! Spin again for another question.</div>`; return; }
-        $("#dn").remove(); $("#go1") && $("#go1").remove();
-        const oldRec = $("#rb" + rk); if (oldRec) { oldRec.id = ""; oldRec.disabled = true; }
-        document.querySelectorAll("#pr .wchips, #pr .wchips + .lbl").forEach(e => e.remove()); [...document.querySelectorAll("#pr .lbl")].filter(e => e.textContent === "Words worth using").forEach(e => e.remove());
-        const hit = new Set(); let lines = 0;
-        const LINES = words.length === 9 ? [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]] : [];
-        $("#bgo").innerHTML = `<div class="bingo-check"><div class="lbl">🎯 Bingo: listen to your answer and tick the words you used (+1 each${LINES.length ? ", +3 for a line" : ""})</div>
-          <div class="row center"><button class="ghost" onclick="playMine('${rk}')">▶ Listen to my answer</button></div>
-          <div class="bingo ${words.length === 9 ? "" : "free"}">${words.map((w, k) => `<button class="bcell2" data-k="${k}">${esc(w)}</button>`).join("")}</div>
-          <p class="hint">Didn't use some? That's fine. Want to try? Record again and tick more.</p>
-          <div class="row center"><button class="ghost rec" onclick="toggleRec('${rk}','spin')" id="rb${rk}">🎙️ Record again</button><button class="primary" id="nx">Spin again ↻</button></div><div id="bmsg"></div></div>`;
-        document.querySelectorAll("#bgo .bcell2").forEach(b => b.onclick = () => {
-          const k = +b.dataset.k; if (hit.has(k)) return; hit.add(k); b.classList.add("hit"); addPts(1, p.topic, "spin");
-          const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
-          if (nl > lines) { addPts(3 * (nl - lines), null, "spin"); lines = nl; $("#bmsg").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; }
-        });
+        $("#dn").remove(); $("#go1") && $("#go1").remove(); $("#tt").remove();
+        $("#recrow").classList.remove("predone"); $("#pb" + rk).hidden = false;
+        $("#after").innerHTML = `<div class="row center">${model ? `<button class="ghost" id="mdl">💡 One possible answer</button>` : ""}<button class="primary" id="nx">Spin again ↻</button></div><div id="mbox"></div>`;
+        if (model) $("#mdl").onclick = () => {
+          $("#mdl").remove();
+          $("#mbox").innerHTML = `<div class="expect"><div class="lbl">One possible answer</div><p class="model">${marked(model, words)}</p><div class="row center"><button class="ghost" id="saym">🔊 Listen</button></div></div>`;
+          $("#saym").onclick = () => say(model);
+        };
         $("#nx").onclick = () => { $("#pr").innerHTML = ""; $("#sp").click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
       };
     }, 3100);
@@ -1982,13 +2417,14 @@ function soundsHub() {
     <div class="bar-t">🔊 Sounds <small class="hint">${done}/${list.length}</small></div>
     <div class="bar-pts">⭐ <span id="hudPts">${weekPts()}</span>/${WEEK_GOAL}</div></div>
   <div class="feed" id="feed">
+    ${myWordsCard(0, 4)}
     <section class="fcard intro"><div class="fin">
       <div class="big-ic">👋</div><h2>Your sounds</h2>
       <p>Scroll <b>down</b> for the next sound.<br>Swipe <b>left</b> to practise the sound on the screen.</p>
       <div class="mini-chart">${list.map((s, k) => `<button onclick="feedTo(${k + 1 + (lastPr().length ? 1 : 0)})" class="${S.sDone[s.sym] ? "ok" : ""}">/${s.sym}/${fresh.includes(s) ? "<i>notes</i>" : ""}</button>`).join("")}</div>
       <div class="hint">↓</div></div></section>
     ${lastPr().length ? lastCard() : ""}
-    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2, 4) : "")).join("")}
+    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2 + 1, 4) : "")).join("")}
     ${myWordsCard("all", 0)}
   </div>`;
   document.querySelectorAll(".steps").forEach(el => el.addEventListener("scroll", () => stepDots(el), { passive: true }));
@@ -2177,7 +2613,7 @@ function prOrder() {
 function prWordStep(x, id) {
   const say1 = x.w.replace(/^(to|a|an) /, "").replace(/ \/ /g, ". ");
   return [x.w, `<div class="sym-big small">${esc(x.w)}</div><div class="ipa ipa2">/${esc(x.i)}/</div>
-    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}
+    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}${prEx(x.w)}
     <div class="row center"><button class="ghost" onclick="say(${ATT(say1)},0.8)">🔊</button><button class="ghost" onclick="say(${ATT(say1)},0.5)">🐢</button>
     <button class="ghost rec" id="rb${id}" onclick="toggleRec('${id}')">🎙️ Record</button><button class="ghost" id="pb${id}" onclick="playMine('${id}')" disabled>▶ Me</button></div>
     <div class="row center pr-mark" data-w="${esc(x.w)}"><button class="ghost" onclick="prMark(this,1)">✓ Got it</button><button class="ghost" onclick="prMark(this,0)">😬 Still hard</button></div>
@@ -2201,7 +2637,7 @@ function myWordsCard(part, n) {
   const words = n ? all.slice(part * n, part * n + n).concat(all.slice(0, Math.max(0, n - all.slice(part * n, part * n + n).length))) : all;
   const id = "stpr" + part;
   const intro = n
-    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←</p>`
+    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←${part === 0 ? "<br>Scroll down for more ↓" : ""}</p>`
     : `<div class="big-ic">🎯</div><h2>All your words</h2><p>${all.length} words from your <b>main file</b> (our lesson notes) that were hard to say. The ones you mark <b>Still hard</b> come back first.</p><p class="hint">Swipe left ←</p>`;
   const steps = [[n ? "Your words" : "All your words", intro]].concat(words.map((x, k) => prWordStep(x, "pr" + part + "_" + k)));
   return `<section class="fcard prcard">${stepFrame(id, "", steps)}</section>`;
@@ -2219,7 +2655,7 @@ async function toggleRec(k, game) {
   REC.rec.onstop = () => {
     REC.urls[k] = URL.createObjectURL(new Blob(chunks, { type: REC.rec.mimeType || "audio/webm" }));
     btn.classList.remove("on"); btn.textContent = "🎙️ Record"; const pb = $("#pb" + k); if (pb) pb.disabled = false;
-    addPts(1, null, game || "sounds"); playMine(k);
+    addPts(1, null, game || "sounds"); if (game !== "spin") playMine(k);
     if (["spin", "board", "scene", "compliment"].includes(game)) saveLink(btn, k, game, REC.rec.mimeType || "audio/webm");
   };
   REC.rec.start(); btn.classList.add("on"); btn.textContent = "⏹ Stop";
@@ -2302,6 +2738,8 @@ function settingsOpen() {
   $("#stSheet") && $("#stSheet").remove();
   const hid = S.hid || [];
   document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="stSheet"><div class="sheet"><h3>⚙️ Settings</h3>
+    <div class="lbl">Activities</div><p class="hint">Turn off the activities you don't want to see. You can turn them on again at any time.</p>
+    <div class="gm-list">${allActivities().map(g => `<button class="gm-r ${isOff(g) ? "" : "on"}" role="switch" aria-checked="${!isOff(g)}" data-g="${g}"><span>${G(g).icon} ${G(g).name}</span><i></i></button>`).join("")}</div>
     <div class="lbl">Words I know (hidden)</div>
     ${hid.length ? `<div class="hid-list">${hid.map((w, k) => `<div class="hid-r"><span>${esc(w)}</span><button class="ghost" data-k="${k}">↺ Bring back</button></div>`).join("")}</div>`
       : `<p class="hint">No hidden words yet. In a Vocabulary game, tap 🙈 to hide a word you know well.</p>`}
@@ -2311,6 +2749,7 @@ function settingsOpen() {
     <div class="row center"><button class="primary" id="stX">Close</button></div></div></div>`);
   document.querySelectorAll("#stSheet button[data-d]").forEach(b => b.onclick = () => { S.disc.splice(+b.dataset.d, 1); save(); settingsOpen(); });
   document.querySelectorAll("#stSheet button[data-k]").forEach(b => b.onclick = () => { S.hid.splice(+b.dataset.k, 1); save(); applyHidden(); settingsOpen(); });
+  document.querySelectorAll("#stSheet .gm-r").forEach(b => b.onclick = () => { if (toggleGame(b.dataset.g)) { const on = !isOff(b.dataset.g); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); } });
   $("#stX").onclick = () => $("#stSheet").remove();
   $("#stSheet").onclick = e => { if (e.target.id === "stSheet") $("#stSheet").remove(); };
 }
@@ -2381,7 +2820,7 @@ Days: ${daysPlayed.join(", ") || "—"}
 Stars (weeks with the goal): ${starCount()}
 Mistakes fixed: ${live().filter(m => S.fixed[m.id]).length} / ${live().length}
 Points by topic (all time): ${top.map(x => x[0] + " " + x[1]).join(", ") || "—"}
-Sounds: ${S.games.sounds || 0} points${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\nMistakes to discuss with Kate:\n" + S.disc.map(x => "- " + x.s + (x.why ? " (" + x.why + ")" : "")).join("\n") : ""}${weekFb(ws, we)}${weekAnswers(ws, we)}`;
+Sounds: ${S.games.sounds || 0} points${(S.off || []).length ? "\nActivities turned off: " + S.off.map(g => (G(g) || {}).name || g).join(", ") : ""}${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\nMistakes to discuss with Kate:\n" + S.disc.map(x => "- " + x.s + (x.why ? " (" + x.why + ")" : "")).join("\n") : ""}${weekFb(ws, we)}${weekAnswers(ws, we)}`;
   app().innerHTML = header("📋 My report") + `<section class="card"><p>Show this at the lesson or copy it and send it to Kate.</p><pre class="rep">${esc(txt)}</pre>
   <div class="row"><button class="primary" id="cp">Copy</button></div></section>`;
   $("#cp").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied!")).catch(() => toast("Select the text and copy it.")); };
@@ -2443,6 +2882,27 @@ function fits(gid, id) {
   KINDS.voc.ids.forEach(id => { if (TOPIC_GAMES[id]) TOPIC_GAMES[id] = TOPIC_GAMES[id].filter(g => g !== "catch" && g !== "blitz"); });  // Catch is for Grammar only
   if (REACTS.length && T("rx")) TOPIC_GAMES.rx = ["react"];
 })();
+
+/* ---------- ACTIVITIES ON / OFF (⚙️ Settings) ---------- */
+const TG_ALL = Object.fromEntries(Object.entries(TOPIC_GAMES).map(([id, g]) => [id, g.slice()]));
+function isOff(g) { return (S.off || CONFIG.off || []).includes(g); }
+function applyOff() { Object.keys(TG_ALL).forEach(id => { TOPIC_GAMES[id] = TG_ALL[id].filter(g => !isOff(g)); }); }
+function sectionGames() {
+  const all = ids => [...new Set(ids.flatMap(id => TG_ALL[id] || []))].filter(g => g !== "tower");
+  return [["Grammar", all(KINDS.gram.ids)], ["Vocabulary", all(KINDS.voc.ids)], ["Speaking", SPEAK.slice()]];
+}
+const allActivities = () => { const used = [...new Set(Object.values(TG_ALL).flat().concat(SPEAK, typeof STORY !== "undefined" ? Object.keys(STORY) : []))]; return GAMES.map(g => g.id).filter(g => g !== "tower" && used.includes(g)); };
+function toggleGame(g) {
+  const off = new Set(S.off || CONFIG.off || []);
+  if (off.has(g)) off.delete(g);
+  else {
+    off.add(g);
+    const empty = sectionGames().find(([, gs]) => gs.includes(g) && gs.every(x => off.has(x)));
+    if (empty) { toast("Keep at least one activity in " + empty[0] + "."); return false; }
+  }
+  S.off = [...off]; save(); applyOff(); return true;
+}
+applyOff();
 
 (function moveProgress() {
   if (!S.st) return;
@@ -2621,11 +3081,11 @@ function skyjump(ids) {
     S.ans = (S.ans || []).concat({ d: today(), g: "🧚 Sky jump", q: it.q, a: raw.trim().slice(0, 300), r: (good ? "✓ " : "✗ ") + it.a[0] }).slice(-400); save();
     if (good) {
       if (!(n in JG.first)) JG.first[n] = true; JG.ok++; JG.q.shift(); addPts(1, it.topic, "skyjump");
-      msg = '<span style="color:var(--good)">✓ ' + full + "</span>";
+      msg = '<span style="color:var(--good)">✓ ' + full + "</span>" + (it.w ? exLine(it.w) : "");
       move(JG.lv + 1);
     } else {
       if (!(n in JG.first)) JG.first[n] = false; JG.q.push(JG.q.shift());
-      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "");
+      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "") + (it.w ? exLine(it.w) : "");
       jgPlat(JG.lv).broken = true; move(Math.max(0, JG.lv - 1), true);
     }
   };
@@ -2816,7 +3276,7 @@ function alias(ids) {
       <div class="row"><button class="primary" id="alGo">Show the definition</button></div><div id="fb"></div></section>`;
     $("#alGo").onclick = () => {
       $("#alGo").remove();
-      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div></div>
+      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div>${exLine(it.w)}</div>
         <p class="hint">Was your explanation close?</p><div class="opts two"><button class="opt" data-v="1">👍 Close</button><button class="opt" data-v="0">🔁 Not yet</button></div>`;
       document.querySelectorAll("#fb .opt").forEach(b => b.onclick = () => {
         const ok = b.dataset.v === "1"; mark(it, ok); if (ok) { close++; addPts(1, it.topic, "alias"); } else tpMark(it.topic, false);
@@ -3121,13 +3581,13 @@ function tfGame(ids) {
       if ($("#fb").innerHTML) return; const ok = (b.dataset.v === "1") === it.t;
       b.classList.add(ok ? "right" : "wrong"); mark(it, ok); if (ok) { score++; addPts(1, it.topic, "tf"); } else tpMark(it.topic, false);
       const ow = it.ow.replace(/^to /, "");
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}</div>
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}${exLine(it.w)}</div>
         ${true ? `<div class="tf-bonus"><div class="lbl">⭐ Extra point</div><div>Which word means “${esc(it.show)}”?</div>
         <div class="typed"><input id="bw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ow.split(" ").map(x => x[0] + "…").join(" "))}"><button class="ghost" id="bgo">Check</button></div><div id="bfb"></div></div>` : ""}
         <div class="row"><button class="primary" id="nx">Next →</button></div>`;
       const bcheck = () => { if ($("#bfb").innerHTML) return; const good = isRight($("#bw").value, [it.ow, ow]);
         if (good) { addPts(1, it.topic, "tf"); }
-        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b></div>`; };
+        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b>${it.ow === it.w ? "" : exLine(it.ow)}</div>`; };
       if ($("#bgo")) $("#bgo").onclick = bcheck; if ($("#bw")) $("#bw").onkeydown = e => { if (e.key === "Enter") { if ($("#bfb").innerHTML) $("#nx").click(); else bcheck(); } };
       $("#nx").onclick = () => { if (alive) { i++; draw(); } };
     });
@@ -3150,7 +3610,7 @@ function guess(ids) {
     const check = () => {
       if ($("#fb").innerHTML) return; const ok = isRight(inp.value, [w, target]);
       if (ok) { score++; addPts(1, "wd", "guess"); } else tpMark("wd", false);
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b></div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b>${exLine(w)}</div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
       $("#nx").onclick = () => { i++; draw(); };
     };
     $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") { if ($("#nx")) $("#nx").click(); else check(); } };
@@ -3159,7 +3619,7 @@ function guess(ids) {
 }
 
 /* ---------- BOARD GAME "By 26 I have …" ---------- */
-/* What we hoped to hear: grammar from the topic and the question, plus words worth using */
+/* What we hoped to hear: grammar from the topic and the question, plus words you can use */
 function boardExpect(c) {
   const q = c.q, g = [];
   if (/^have you ever|you've ever|have you been/i.test(q)) g.push("Have you ever …? → Yes, I have / No, I haven't. Then the details in the Past Simple: It was … I went …");
@@ -3169,14 +3629,14 @@ function boardExpect(c) {
   if (/planning|going to|next year|this winter/i.test(q)) g.push("Plans: I'm going to … · I'm planning to … · I've decided to …");
   (BOARD_EXPECT[c.key || c.topic] || []).forEach(x => { if (!g.includes(x)) g.push(x); });
   if (c.listen) g.unshift(c.listen);
-  const words = c.help ? c.help.split(" · ").slice(0, 6) : ["because", "for example", "to be honest"];
+  const words = SPEAK_WORDS[c.q] || (c.help ? c.help.split(" · ").slice(0, 6) : wordsYouCanUse(c.q));
   return { g, words };
 }
 function expectCard(c) {
   const E = boardExpect(c);
   return `<div class="expect"><div class="lbl">What we hoped to hear</div>
     ${E.g.map(x => `<p>🧩 ${esc(x)}</p>`).join("")}${c.model ? `<p>💬 <i>For example:</i> ${esc(c.model)}</p>` : ""}
-    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words worth using</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words you can use</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
     <p class="hint">Did you use some of these? If not, try the answer once more with them.</p></div>`;
 }
 function boardPool() {
@@ -3215,29 +3675,6 @@ function board(ids) {
   draw();
 }
 
-/* ---------- BINGO ---------- */
-function bingo() {
-  const cells = shuffle(BINGO).slice(0, 9); const hit = new Set(); let lines = 0;
-  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  const draw = () => {
-    app().innerHTML = header("🎯 Bingo", BACK) + `<section class="card"><p class="hint">Tap a square, write a sentence about your life with that phrase, and the square is yours. Get three in a row!</p>
-    <div class="bingo">${cells.map((c, k) => `<button class="bcell2 ${hit.has(k) ? "hit" : ""}" data-k="${k}">${esc(c)}</button>`).join("")}</div><div id="bw"></div></section>`;
-    document.querySelectorAll(".bcell2").forEach(b => b.onclick = () => {
-      const k = +b.dataset.k; if (hit.has(k)) return;
-      $("#bw").innerHTML = `<div class="lbl">Your sentence with “${esc(cells[k])}”</div><textarea id="bs" rows="2"></textarea><div class="row"><button class="primary" id="bok">Done ✓</button></div>`;
-      $("#bs").focus();
-      $("#bok").onclick = () => {
-        const v = $("#bs").value.trim(); const key = cells[k].toLowerCase().replace(/[…?.]/g, " ").split(/\s+/).filter(x => x.length > 2);
-        if (v.split(/\s+/).length < 4) return toast("Write a full sentence, please.");
-        if (key.length && !key.some(x => v.toLowerCase().includes(x.replace(/['’]/g, "'")))) return toast("Use the phrase in your sentence.");
-        hit.add(k); addPts(1, "tm", "bingo");
-        const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
-        if (nl > lines) { addPts(3 * (nl - lines), null, "bingo"); lines = nl; draw(); $("#bw").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; } else draw();
-      };
-    });
-  };
-  draw();
-}
 /* =====================================================================
    MODULES built for Julia (offered to Kate for the base):
    New Year shopping, New Year buffet, The flats (doors), The café (two roles),
@@ -3956,4 +4393,91 @@ function wordsearch(ids) {
   draw();
 }
 
+</script>
+<script>
+const EX = {"kind": "My neighbour is very kind to me.", "poor": "The family is poor and has very little money.", "a wedding": "My friend's wedding is in June.", "discounts": "I like discounts in clothes shops.", "a sound": "I hear a strange sound at night.", "noise": "There is a lot of noise in the street.", "noisy": "My neighbours are very noisy.", "own": "I have my own room.", "neighbours": "My neighbours are friendly people.", "to suit": "Red suits you very well.", "retired people": "Retired people often walk in the park.", "news": "I have good news today.", "to mean": "What does this word mean?", "What do you mean?": "Sorry, what do you mean?", "a meaning": "I don't know the meaning of this word.", "to make somebody do something": "Sad films make me cry.", "thin walls": "We have thin walls, so I hear everything.", "on my way to work": "I drink coffee on my way to work.", "to listen to a podcast": "I listen to a podcast in the car.", "old": "My phone is old, but it works.", "big": "Our flat is big enough for two.", "hot": "It is very hot in July.", "good": "The soup is good today.", "difficult": "This task is difficult for me.", "expensive": "This dress is too expensive.", "go on": "We go on holiday in summer.", "get": "People often get married in summer.", "go": "I go shopping on Saturdays.", "a nurse": "A nurse works in a hospital.", "a waiter": "The waiter brings the menu.", "a bus driver": "The bus driver stops near my house.", "a teacher": "My teacher is very patient.", "a police officer": "The police officer helps people.", "a doctor": "The doctor works until six.", "a manager": "Our manager is very busy.", "an artist": "The artist paints pictures of the sea.", "a photographer": "The photographer takes photos at weddings.", "a lecturer": "The lecturer speaks to many students.", "retired": "My mother is retired now.", "a colleague": "My colleague sits next to me.", "a uniform": "Nurses wear a uniform at work.", "a customer": "The customer wants to pay.", "a menu": "Can I see the menu, please?", "the bill": "Can we have the bill, please?", "a side dish": "I'd like a salad as a side dish.", "a dessert": "Cake is my favourite dessert.", "chips": "I'd like fish and chips.", "prawns": "This pizza has prawns on it.", "spicy": "I don't like spicy food.", "tasty": "The soup is very tasty.", "polite": "He is polite and always says thank you.", "the total price": "The total price is twelve euros.", "change": "Here is your change.", "a coffee shop": "We meet at a coffee shop.", "breakfast": "I have breakfast at eight.", "to bake": "I bake a cake on Sundays.", "to fry": "I fry eggs for breakfast.", "happy": "I am happy when I see my cat.", "bored": "I am bored at home today.", "boring": "This film is very boring.", "worried": "She is worried about her son.", "tired": "I am tired after work.", "nervous": "I am nervous before the lesson.", "lazy": "My cat is lazy and sleeps all day.", "shy": "He is shy with new people.", "calm": "The sea is calm today.", "curious": "Children are very curious.", "busy": "I am busy on Monday.", "hungry": "I am hungry, let's eat.", "angry": "He is angry with his brother.", "thirsty": "I am thirsty, I want some water.", "responsible": "A nurse has a responsible job.", "stressed": "I am stressed before an exam.", "energetic": "She is very energetic in the morning.", "a wardrobe": "My clothes are in the wardrobe.", "a cupboard": "The cups are in the cupboard.", "a bookcase": "My books are in the bookcase.", "a sofa": "The cat sleeps on the sofa.", "a lamp": "There is a lamp on my table.", "a bedroom": "There is a big bed in the bedroom.", "a living room": "We watch TV in the living room.", "a mug": "I drink tea from a big mug.", "a plastic bag": "I need a plastic bag, please.", "light": "The room is very light in the morning.", "dirty": "My shoes are dirty.", "heavy": "This bag is very heavy.", "broken": "My laptop is broken.", "comfortable": "This chair is very comfortable.", "clothes": "I buy clothes at the shopping centre.", "decorations": "We put decorations on the New Year tree.", "usually": "I usually get up at seven.", "early": "I go to work early.", "until": "I work until nine p.m.", "a.m.": "I start work at 9 a.m.", "p.m.": "I finish work at 6 p.m.", "a day off": "Sunday is my day off.", "to wake up": "I wake up at seven o'clock.", "lunch": "I have lunch at one o'clock.", "dinner": "We have dinner at eight.", "once a week": "I go to the pool once a week.", "twice a week": "I have English twice a week.", "a vacation": "We are on vacation in August.", "outside": "The children play outside.", "to spend time": "I like to spend time with my family.", "to go for a walk": "Let's go for a walk in the park.", "quiet": "My street is very quiet.", "to take a shower": "I take a shower in the morning.", "last": "I saw him last week.", "to wear": "I wear jeans at the weekend.", "to get a bonus": "He wants to get a bonus this month.", "to become": "She wants to become a doctor.", "nice": "It is a nice day today.", "a reason": "Tell me the reason, please.", "mushrooms": "I like soup with mushrooms.", "I have a lot of things to do": "I have a lot of things to do today.", "a treadmill": "I walk on a treadmill at the gym.", "wishes": "Best wishes for the New Year!", "a whole chicken": "We cook a whole chicken on Sunday.", "a bookshelf": "There are many books on the bookshelf.", "clean": "The kitchen is very clean.", "strange": "I hear a strange noise.", "to try": "I want to try this dessert.", "snowy": "It is a snowy day.", "in winter": "It is cold in winter.", "to count": "Can you count to twenty?", "to add": "Add some salt to the soup.", "to remove": "Remove the old photos from the wall.", "It takes 5 minutes.": "It takes five minutes to walk there.", "to spend time outside": "We spend time outside in summer.", "to repeat": "Can you repeat the word, please?", "to be connected with": "My job is connected with people.", "What do you do?": "What do you do? I'm a manager.", "a driver": "My father is a bus driver.", "a waitress": "The waitress is very polite.", "a retired person": "A retired person has a lot of free time.", "cloudy": "It is cloudy today.", "a pond": "There are ducks on the pond.", "an area": "I live in a quiet area.", "a cousin": "My cousin lives in Lithuania.", "to be energetic": "I am energetic after a good sleep.", "to be motivated": "I am motivated to learn English.", "after": "I drink tea after lunch.", "on the screen": "Look at the picture on the screen.", "the weather": "The weather is nice today.", "enough": "I don't have enough time.", "to be thirsty": "I am thirsty, can I have some water?", "a shopping list": "Bread is on my shopping list.", "near and far": "The shop is near, but work is far.", "a homemade dish": "My favourite homemade dish is soup.", "an expression": "This is a useful expression.", "a poppy seed cake": "My mother makes a poppy seed cake.", "I have a problem.": "I have a problem with my phone.", "to be a fan of": "My husband is a fan of football.", "to order": "I'd like to order a latte.", "to get": "I get a lot of messages.", "Could you repeat the order, please?": "Could you repeat the order, please?", "hard": "English grammar is sometimes hard.", "Anything else?": "Anything else? No, thank you.", "Here's your change.": "Here's your change, two euros.", "Next, please.": "Next, please! What would you like?", "to be ready": "Dinner is ready.", "to belong": "These keys belong to my husband.", "an elder brother": "My elder brother is a doctor.", "Sorry to bother you.": "Sorry to bother you, where is the metro?", "out loud": "Read the sentence out loud.", "to change": "I want to change my job.", "to build": "They build new houses near us.", "a task": "This task is very easy.", "What else?": "Coffee and a cake. What else?", "to call": "I call my mother every evening.", "to be bored": "I am bored without my friends.", "a traffic light": "Stop at the traffic light.", "someone": "Someone is at the door.", "something": "I want something sweet.", "a kitten": "My kitten likes to play.", "to be stressed": "She is stressed because of work.", "advice": "Can you give me some advice?", "a berry": "A strawberry is a berry."};
+const PR_EX = {"who": "Who are you?", "whose": "Whose car is it?", "brother": "My brother lives in Moscow.", "aren't": "They aren't at home.", "us": "Please help us.", "goes": "She goes to work by metro.", "anime": "My cousin watches anime.", "husband": "My husband likes football.", "trousers": "These trousers are too long.", "metro": "I take the metro every day.", "walk": "Let's go for a walk.", "because": "I like it because it's quiet.", "three": "I have three keys.", "pomelo": "A pomelo is a big fruit.", "what": "What is your name?", "tea": "Would you like some tea?", "clothes": "I like your clothes.", "why": "Why are you sad?", "temperature": "The temperature is high today.", "responsible": "He is a responsible person.", "quiet": "My street is very quiet.", "parents": "My parents live far from me.", "latte": "Can I have a latte, please?", "dialogue": "Read the dialogue, please.", "comfortable": "This sofa is comfortable.", "cafe": "We meet at a café.", "autumn": "Autumn is warm here.", "nurse": "The nurse is very kind.", "keyboard": "I need a new keyboard.", "scarf": "This scarf suits you.", "pineapple": "I like pineapple juice.", "cucumber": "I put cucumber in my salad.", "hotel": "Our hotel is near the sea.", "shower": "I take a shower every morning.", "money": "I don't have much money.", "many": "How many cats do you have?", "polite": "He is always polite.", "would": "I would like a coffee.", "anything else": "Anything else? No, thanks.", "Coke": "Can I have a Coke, please?", "lemon": "I like tea with lemon.", "grilled": "I'd like grilled fish.", "women": "These women work here.", "mean": "What do you mean?", "hour": "The lesson is one hour.", "Lithuania": "My cousin is from Lithuania.", "Türkiye": "We go on holiday to Türkiye.", "Tuesday": "I have English on Tuesday.", "Thursday": "See you on Thursday.", "area": "This area is very quiet.", "cousin": "My cousin is a student.", "bank": "I work in a bank.", "bag": "My bag is heavy.", "fan": "I am a fan of this series.", "weather": "The weather is bad today.", "circle": "Draw a circle here.", "hat": "He wears a black hat.", "jacket": "I like your new jacket.", "Monday": "Monday is a busy day.", "spicy": "This soup is very spicy.", "expression": "It's a useful expression.", "woman": "This woman is my teacher.", "large": "A large coffee, please.", "take": "Take your umbrella.", "cocoa": "I drink cocoa in winter.", "theatre": "We go to the theatre.", "photographer": "The photographer is very good.", "headphones": "I listen with headphones.", "notebook": "I write new words in my notebook.", "person": "She is a nice person.", "keys": "Where are my keys?", "son": "Their son is five.", "order": "Can I order, please?", "house": "Their house is big.", "daughter": "Our daughter likes drawing.", "police officer": "The police officer is on the street.", "potatoes": "I like fried potatoes.", "colleague": "My colleague is very funny.", "all": "We are all here.", "lecture": "The lecture is very long.", "technology": "I like new technology.", "July": "My birthday is in July.", "fifteen": "I am fifteen minutes late.", "thirty": "The bus comes in thirty minutes.", "fact": "It's an interesting fact.", "now": "I am busy now.", "ticket": "I need a ticket to the centre.", "euro": "It costs two euros.", "object": "Find the object in the picture.", "at": "Look at this photo.", "match": "Match the words and pictures.", "phrase": "Repeat the phrase, please.", "fit": "These jeans fit me.", "almost": "I am almost ready.", "sentence": "Read the first sentence.", "heart": "My heart beats fast.", "correct": "Is this answer correct?", "change": "Keep the change.", "description": "Give me a description of your flat.", "build": "They build a new school.", "task": "This task is easy.", "gap": "Fill the gap with one word.", "call": "Please call me later.", "lazy": "I feel lazy on Sunday.", "tired": "I am very tired today.", "how": "How are you?", "nervous": "She is nervous before the test.", "lecturer": "The lecturer is very clever.", "interested": "I am interested in music.", "kind": "Our neighbours are kind.", "here": "Come here, please.", "or": "Tea or coffee?", "busy": "I am busy today.", "great": "That's a great idea!", "stressed": "Don't be so stressed.", "advice": "Thank you for your advice.", "morning": "Good morning!", "name": "What's your name?"};
+/* ---------- EXAMPLES with the word (after the answer and on "Your words" cards) ---------- */
+const EX_FORMS = { make: "made", take: "took|taken", break: "broke|broken", get: "got", fall: "fell|fallen", run: "ran", keep: "kept", find: "found", leave: "left", lose: "lost", build: "built", catch: "caught", go: "went|gone|goes", pay: "paid", buy: "bought", wear: "wore", eat: "ate", choose: "chose", grow: "grew", hang: "hung", fly: "flew|flies" };
+function exMark(w, s) {
+  const skip = ["to", "a", "an", "the", "sb", "sth", "do", "be", "of", "your", "my"], all = String(w).replace(/\([^)]*\)/g, "").toLowerCase().split(/[^a-z'-]+/).filter(Boolean);
+  let ks = all.filter(x => !skip.includes(x)); if (!ks.length) ks = all;
+  if (!ks.length) return esc(s);
+  const alt = ks.flatMap(k => [k.length > 4 ? k.slice(0, -1) + "[a-z]*" : k + "(?:s|es|ed|ing)?"].concat(EX_FORMS[k] ? EX_FORMS[k].split("|") : []));
+  return esc(s).replace(new RegExp("(?<![a-z])(" + alt.join("|") + ")(?![a-z])", "gi"), "<b>$1</b>");
+}
+const exLine = w => EX[w] ? `<div class="ex-l">📝 ${exMark(w, EX[w])}</div>` : "";
+const prEx = w => PR_EX[w] ? `<p class="pr-ex">📝 ${exMark(w, PR_EX[w])} <button class="link" aria-label="Listen to the example" data-exsay="${esc(PR_EX[w]).replace(/"/g, "&quot;")}">🔊</button></p>` : "";
+document.addEventListener("click", e => { const b = e.target.closest("[data-exsay]"); if (b) say(b.dataset.exsay, 0.85); });
+/* ---------- BLITZ: look through the answers at the end ---------- */
+const BLOG = [];
+function blitzReview() {
+  const card = document.querySelector("#app section.card"); if (!card || !BLOG.length) return;
+  const put = (q, a) => { const s = "<b>" + esc(a) + "</b>"; return /_{2,}/.test(q) ? esc(q).replace(/_{2,}/, s) : esc(q) + " " + s; };
+  const bad = BLOG.filter(x => !x.ok), good = BLOG.filter(x => x.ok);
+  const box = document.createElement("div"); box.className = "brev";
+  box.innerHTML = (bad.length ? `<div class="lbl">✗ Mistakes: ${bad.length}</div>` + bad.map(x => `<div class="br-r br-bad">${put(x.q, x.right)}<div>Your answer: <s>${esc(x.a)}</s> · Right: <b>${esc(x.right)}</b></div></div>`).join("") : `<p>No mistakes! 🎉</p>`)
+    + (good.length ? `<div class="lbl">✔ Right: ${good.length}</div>` + good.map(x => `<div class="br-r br-ok">${put(x.q, x.a)}</div>`).join("") : "");
+  card.insertBefore(box, card.querySelector(".row"));
+}
+const ASKQ = {"beq": [["Yes, I am. I'm a student.", "Are you a student?"], ["No, she isn't. She's a nurse.", "Is she a teacher?;Is she a doctor?"], ["Yes, he is. He's at home now.", "Is he at home?"], ["Yes, they are. They're very kind.", "Are they kind?"], ["No, it isn't. It's cheap.", "Is it expensive?"], ["Yes, we are. We're ready.", "Are you ready?"], ["No, I'm not. I'm not hungry.", "Are you hungry?"], ["Yes, she is. She's tired today.", "Is she tired?;Is she tired today?"], ["Yes, it is. The café is open.", "Is the café open?"], ["No, he isn't. He's my brother, not my husband.", "Is he your husband?"]], "qw": [["I live **in Lithuania**.", "Where do you live?"], ["My name is **Anna**.", "What is your name?;What's your name?"], ["I'm **thirty**.", "How old are you?"], ["The coffee is **three euros**.", "How much is the coffee?"], ["I'm sad **because my cat is ill**.", "Why are you sad?"], ["It's **Tom's** bag.", "Whose bag is it?;Whose is the bag?"], ["She is **my mother**.", "Who is she?"], ["My birthday is **in July**.", "When is your birthday?"], ["I have **two** cats.", "How many cats do you have?"], ["The keys are **on the table**.", "Where are the keys?"]], "dodoes": [["Yes, she does. She works in a bank.", "Does she work in a bank?"], ["No, I don't. I don't like prawns.", "Do you like prawns?"], ["Yes, he does. He watches films every evening.", "Does he watch films every evening?"], ["Yes, they do. They live near us.", "Do they live near you?"], ["No, he doesn't. He doesn't drink coffee.", "Does he drink coffee?"], ["Yes, I do. I cook on Sundays.", "Do you cook on Sundays?"], ["She starts work **at nine**.", "What time does she start work?;When does she start work?"], ["He works **in a café**.", "Where does he work?"], ["I have lunch **at one o'clock**.", "What time do you have lunch?;When do you have lunch?"], ["We go shopping **on Saturdays**.", "When do you go shopping?"]]};
+/* ---------- ASK THE QUESTION: see the answer, type the question ---------- */
+const askNorm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\bwhat's\b/g, "what is").replace(/\bwhere's\b/g, "where is").replace(/\bwho's\b/g, "who is").replace(/\bhow's\b/g, "how is").replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+function askHint(input, q) {
+  const a = askNorm(input).split(" "), r = askNorm(q).split(" "), has = w => a.includes(w), aux = ["do", "does", "did", "am", "is", "are", "was", "were", "can", "could", "have", "has", "will", "would", "might", "may"];
+  const need = r.find(w => aux.includes(w));
+  const wh = ["what", "where", "when", "why", "who", "whose", "how"];
+  if (wh.includes(r[0]) && a[0] !== r[0]) return "Check the question word at the start. What is the bold part about: a place, a time, a reason, a person, a thing?";
+  if (r[0] === "how" && ["much", "many", "old", "often", "long"].includes(r[1]) && a[1] !== r[1]) return "How …? Choose: how much, how many, how old, how often, how long.";
+  if (need && !has(need)) {
+    if ((need === "do" && has("does")) || (need === "does" && has("do"))) return "do or does? Look at the person: he / she / it → does.";
+    if ((need === "is" && has("are")) || (need === "are" && has("is")) || (need === "am" && (has("is") || has("are")))) return "am, is or are? Look at the person.";
+    if ((need === "have" && has("has")) || (need === "has" && has("have"))) return "have or has? he / she / it → has.";
+    if (["do", "does", "did"].includes(need) && (has("is") || has("are") || has("am"))) return "This question has an action verb: use do / does / did, not am / is / are.";
+    return "One helping word is missing or different. Which tense is the answer in?";
+  }
+  if (need && a.indexOf(need) !== r.indexOf(need)) return "Check the word order: (question word) + helping verb + who + verb?";
+  if (has("i") && r.includes("you")) return "You are asking another person: I → you, my → your.";
+  if (has("my") && r.includes("your")) return "You are asking another person: my → your.";
+  if (has("does") && a.some(w => w.length > 3 && /s$/.test(w) && !r.includes(w))) return "After does the verb has no -s.";
+  return "Almost. Check every word of the question against the answer.";
+}
+function askGame(ids) {
+  const all = ids.filter(id => ASKQ[id]).flatMap(id => ASKQ[id].map(x => ({ id, a: x[0], q: x[1].split(";") })));
+  if (!all.length) return toast("No questions here yet.");
+  const pool = shuffle(all).slice(0, 10), done = []; let i = 0, score = 0;
+  const show = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b class=\"askb\">$1</b>");
+  const draw = () => {
+    if (i >= pool.length) {
+      if (score >= 14) addPts(3, null, "ask");
+      return endScreen("Ask the question", `<h2>${done.filter(d => d.st !== "bad").length} / ${pool.length} questions</h2><p>${score >= 14 ? "+3 bonus!" : "Get 14 points or more for a bonus."}</p><div class="brev">${done.map(d => `<div class="br-r ${d.st === "ok" ? "br-ok" : d.st === "mid" ? "br-mid" : "br-bad"}">${show(d.it.a)}<div>→ <b>${esc(d.it.q[0])}</b></div>${d.st === "mid" ? `<div>First try: <s>${esc(d.first)}</s></div>` : ""}</div>`).join("")}</div>`, "ask", ids);
+    }
+    const it = pool[i]; let tries = 0, first = "", over = false;
+    const part = /\*\*/.test(it.a);
+    app().innerHTML = header("❓ Ask the question", BACK) + `<section class="card"><div class="lbl">${i + 1} of ${pool.length} · ${T(it.id).icon} ${esc(T(it.id).name)}</div>
+      <p class="hint">${part ? "Ask about the bold part." : "Ask the question for this answer."}</p><div class="q">${show(it.a)}</div>
+      <div class="typed"><input id="ans" autocomplete="off" spellcheck="false" placeholder="Write the question"><button class="primary" id="go">Check</button></div><div id="fb"></div></section>`;
+    const inp = $("#ans"); inp.focus();
+    const end = st => { over = true; done.push({ it, st, first }); $("#fb").innerHTML += `<div class="row center"><button class="primary" id="nx">Next →</button></div>`; $("#nx").onclick = () => { i++; draw(); }; };
+    const check = () => {
+      if (over) return; const v = inp.value.trim(); if (!v) return;
+      const ok = it.q.some(q => askNorm(q) === askNorm(v));
+      tries++; if (tries === 1) first = v;
+      mark({ q: it.a, topic: it.id }, ok);
+      if (ok) {
+        const p = tries === 1 ? 2 : 1; score += p; addPts(p, it.id, "ask");
+        const tip = !/\?$/.test(v) ? " Don't forget the question mark ?" : v[0] !== v[0].toUpperCase() ? " Start with a capital letter." : "";
+        $("#fb").innerHTML = `<div class="good">✓ Yes! +${p}${tip}</div>`; end(tries === 1 ? "ok" : "mid");
+      } else if (tries >= 4) { $("#fb").innerHTML = `<div class="bad">The question is: <b>${esc(it.q[0])}</b></div>`; end("bad"); }
+      else $("#fb").innerHTML = `<div class="bad">${esc(askHint(v, it.q[0]))}</div>`;
+    };
+    $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+  };
+  draw();
+}
+GAMES.push({ id: "ask", name: "Ask the question", icon: "❓", desc: "You see the answer. Write the question." });
+Object.keys(ASKQ).forEach(id => { if (!T(id)) return; [TOPIC_GAMES, typeof TG_ALL !== "undefined" ? TG_ALL : null].forEach(m => { if (m) m[id] = ["ask"].concat((m[id] || []).filter(g => g !== "ask")); }); });
+if (typeof applyOff === "function") applyOff();
+const expectCard0 = expectCard;
+expectCard = c => { const m = SPEAK_MODELS[c.q]; return expectCard0(c).replace(/<\/div>\s*$/, m ? `<details class="model"><summary>💡 One possible answer</summary><p>${marked(m, SPEAK_WORDS[c.q] || [])}</p></details></div>` : "</div>"); };
 </script></body></html>

@@ -239,9 +239,6 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .bcell.here{box-shadow:0 0 0 3px var(--gold)}
 .token{position:absolute;top:-10px;right:-4px;font-style:normal;font-size:1.3rem}
 .dice{font-size:2.6rem;line-height:1}
-.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.bcell2{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:80px;padding:8px;font-weight:600;font-size:.92rem}
-.bcell2.hit{background:#FFF2CC;border-color:var(--gold)}
 /* home like Tolik's: two big choices */
 .center-t{text-align:center;margin-top:26px}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -638,8 +635,6 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 @media (max-width:480px){.bar .fbk{padding:4px 7px;font-size:.95rem;margin-right:4px}}
 .pv-hop{animation:pvHop 2.4s ease-in-out infinite}
 @keyframes pvHop{0%{transform:translate(0,0)}25%{transform:translate(18px,-8px)}50%{transform:translate(36px,0)}75%{transform:translate(54px,-8px)}100%{transform:translate(72px,0)}}
-.bingo-check{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.6)}
-.bingo.free{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .wchips span.wchip{cursor:default}
 .expect{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(160,140,220,.35);backdrop-filter:blur(8px)}
 .expect p{margin:6px 0;line-height:1.45}
@@ -753,6 +748,10 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .s8juice{animation-name:s8juice}
 @keyframes s8juice{0%,26%{opacity:1}40%,100%{opacity:.15}}
 
+.predone a.save,.predone a.save-a{display:none}[hidden]{display:none!important}mark{background:#E9F9A8;border-radius:5px;padding:0 3px}.model{line-height:1.6;text-align:left}
+.gm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:8px 0 18px}.gm-r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.6);color:#161620;font:inherit;text-align:left;opacity:.6}.gm-r.on{opacity:1}.gm-r i{flex:none;position:relative;width:40px;height:24px;border-radius:12px;background:#C9C9D6}.gm-r i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.gm-r.on i{background:#6952EB}.gm-r.on i::after{transform:translateX(16px)}
+.ex-l{margin-top:6px;font-weight:400;font-size:.95rem;color:#4A4A5E}.clock-list .ex-l{margin:2px 0 6px}.pr-ex{margin:8px auto;max-width:420px;line-height:1.5;color:#2c2c3a}
+.brev{max-height:46vh;overflow-y:auto;text-align:left;margin:10px 0}.br-r{padding:7px 10px;margin:6px 0;border-radius:10px;border-left:4px solid;line-height:1.45}.br-bad{background:#FFEDEE;border-color:#D9485F}.br-ok{background:#ECF8EC;border-color:#3E9B55}.br-mid{background:#FFF7DC;border-color:#D9A514}.askb{background:#E9F9A8;border-radius:5px;padding:0 4px}
 </style></head><body><div id="app"></div>
 <script>
 /* =====================================================================
@@ -1576,12 +1575,7 @@ const BOARD = [
   ["⭐","Dreams","Have you done everything you wanted to do by now?"]
 ];
 
-/* Bingo (Lessons 22–23): use the phrase in a sentence, then tick it */
-const BINGO = [
-  "Have you … yet?","I've already …","I've just …","I still haven't …","I haven't … yet","Well, you could try …",
-  "How about …?","I'm not really into …","That sounds great","peace and quiet","historic sites","local cuisine",
-  "go on a cruise","beautiful surroundings","to be honest","Have you ever …?"
-];
+
 
 /* Extra mistakes from the lesson notes (L12–L23) — added to the Tower */
 const MISTAKES_2 = [
@@ -2654,7 +2648,7 @@ function home() {
     <div class="days">${days}</div>
     <p class="hint">${wp >= WEEK_GOAL ? "Goal reached this week. Brilliant! Show your report at the lesson." : "Play a little before the lesson. 30 points a week is the goal."}</p>
   </section>
-  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовала своего учителя новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="../otzyv/#trainer" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
+  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовала своего учителя новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="https://kate-english.github.io/game-zone/otzyv/#trainer" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
   <section class="card last-card"><div class="last-h"><span class="ic">📒</span><div><div class="lbl">Main file · last two lessons</div><b>${LAST.short}: ${LAST.pairs.length} new words</b></div></div>
     <div class="row center"><button class="ghost" onclick="lastGo('voc')">💬 Words</button><button class="ghost" onclick="lastGo('spk')">🗣️ Speak</button><button class="ghost" onclick="go('sounds')">🔊 Say it</button></div></section>
   <h2 class="sec center-t">What do you want to do?</h2>
@@ -2682,7 +2676,8 @@ const GEN = { id: "gen", icon: "📝", name: "Everyday English", from: "All less
 const TI = id => id === "gen" ? GEN : T(id);
 let HUB = null;
 const HUBI = { mix: { icon: "🌈", name: "Mix of all", sub: "All topics together" }, random: { icon: "🎲", name: "Random topic", sub: "A new surprise every time" } };
-function kindIds(kind) {
+function kindIds(kind) { const all = kindIdsAll(kind); if (kind !== "gram" && kind !== "voc") return all; return all.filter(id => (TOPIC_GAMES[id] || []).length); }
+function kindIdsAll(kind) {
   if (kind === "spk") return TOPICS.filter(t => (t.speak || []).length).map(t => t.id);
   if (kind === "mis") { const n = {}; MIST.forEach(m => n[m.t] = (n[m.t] || 0) + 1); return Object.keys(n).sort((a, b) => n[b] - n[a]); }
   return KINDS[kind].ids;
@@ -2700,7 +2695,7 @@ function hubPick(kind) {
 function lastGo(kind) { const p = hubPick(kind); p.topic = ["ll"]; p.game = kind === "spk" ? "spin" : "any"; save(); go("topics", kind); }
 const ONLY_TOPIC = { compl: "cp" };   // games that belong to one topic only
 function hubGames(kind, topic) {
-  if (KINDS[kind].games) return KINDS[kind].games.slice();
+  if (KINDS[kind].games) return KINDS[kind].games.filter(g => !isOff(g));
   const ids = Array.isArray(topic) ? topic : HUBI[topic] ? kindIds(kind) : [topic];
   const out = [];
   ids.forEach(id => (TOPIC_GAMES[id] || []).forEach(g => { if (!out.includes(g)) out.push(g); }));
@@ -2710,6 +2705,8 @@ function topicsList(kind) {
   VIA = null; ADAPT = false; LASTGAME = null; HUB = null; KIND = kind || KIND;
   const p = hubPick(KIND), sel = selOf(p), one = sel && sel.length === 1;
   const t = !sel ? HUBI[p.topic] : one ? TI(sel[0]) : { icon: "🧩", name: sel.length + " topics", from: sel.map(id => TI(id).name).join(" · ") };
+  if (Array.isArray(p.topic) && !hubGames(KIND, p.topic).length) { p.topic = "mix"; return topicsList(KIND); }
+  if (p.game !== "any" && isOff(p.game)) p.game = "any";
   const games = hubGames(KIND, p.topic), single = games.length === 1;
   const g = single ? G(games[0]) : p.game === "any" ? { icon: "✨", name: "Any game" } : G(p.game);
   const kids = kindIds(KIND);
@@ -2725,7 +2722,7 @@ function topicsList(kind) {
       <p class="hint">Real sentences from our lessons. Type the correct version: every fix adds a block to your tower. New ones come first.</p></section>`;
   else if (one && TI(sel[0]).rule) side = `<section class="card hubrule"><div class="lbl">📌 The rule in short · ${esc(t.from)}</div><div class="rule">${TI(sel[0]).rule}</div></section>
     ${mine && KIND !== "spk" ? `<button class="ghost hubmis" onclick="hubMine('${sel[0]}')">🧱 My mistakes on this topic <small>${mine}</small></button>` : ""}`;
-  else if (KIND === "spk") side = `<section class="card hubstats"><div class="lbl">How it works</div><p class="hint">Say your answers out loud. Spin & speak uses the questions of the topics you choose. Talk it through, the board game and bingo mix all our topics.</p></section>`;
+  else if (KIND === "spk") side = `<section class="card hubstats"><div class="lbl">How it works</div><p class="hint">Say your answers out loud. Spin & speak uses the questions of the topics you choose. Talk it through, the board game mix all our topics.</p></section>`;
   else side = `<section class="card hubstats"><div class="lbl">Your progress in ${secName}</div>
       <div class="hs-row"><div><b>${learnt}</b><small>answers you know</small></div><div><b>${again}</b><small>to practise again</small></div><div><b>${played}/${kids.length}</b><small>topics played</small></div></div>
       <p class="hint">${p.topic === "mix" ? "Mix of all gives you more of what you got wrong and of the topics you haven't played yet." : p.topic === "random" ? "Random topic picks one topic for you each time." : "Tip: tick the topics of your next lesson."}</p></section>`;
@@ -2827,7 +2824,7 @@ function preview(id) {
 }
 function gamesList() {
   VIA = null; HUB = null;
-  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && (topicsOf(id).length || SPEAK.includes(id)));
+  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && !isOff(id) && (topicsOf(id).length || SPEAK.includes(id)));
   app().innerHTML = header("🎮 Activities") + `<p class="hint">Choose an activity and play. It picks the questions for you: a mix at first, then more of what you got wrong and of the topics you haven't played yet.</p>
   <div class="acts">${ids.map(id => `<button class="act" onclick="go('game','${id}')">${preview(id)}<span class="act-t"><b>${G(id).icon} ${G(id).name}</b><small>${G(id).desc}</small><em class="tag">${TRAINS[id] || "Grammar + Words"}</em></span></button>`).join("")}</div>`;
 }
@@ -2848,7 +2845,7 @@ function gamePageOld(gid) {
 }
 let BACKLIST = false, LASTGAME = null;
 function surprise() {
-  const t = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  const list = TOPICS.filter(x => (TOPIC_GAMES[x.id] || []).length), t = list[Math.floor(Math.random() * list.length)];
   const gs = TOPIC_GAMES[t.id];
   VIA = null;
   startGame(gs[Math.floor(Math.random() * gs.length)], [t.id]);
@@ -2865,7 +2862,7 @@ function rules(id) {
 function speakHub() {
   HUB = null;
   app().innerHTML = header("🗣️ Speaking") + `<p class="hint">Say your answers out loud. You can record a voice message and send it to Kate.</p>
-  <div class="grid">${SPEAK.map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
+  <div class="grid">${SPEAK.filter(g => !isOff(g)).map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
 }
 
 /* ---------- TOWER SETUP ---------- */
@@ -2887,9 +2884,9 @@ function startGame(gid, ids) {
   if (ADAPT && SPECIAL.includes(gid) && !BACKLIST) { const all = topicsOf(gid).map(t => t.id); if (all.length > 1) ids = [pickTopic(all)]; }
   BACKLIST = false;
   if (ids[0] === "__speak") ids = gid === "spin" ? TOPICS.map(t => t.id) : ids;
-  ({ battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
+  ({ ask: askGame, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
      skyjump: skyjump, hunt: hunt, sort: sortGame, letter: letter, door: door, build: build, judge: judge, tf: tfGame, guess: guess,
-     board: board, bingo: bingo, wordsearch: wordsearch, scene: scene, react: react, alias: alias, compl: compl })[gid](ids);
+     board: board, wordsearch: wordsearch, scene: scene, react: react, alias: alias, compl: compl })[gid](ids);
 }
 function endScreen(title, lines, gid, ids) {
   app().innerHTML = header(title, BACK) + `<section class="card center"><div class="end-ic">🎉</div>${lines}
@@ -3161,7 +3158,7 @@ function clock(ids) {
   timer = setInterval(() => { time--; const t = $("#t"); if (t) t.textContent = time; if (time <= 0) finish(false); }, 1000);
   const finish = ok => { clearInterval(timer); if (ok) addPts(3, null, "clock");
     endScreen("Beat the clock", `<h2>${ok ? "All matched with " + time + "s left!" : "Time's up!"}</h2><p>${matched} of ${pairs.length} pairs${ok ? " · +3 bonus" : ""}</p>
-      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span></div>`).join("")}</div>`, "clock", ids); };
+      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span>${exLine(x.p[0])}</div>`).join("")}</div>`, "clock", ids); };
   CLEANUP = () => clearInterval(timer);
 }
 
@@ -3188,15 +3185,791 @@ function memory(ids) {
 }
 
 /* ---------- SPIN & SPEAK ---------- */
-function wordsFor(id, n = 9) {
-  const t = T(id); if (!t) return [];
-  let c = [];
-  if (id === "iv") c = VERBS.map(v => v[1].split(" / ")[0]);
-  (t.pairs || []).forEach(p => c.push(DEFTOPICS.includes(id) || id === "tr" || id === "ru" ? p[0] : (p[0] + " " + p[1]).replace(/ …|… /g, " ").trim()));
-  if (SORTS[id]) SORTS[id].items.forEach(x => c.push(x[0]));
-  if (HUNT[id]) c = c.concat(HUNT[id].yes);
-  c = [...new Set(c)].filter(w => w.length <= 32);
-  return shuffle(c).slice(0, n);
+/* Every speaking question: words to use (taken from its answer) and one possible answer. */
+const SPEAK_WORDS = {
+"Do you have a lot of stuff from your childhood? What do you keep and why?": [
+"stuff from my childhood",
+"remind me of",
+"look through",
+"miss it"
+],
+"Is there anything you regret? How do you look back on it now?": [
+"regret",
+"gave up",
+"Looking back",
+"blame myself"
+],
+"What helps you to be kind to yourself on a bad day?": [
+"slow down",
+"judge myself",
+"talk to a friend",
+"doesn't mean"
+],
+"When do you like to revisit old memories: photos, music, places?": [
+"revisit old memories",
+"bring back",
+"scroll through",
+"makes me feel"
+],
+"How do you memorise new English words? What helps you to recall them later?": [
+"memorise",
+"recall",
+"go over",
+"disappear"
+],
+"Would you like to learn to skate? Is there an ice rink nearby?": [
+"love to learn",
+"afraid of falling",
+"ice rink",
+"give it a go"
+],
+"In your opinion, what is the best way to process difficult emotions?": [
+"process",
+"name them",
+"write it down",
+"push feelings away",
+"come back"
+],
+"How have you been lately? Tell me your news since our last lesson.": [
+"quite busy",
+"just finished",
+"met up with",
+"made a difference"
+],
+"Have you ever reconnected with someone after a long time? How did it happen?": [
+"bumped into",
+"hadn't seen each other",
+"caught up",
+"kept in touch"
+],
+"What do you often put off? What would help you to stop putting it off?": [
+"put off",
+"break it down",
+"set a deadline",
+"never as bad"
+],
+"Tell me about a conversation you had this week. What did the other person say?": [
+"had been",
+"was thinking of",
+"wanted",
+"understood",
+"asked me whether"
+],
+"What did a friend tell you recently that surprised you?": [
+"told me that",
+"had started",
+"hated",
+"wanted",
+"was",
+"asked me if"
+],
+"Remember a scene from Friends or Sex and the City. What did the characters say?": [
+"couldn't",
+"was overreacting",
+"asked whether",
+"said",
+"was"
+],
+"What did your last client ask you? What did you answer?": [
+"asked me whether",
+"change the time",
+"had",
+"answered that",
+"wanted to know",
+"would take"
+],
+"Think of a promise someone made you. What did they promise?": [
+"promised that",
+"would help",
+"would bring",
+"wouldn't be",
+"told me",
+"promised"
+],
+"What did people say about a film you watched recently?": [
+"said that",
+"was",
+"told me",
+"had cried",
+"asked me why",
+"had chosen"
+],
+"Tell me about a time you fell asleep somewhere strange.": [
+"fell asleep",
+"had got up",
+"was",
+"sat down",
+"woke up",
+"had just arrived"
+],
+"What's the best thing you've ever bought? Where did you buy it?": [
+"bought",
+"found",
+"paid",
+"thought",
+"worn",
+"chose"
+],
+"Tell me about a dream you still remember.": [
+"flew",
+"saw",
+"felt",
+"began",
+"woke up",
+"wrote"
+],
+"When did you last forget something important? What happened?": [
+"forgot",
+"left",
+"shut",
+"stood",
+"searched",
+"had"
+],
+"Tell me about a time you fought for something you believed in.": [
+"fought for",
+"thought",
+"read",
+"made",
+"brought",
+"let"
+],
+"Which places have you flown to? Which flight was the worst?": [
+"flown",
+"sat",
+"took off",
+"broke",
+"couldn't",
+"got"
+],
+"Tell me about a time you arrived somewhere and everyone had already left.": [
+"got there",
+"had already left",
+"had missed",
+"had died",
+"was washing up",
+"had gone"
+],
+"Describe a day when everything went wrong. What had happened before it started?": [
+"went wrong",
+"hadn't set",
+"had spilt",
+"had just gone",
+"had left",
+"was completely exhausted"
+],
+"The first time you travelled alone: had you ever done anything like that before?": [
+"travelled alone",
+"had never booked",
+"had only travelled",
+"turned out",
+"had learned"
+],
+"Finish the story: “By the time I got home, …”": [
+"had gone out",
+"had found",
+"was making",
+"had been waiting",
+"ended up",
+"turned out"
+],
+"Tell me about a time you realised you had forgotten something important.": [
+"realised",
+"had forgotten",
+"had wrapped",
+"put it",
+"too late",
+"had done"
+],
+"Retell a film scene. What had happened before that scene?": [
+"stands",
+"had quarrelled",
+"had said",
+"had refused",
+"had found",
+"understood"
+],
+"React and ask a follow-up question: “I've just been promoted!”": [
+"congratulations",
+"fantastic news",
+"worked so hard",
+"deserve it",
+"sounds like",
+"How about"
+],
+"React: “I tried the new sushi place. It was incredible.”": [
+"that sounds great",
+"been meaning to",
+"not really into",
+"I'd love to know",
+"let me know"
+],
+"React: “My flight got cancelled again.”": [
+"not again",
+"so annoying",
+"sorry to hear",
+"Well, you could try",
+"Is there anything"
+],
+"Tell me some real news from your week. How did people react?": [
+"some real news",
+"just signed up",
+"seemed surprised",
+"sounded like",
+"haven't been"
+],
+"Describe a photo on your phone with look / seem / look as if.": [
+"looks really happy",
+"looks grey",
+"seems cold",
+"looks as if",
+"looks like",
+"feels relaxed"
+],
+"Look at the people around you (or in a photo). How do they look? How do they seem?": [
+"looks tired",
+"seems busy",
+"looks as if",
+"seem to be",
+"look relaxed",
+"looks delicious"
+],
+"Tell me about a place that sounds like a dream to you.": [
+"sounds like a dream",
+"look amazing",
+"seems clear",
+"sounds slow",
+"sounds delicious",
+"feels like"
+],
+"React to: “I've got three deadlines tomorrow.” (You seem …, It sounds like …)": [
+"seem really stressed",
+"sounds like",
+"look exhausted",
+"How about",
+"You could try",
+"make you a coffee"
+],
+"A friend is visiting Moscow for a weekend. Suggest three places and say why.": [
+"how about",
+"You could",
+"Why don't we",
+"I suggest",
+"It's worth"
+],
+"A friend asks: “Can you recommend a good film?” Answer and explain.": [
+"If I were you",
+"It's worth",
+"can recommend",
+"not really into",
+"you could try"
+],
+"You're thinking of buying a present for a friend. Ask me for suggestions, say no once, then yes.": [
+"Any ideas",
+"I'm not sure",
+"What about",
+"That sounds great",
+"I'll go for",
+"Thanks for the suggestion"
+],
+"Plan a weekend with a friend: suggest, say no politely, agree.": [
+"Shall we",
+"How about",
+"Why don't we",
+"I'd rather not",
+"Let's go",
+"That sounds great"
+],
+"What's the most fascinating thing you've learned this year?": [
+"fascinating",
+"amazed",
+"surprising",
+"interested",
+"challenging"
+],
+"When did you last feel embarrassed? What happened?": [
+"embarrassed",
+"confused",
+"awkward",
+"amusing",
+"hilarious"
+],
+"What are you fed up with at the moment?": [
+"fed up with",
+"depressing",
+"tired of",
+"annoying",
+"frustrated",
+"relaxing"
+],
+"Tell me about something disappointing: a film, a place, a product.": [
+"disappointing",
+"exciting",
+"confusing",
+"boring",
+"impressed",
+"surprised"
+],
+"What do you sometimes feel guilty about?": [
+"guilty",
+"tired",
+"ashamed",
+"annoyed",
+"worried"
+],
+"Describe the most thrilling moment of your year.": [
+"thrilling",
+"terrified",
+"frightening",
+"thrilled",
+"relieved",
+"amazing"
+],
+"Tell me about the last time you gave someone a lift, or someone gave you one.": [
+"gave me a lift",
+"pouring with rain",
+"on her way",
+"flew by",
+"offered to"
+],
+"Tell me about the last time you caught up with a friend you hadn't seen for ages.": [
+"caught up with",
+"hadn't seen for ages",
+"met up",
+"taken up",
+"keep in touch",
+"never been apart"
+],
+"Tell me about the last time something didn't live up to your expectations.": [
+"live up to my expectations",
+"raved about",
+"was looking forward to",
+"waited for ages",
+"worth the money",
+"probably won't"
+],
+"Tell me about the last time you worked with other people. Did everyone contribute equally?": [
+"worked with",
+"shared out",
+"contributed",
+"did most of",
+"turned up",
+"managed to"
+],
+"Tell me about the last time you really appreciated something someone did for you.": [
+"really appreciated",
+"dropped it off",
+"thoughtful",
+"sent her a message",
+"returned the favour"
+],
+"Say a voice message to an old friend: opening, your news, their turn, closing.": [
+"It's been ages",
+"I've been",
+"What about you",
+"What have you been up to",
+"Let's catch up",
+"Take care"
+],
+"Have you ever travelled somewhere completely alone?": [
+"Yes, I have",
+"went",
+"had never done",
+"chose",
+"was",
+"have wanted"
+],
+"Have you ever done something that scared you?": [
+"Yes, I have",
+"went",
+"had",
+"kept hearing",
+"was really scared",
+"didn't want to"
+],
+"Have you ever been really proud of yourself? When?": [
+"Yes, I have",
+"was",
+"finished",
+"took",
+"studied",
+"were"
+],
+"Have you ever helped a complete stranger?": [
+"Yes, I have",
+"saw",
+"couldn't",
+"took",
+"walked",
+"thanked"
+],
+"What's the strangest thing you've ever eaten?": [
+"have ever eaten",
+"tried",
+"dared",
+"thought",
+"was",
+"haven't had"
+],
+"How many countries have you been to? Which one was the best?": [
+"have been to",
+"was",
+"went",
+"saw",
+"historic sites",
+"tried"
+],
+"Tell me three things you've done in your life that you're proud of.": [
+"have learned",
+"have a real conversation",
+"have helped",
+"called",
+"have changed",
+"started"
+],
+"What have you already done this week? What haven't you done yet?": [
+"I've already",
+"I've been",
+"I've just",
+"I haven't",
+"yet",
+"I still haven't"
+],
+"Tell me something you still haven't done but really want to.": [
+"I still haven't",
+"I've read",
+"I've saved",
+"I haven't",
+"yet",
+"I'd love to"
+],
+"What have you just finished: a book, a series, a project?": [
+"I've just finished",
+"I watched",
+"I've never",
+"I haven't",
+"yet",
+"you could try"
+],
+"Your holiday checklist: what have you already booked? What haven't you done yet?": [
+"I've already booked",
+"I've found",
+"I haven't",
+"yet",
+"I still haven't",
+"I've just"
+],
+"Have you saved enough money for something big yet?": [
+"Not yet",
+"I've saved",
+"since",
+"I haven't",
+"yet",
+"I've already"
+],
+"Have you learned a new skill lately?": [
+"Yes, I have",
+"I've recently",
+"I've already",
+"I haven't",
+"yet",
+"I've found"
+],
+"Describe your perfect holiday: accommodation, surroundings, cuisine, entertainment.": [
+"accommodation",
+"surroundings",
+"local cuisine",
+"entertainment",
+"peace and quiet"
+],
+"Tell me about the last thing you had delivered. Was it worth it?": [
+"had delivered",
+"ordered",
+"nearby",
+"arrived",
+"definitely worth it",
+"expensive"
+],
+"Who is the most thoughtful person you know? Why?": [
+"thoughtful",
+"remembers",
+"sends a message",
+"never expects",
+"pays attention"
+],
+"What do you do when you need some peace and quiet?": [
+"peace and quiet",
+"switch off",
+"go for a stroll",
+"unwind",
+"feel refreshed"
+],
+"When did you last feel a real adrenaline rush?": [
+"adrenaline rush",
+"hadn't been",
+"heart was pounding",
+"lasted",
+"absolutely thrilling",
+"straight away"
+],
+"Tell me about an eventful weekend.": [
+"eventful weekend",
+"call a plumber",
+"ran into",
+"ended up",
+"worn out",
+"definitely worth it"
+],
+"Would you like to go on a cruise? Where to?": [
+"go on a cruise",
+"sail",
+"beautiful surroundings",
+"relax on deck",
+"worried about"
+],
+"Would you like to spend a week in a tent in the mountains?": [
+"beautiful surroundings",
+"peace and quiet",
+"not really into",
+"sleeping bag",
+"hot shower"
+],
+"Would you like to stay in a luxury hotel for one night, or in a cheap place for a week?": [
+"cheap place",
+"luxury hotel",
+"explore",
+"local cuisine",
+"rather spend"
+],
+"Would you like to visit an ancient temple in a hot, humid country?": [
+"I'd love to",
+"historic sites",
+"ancient temple",
+"humid",
+"beforehand"
+],
+"Would you like to travel somewhere completely alone?": [
+"I think I would",
+"make your own plans",
+"meet new people",
+"feel lonely",
+"long weekend"
+],
+"Where would you go for real peace and quiet?": [
+"peace and quiet",
+"beautiful surroundings",
+"stay in",
+"go for a walk",
+"sit by the water"
+],
+"Compliment something a friend is wearing today and add a follow-up question.": [
+"I love your",
+"really suits you",
+"Where did you get it",
+"looks so soft",
+"go and have a look"
+],
+"How do people react to compliments in your country? And you?": [
+"play down",
+"very old",
+"shy",
+"say thank you",
+"feel awkward"
+],
+"What is the best compliment you have ever received?": [
+"received",
+"easy to talk to",
+"meant a lot",
+"what to say",
+"remember it"
+],
+"Compliment my outfit / my room / my cooking (imagine!) and ask a question.": [
+"this soup is delicious",
+"outdone yourself",
+"How did you make it",
+"make it up",
+"smells wonderful"
+],
+"What do you enjoy doing on holiday? What can't you stand?": [
+"enjoy walking",
+"trying",
+"reading",
+"don't mind getting",
+"can't stand",
+"waiting"
+],
+"What are you planning to do this winter?": [
+"planning to",
+"hoping to",
+"decided to",
+"like to",
+"don't want to",
+"going to"
+],
+"What have you decided to change next year?": [
+"decided to",
+"worry",
+"to start",
+"agreed to",
+"stop putting",
+"hope to"
+],
+"Do you prefer travelling alone or with friends? Why?": [
+"prefer travelling",
+"to share",
+"to book",
+"being",
+"avoid arguing",
+"choose to go"
+],
+"Have you met someone who has changed your life?": [
+"Yes, I have",
+"met",
+"asked",
+"listened",
+"have become",
+"haven't seen"
+],
+"Have you achieved something at work that you're proud of?": [
+"Yes, I have",
+"organised",
+"had never done",
+"made a list",
+"booked",
+"asked"
+],
+"Have you tried a new food or a new restaurant lately? What was it like?": [
+"Yes, I have",
+"recently tried",
+"ordered",
+"was",
+"had",
+"didn't mind"
+],
+"Have you lived in more than two places?": [
+"Yes, I have",
+"have lived",
+"was",
+"moved",
+"have been",
+"for a while"
+],
+"Have you just started a new hobby or a new habit?": [
+"Yes, I have",
+"I've just started",
+"I've only done",
+"yet",
+"has already",
+"I haven't"
+],
+"Have you done everything you wanted to do by now?": [
+"Not yet",
+"I've done",
+"I've found",
+"I still haven't",
+"I haven't",
+"yet"
+]
+};
+const SPEAK_MODELS = {
+"Do you have a lot of stuff from your childhood? What do you keep and why?": "I don't have much stuff from my childhood, to be honest. I've kept a box with old photos, two diaries and a small toy bear. I keep them because they remind me of quiet summers and people I loved. Sometimes I look through the box when I'm tidying. I've thrown away the rest, and I don't miss it at all.",
+"Is there anything you regret? How do you look back on it now?": "There is one thing I still regret. When I was younger, I gave up music lessons because I was bored. Looking back, I think I should have continued for another year. I don't blame myself now, because I was only a child. I could start again, and maybe one day I will.",
+"What helps you to be kind to yourself on a bad day?": "On a bad day I try to slow down and not judge myself. I make tea, have a warm shower and go for a short walk. It also helps to talk to a friend who listens without giving advice. In the evening I remind myself that one bad day doesn't mean a bad week, and I go to bed early.",
+"When do you like to revisit old memories: photos, music, places?": "I like to revisit old memories on quiet evenings, especially in winter. Music works best for me: one song can bring back a whole summer. Sometimes I scroll through old photos and I'm surprised how much I've forgotten. There is also a park near my old school. Walking there always makes me feel a bit nostalgic.",
+"How do you memorise new English words? What helps you to recall them later?": "To memorise new words, I write them in short sentences about my own life. Then I say them aloud a few times. What helps me to recall them later is using them quickly, for example in a message or a lesson. I also go over my list twice a week. If I don't, the words just disappear.",
+"Would you like to learn to skate? Is there an ice rink nearby?": "Yes, I'd love to learn to skate, although I'm a bit afraid of falling. I tried it once as a child and spent the whole time holding the side. There is an ice rink not far from my home, so I have no excuse. This winter I might give it a go with a friend and take one or two lessons first.",
+"In your opinion, what is the best way to process difficult emotions?": "In my opinion, the best way to process difficult emotions is to name them first. When I know I'm angry or disappointed, it feels less big. Then it helps to write it down or talk to someone I trust. Moving my body helps too. I don't think we should push feelings away, because they usually come back later.",
+"How have you been lately? Tell me your news since our last lesson.": "I've been quite busy lately, but fine. I've just finished a big task at work, so I feel relieved. I haven't had much time for myself yet. Last weekend I met up with a friend and we talked for hours. I've also started going to bed earlier, and it has made a difference.",
+"Have you ever reconnected with someone after a long time? How did it happen?": "Yes, I have. A year ago I bumped into an old classmate in a bookshop. We hadn't seen each other for ages, but it felt easy straight away. We had coffee and caught up for two hours. Since then we've kept in touch and we send each other funny messages. I'm really glad it happened.",
+"What do you often put off? What would help you to stop putting it off?": "I often put off boring paperwork and phone calls. I tell myself I'll do it tomorrow, and then a week passes. What would help is to break it down into small steps and start with just ten minutes. I could also set a deadline and tell a friend about it. Once I start, it's never as bad as I expected.",
+"Tell me about a conversation you had this week. What did the other person say?": "This week I talked to my neighbour in the lift. She said she had been very busy and that she was thinking of changing jobs. She told me that her new manager wanted everything immediately. I said I understood. Then she asked me whether I knew any good courses, and I promised to send her one.",
+"What did a friend tell you recently that surprised you?": "A friend told me that she had started dancing classes. That really surprised me, because she always said she hated dancing. She explained that she wanted to try something completely new. She also said the teacher was very patient. She asked me if I would join her, and I said I would think about it.",
+"Remember a scene from Friends or Sex and the City. What did the characters say?": "I remember a scene from Friends where the friends argue about who is moving out. One of them said she couldn't live like that any more. Another one told her that she was overreacting. Then somebody asked whether there was any food, and everyone laughed. I don't remember the exact words, but they said it was just a normal day.",
+"What did your last client ask you? What did you answer?": "My last client asked me whether we could change the time of our meeting. She said she had another appointment on Thursday. I answered that Friday morning would be better for me. She also wanted to know how long it would take. I told her it would take about an hour, and she was happy.",
+"Think of a promise someone made you. What did they promise?": "Last month a friend promised that she would help me move some furniture. She said she would bring her car and that it wouldn't be a problem at all. On the day she told me she was running late, but she came in the end. She even promised to help me again next time.",
+"What did people say about a film you watched recently?": "I recently watched a quiet family drama. People said that the acting was excellent, but some of them complained that it was too slow. A colleague told me she had cried at the end. My friend asked me why I had chosen it. I said I needed something calm, and I enjoyed it.",
+"Tell me about a time you fell asleep somewhere strange.": "I once fell asleep on a bench at a railway station. I had got up very early and my train was two hours late. I sat down, put my bag on my knees and closed my eyes. When I woke up, a pigeon was looking at me and my train had just arrived. I ran and caught it.",
+"What's the best thing you've ever bought? Where did you buy it?": "The best thing I've ever bought is a good pair of walking shoes. I found them in a small shop near a market. I paid more than usual, and at first I thought it was a mistake. But I've worn them for years, in rain and snow, and they still feel comfortable. I chose well.",
+"Tell me about a dream you still remember.": "I still remember a dream in which I flew over my old town. I saw the school, the river and the roofs from above. It felt completely real, and I wasn't scared at all. Then I began to fall, and I woke up. I wrote it down that morning, so I haven't forgotten it.",
+"When did you last forget something important? What happened?": "Last week I forgot my keys at home. I left in a hurry and shut the door behind me. In the evening I stood outside and searched every pocket. Luckily, a neighbour had a spare one. I thought I would be more careful, so now I keep them on a hook by the door.",
+"Tell me about a time you fought for something you believed in.": "At university I fought for a different topic for my project. My teacher thought it was too difficult. I read a lot, made a clear plan and brought him some examples. In the end he let me try. It meant more work, but I felt proud, because I had believed in the idea.",
+"Which places have you flown to? Which flight was the worst?": "I've flown to several places, mostly for holidays. The worst flight was a night flight to the south. We sat on the plane for two hours before it took off. A baby cried, my seat broke, and I couldn't sleep at all. When we finally got there, I went straight to bed.",
+"Tell me about a time you arrived somewhere and everyone had already left.": "Once I arrived at a birthday party very late. By the time I got there, everyone had already left. I had missed my bus and my phone had died, so I couldn't call. My friend was washing up in the kitchen. She laughed and said the others had gone an hour before. We ate the rest of the cake together.",
+"Describe a day when everything went wrong. What had happened before it started?": "One Monday everything went wrong. I woke up late because I hadn't set my alarm. Before I even left home, I had spilt coffee on my shirt. When I reached the bus stop, the bus had just gone. At work I realised I had left my laptop at home. By the evening I was completely exhausted.",
+"The first time you travelled alone: had you ever done anything like that before?": "The first time I travelled alone, I was about twenty. I had never booked a hotel or planned a route before. I had only travelled with my family or friends. I felt nervous at the station, but it turned out fine. By the end of the trip I had learned to ask strangers for help without feeling shy.",
+"Finish the story: “By the time I got home, …”": "By the time I got home, the lights had gone out in the whole street. My flatmate had found some old candles and was making sandwiches. She said she had been waiting for an hour. We couldn't watch anything, so we ended up talking until midnight. It turned out to be a lovely evening.",
+"Tell me about a time you realised you had forgotten something important.": "I was on the train when I realised I had forgotten my friend's present. I had wrapped it the night before and put it on the table. It was too late to go back. I bought some flowers near the station and told her the truth. She laughed and said she had done the same once.",
+"Retell a film scene. What had happened before that scene?": "In one film, a woman stands at the airport and cries. Before that scene, she had quarrelled with her best friend. She had said some unkind things and had refused to listen. Later she had found a letter in her bag. When she read it, she understood that she had been wrong all the time.",
+"React and ask a follow-up question: “I've just been promoted!”": "Wow, congratulations! That's fantastic news. You've worked so hard for this, so you really deserve it. When did you find out? And what will you be doing in your new position? I hope you're going to celebrate, because it sounds like a big step. How about dinner this weekend? It's on me!",
+"React: “I tried the new sushi place. It was incredible.”": "Oh, that sounds great! I've been meaning to go there for weeks. What did you order? I'm not really into raw fish, so I'd love to know if they have other things. Was it very expensive? If you want to go again, let me know, and we could go together after work.",
+"React: “My flight got cancelled again.”": "Oh no, not again! That's so annoying. I'm really sorry to hear that. Did they give you a reason? And have they offered you another flight yet? You must be exhausted. Well, you could try asking the airline for your money back. Is there anything I can do to help?",
+"Tell me some real news from your week. How did people react?": "Here's some real news: I've just signed up for a short cooking course. I told two friends about it. One seemed surprised and asked why, because I rarely cook. The other said it sounded like fun and wanted to join. I haven't been to a class yet, so I'm curious and a bit nervous.",
+"Describe a photo on your phone with look / seem / look as if.": "There's a photo of a friend at the seaside on my phone. She looks really happy, although the sky looks grey. The sea seems cold, so I don't think she went swimming. Her hair is everywhere, and it looks as if it's very windy. She looks like someone who has no plans and feels relaxed.",
+"Look at the people around you (or in a photo). How do they look? How do they seem?": "In the café there is a man with a laptop. He looks tired and seems busy. He keeps checking his phone, so it looks as if he's waiting for something. Two women near the window seem to be old friends. They're laughing a lot and they look relaxed. Their coffee looks delicious, by the way.",
+"Tell me about a place that sounds like a dream to you.": "There is a small island that sounds like a dream to me. I've only read about it, but the beaches look amazing in photos. There are few cars, the water seems clear and life sounds slow. The food sounds delicious, too: fresh fish and fruit. It feels like the right place for peace and quiet.",
+"React to: “I've got three deadlines tomorrow.” (You seem …, It sounds like …)": "Three deadlines tomorrow? You seem really stressed. It sounds like a very long night. You look exhausted, too. Have you finished any of them yet? How about starting with the shortest one? You could try asking for one more day for the biggest task. I'll make you a coffee while you think.",
+"A friend is visiting Moscow for a weekend. Suggest three places and say why.": "You're here for a weekend, so how about the old centre first? It's beautiful in the evening. You could also walk in a big park, because it's a good place to relax. Why don't we visit a market on Sunday? I suggest trying the food there. It's worth going early, before it gets crowded.",
+"A friend asks: “Can you recommend a good film?” Answer and explain.": "If I were you, I'd watch a gentle comedy about a family. It's worth seeing because the actors are great and the story is warm. I can recommend it for a tired evening. It isn't too long, either. If you're not really into comedies, you could try a good documentary about nature instead.",
+"You're thinking of buying a present for a friend. Ask me for suggestions, say no once, then yes.": "I want to buy a present for a friend. Any ideas? A scarf? I'm not sure, she already has too many of them. What about something else? A cooking class, you say? That sounds great! She loves trying new food. I'll go for that. Thanks for the suggestion, you've saved me.",
+"Plan a weekend with a friend: suggest, say no politely, agree.": "Shall we do something on Saturday? How about going to an exhibition? We could have lunch after it. Why don't we go skating in the evening? I'd rather not, if you don't mind, I'm not good on the ice. Let's go to a small café instead. That sounds great, see you at twelve!",
+"What's the most fascinating thing you've learned this year?": "The most fascinating thing I've learned this year is how sleep helps memory. I was amazed to read that the brain keeps working at night. It's surprising how much a short rest can help. I've become more interested in going to bed on time, although I still find it challenging on busy days.",
+"When did you last feel embarrassed? What happened?": "The last time I felt embarrassed was in a shop. I waved at someone because I thought she was my friend. She looked confused, and then I realised it was a stranger. It was so awkward. I pretended to fix my hair and left quickly. Later it seemed amusing, and my friend found the story hilarious.",
+"What are you fed up with at the moment?": "At the moment I'm fed up with the dark mornings. It's depressing to get up when it looks like night. I'm also a bit tired of slow traffic. It's so annoying to spend an hour on a short trip. I try not to get too frustrated, so I listen to something relaxing on the way.",
+"Tell me about something disappointing: a film, a place, a product.": "A film I saw recently was quite disappointing. The trailer looked exciting, so I expected a lot. But the story was confusing and the ending was boring. I wasn't impressed by the acting either. My friend was surprised, because she had enjoyed it. I suppose I was just tired that evening.",
+"What do you sometimes feel guilty about?": "I sometimes feel guilty when I don't call people back. I see the message, I'm too tired to answer, and then I forget. Later I feel ashamed, although they rarely get annoyed. I also feel a bit worried that they'll think I don't care. So now I try to reply with a short message.",
+"Describe the most thrilling moment of your year.": "The most thrilling moment of my year was going on a high rope bridge in a forest park. I was terrified at first and my legs were shaking. In the middle I stopped and looked down, which was frightening. When I reached the other side, I felt thrilled and really relieved. It was amazing.",
+"Tell me about the last time you gave someone a lift, or someone gave you one.": "Last week a colleague gave me a lift home. It was pouring with rain and I had no umbrella. She said it was on her way, so it wasn't a problem. We chatted the whole time and the journey flew by. I offered to buy her a coffee to thank her, and she didn't say no.",
+"Tell me about the last time you caught up with a friend you hadn't seen for ages.": "A month ago I caught up with a friend I hadn't seen for ages. We met up in a small café and talked for three hours. She had moved to a new flat and taken up yoga. We promised to keep in touch this time. It felt as if we had never been apart.",
+"Tell me about the last time something didn't live up to your expectations.": "The last thing that didn't live up to my expectations was a popular restaurant. Everyone had raved about it, so I was looking forward to going. In fact, we waited for ages and the soup was cold. It wasn't terrible, but it wasn't worth the money. I probably won't go back.",
+"Tell me about the last time you worked with other people. Did everyone contribute equally?": "Last spring I worked with two colleagues on a presentation. We shared out the tasks at the start. To be honest, not everyone contributed equally. One person did most of the work, and another turned up late. In the end we managed to finish on time, and next time we'll agree on clear roles.",
+"Tell me about the last time you really appreciated something someone did for you.": "I really appreciated it when a friend brought me soup while I was ill. I hadn't asked her. She dropped it off at my door, asked if I needed anything from the shop and didn't stay long. It was so thoughtful. I sent her a message to say thank you, and later I returned the favour.",
+"Say a voice message to an old friend: opening, your news, their turn, closing.": "Hi! It's me. It's been ages, so I wanted to send a message. I've been quite busy, but I'm fine. I've just started a new course and I really like it. What about you? What have you been up to? Tell me everything. Let's catch up soon. Take care, and speak to you later!",
+"Have you ever travelled somewhere completely alone?": "Yes, I have. A couple of years ago I went to a small town by myself for three days. I had never done that before, so I was a bit nervous. I walked a lot, chose where to eat and read in the evenings. It was very peaceful, and I have wanted to do it again since then.",
+"Have you ever done something that scared you?": "Yes, I have. I once went on a night walk in a forest with a group. We had only two torches, and I kept hearing strange noises. I was really scared, but I didn't want to go back alone. When we reached the road, I felt brave. I haven't done it since!",
+"Have you ever been really proud of yourself? When?": "Yes, I have. I was really proud when I finished a long online course. It took me six months, and I studied in the evenings. There were weeks when I wanted to give up, but I didn't. When I got the certificate, I felt that I had done something just for myself.",
+"Have you ever helped a complete stranger?": "Yes, I have. Last winter I saw an elderly man who couldn't find the bus stop. It was icy, so I took his arm and we walked there together. He thanked me several times. It only took ten minutes, but I have thought about it often since. It made my day, too.",
+"What's the strangest thing you've ever eaten?": "The strangest thing I have ever eaten is probably fried seaweed ice cream. I tried it at a street food festival because a friend dared me. At first I thought it was a joke. The taste was sweet and salty at the same time. I haven't had it again, and I don't miss it.",
+"How many countries have you been to? Which one was the best?": "I have been to six or seven countries. The best one was Italy. I went there in spring with a friend. We saw historic sites, tried the local cuisine and walked for hours. The people were friendly and the light was beautiful. I haven't been back yet, but I'd love to.",
+"Tell me three things you've done in your life that you're proud of.": "First, I have learned to speak some English, and I can have a real conversation now. Second, I have helped a friend through a difficult year. I often called her and listened. Third, I have changed my habits: I started going for walks. I'm proud of these things because they took time.",
+"What have you already done this week? What haven't you done yet?": "I've already answered all my emails and I've been to the gym once. I've just cooked soup for the next two days. I haven't cleaned the windows yet, and I still haven't called the dentist. I've had a busy week, so I'm going to do those things on Saturday morning.",
+"Tell me something you still haven't done but really want to.": "I still haven't seen the northern lights, but I really want to. I've read about them many times and I've saved a few photos. I haven't planned the trip yet because it's expensive. I've started putting some money aside. I'd love to go in winter and stay somewhere quiet.",
+"What have you just finished: a book, a series, a project?": "I've just finished a detective series. I watched the last two episodes yesterday. I've never guessed an ending so badly! I haven't chosen the next one yet. A friend says you could try a book by the same writer, and I've already downloaded the first chapter to see if I like it.",
+"Your holiday checklist: what have you already booked? What haven't you done yet?": "I've already booked the train tickets and I've found a small flat by the sea. I haven't booked any excursions yet. I still haven't bought a new swimsuit, either. I've just made a list of places to visit. I think I'll leave some days free for peace and quiet.",
+"Have you saved enough money for something big yet?": "Not yet, to be honest. I've saved some money since the summer, but I haven't saved enough yet for something really big. I've already stopped buying coffee every day, and it helps. I'd like to go on a cruise one day, so I'm going to keep saving for another year.",
+"Have you learned a new skill lately?": "Yes, I have. I've recently started to make simple bread. I've already tried three recipes. The first loaf was very hard, but the last one was quite good. I haven't learned to make it look nice yet. I've found that it's relaxing, and my friends don't mind testing it.",
+"Describe your perfect holiday: accommodation, surroundings, cuisine, entertainment.": "My perfect holiday is by the sea. For accommodation, I'd choose a small guest house, not a huge hotel. The surroundings should be green and quiet. I'd try the local cuisine every evening, especially fish. For entertainment, a little live music would be enough. No crowds, just peace and quiet.",
+"Tell me about the last thing you had delivered. Was it worth it?": "The last thing I had delivered was a desk lamp. I ordered it online because I couldn't find a nice one nearby. It arrived two days later, well packed. The light is warm and I can change how bright it is. It was definitely worth it, and it wasn't very expensive.",
+"Who is the most thoughtful person you know? Why?": "The most thoughtful person I know is my friend from work. She remembers small things, for example that I don't like milk. When someone is ill, she sends a message or brings something. She never expects anything in return. I think it's because she really pays attention to people, which is rare.",
+"What do you do when you need some peace and quiet?": "When I need some peace and quiet, I switch off my phone for an hour. I make a cup of tea and sit by the window. If the weather is good, I go for a stroll in the park without headphones. It helps me to unwind. After that, I feel refreshed and more patient with everyone.",
+"When did you last feel a real adrenaline rush?": "The last time I felt a real adrenaline rush was on a fast water slide last summer. I hadn't been on one for years. When I looked down, my heart was pounding. It only lasted a few seconds, but I screamed all the way. It was absolutely thrilling, and I went again straight away.",
+"Tell me about an eventful weekend.": "I had an eventful weekend. On Friday my pipe started leaking and I had to call a plumber. On Saturday I ran into an old friend and we went out for dinner. On Sunday we ended up at a small concert. I was worn out by Monday, but it was definitely worth it.",
+"Would you like to go on a cruise? Where to?": "Yes, I'd like to go on a cruise once. I'd choose a small ship, not one with thousands of people. I'd love to sail along the coast of Norway, because the beautiful surroundings would be amazing. I could relax on deck and read. The only thing I'm worried about is feeling seasick.",
+"Would you like to spend a week in a tent in the mountains?": "I'd love to, but only in summer. A week in a tent would mean beautiful surroundings, fresh air and real peace and quiet. However, I'm not really into cold nights and cooking on a small fire. I'd need a warm sleeping bag and a good friend. After a week I'd be happy to see a hot shower.",
+"Would you like to stay in a luxury hotel for one night, or in a cheap place for a week?": "I'd choose a cheap place for a week. One night in a luxury hotel sounds nice, but it's over too quickly. With a week, I'd have time to explore the area and try the local cuisine. I don't need much: a clean bed and a quiet room. I'd rather spend the money on experiences.",
+"Would you like to visit an ancient temple in a hot, humid country?": "Yes, I'd love to. I'm interested in historic sites, and an ancient temple in the jungle sounds fascinating. The humid weather might be difficult for me, so I'd go early in the morning. I'd wear light clothes and take plenty of water. I'd also read about the place beforehand.",
+"Would you like to travel somewhere completely alone?": "I think I would, for a short time. When you travel alone, you can make your own plans and change them at any moment. You also meet new people more easily. On the other hand, I might feel lonely in the evenings. I'd start with a long weekend and see how I feel.",
+"Where would you go for real peace and quiet?": "For real peace and quiet, I'd go to a small village near a lake. There would be beautiful surroundings, a forest and hardly any cars. I'd stay in a wooden house and switch off my phone. In the morning I'd go for a walk, and in the evening I'd sit by the water and do nothing.",
+"Compliment something a friend is wearing today and add a follow-up question.": "I love your scarf! That colour really suits you. Where did you get it? I've been looking for something warm like that all month. It looks so soft, too. Is it from a shop near here, or did you order it online? I might go and have a look at the weekend.",
+"How do people react to compliments in your country? And you?": "In my country people often play down a compliment. If you say you like their dress, they might answer that it's very old. Some people feel a bit shy or suspicious. Personally, I try to just say thank you and smile. It took me some time, because I also used to feel awkward.",
+"What is the best compliment you have ever received?": "One of the best compliments I've ever received was from a colleague. She said I was easy to talk to and that she always felt calmer after our chats. It wasn't about how I looked, so it meant a lot. I didn't know what to say, so I just thanked her. I still remember it.",
+"Compliment my outfit / my room / my cooking (imagine!) and ask a question.": "Wow, this soup is delicious! You've really outdone yourself. I love the taste of the herbs. How did you make it? Did you follow a recipe, or did you make it up? I'd love to cook it at home, if it isn't a secret. And your kitchen smells wonderful, by the way.",
+"What do you enjoy doing on holiday? What can't you stand?": "On holiday I enjoy walking around new places and trying local food. I also love reading somewhere quiet. I don't mind getting up early if there's something to see. What I can't stand is waiting in long queues and hearing loud music on the beach. I always avoid going to crowded places.",
+"What are you planning to do this winter?": "This winter I'm planning to rest more. I'm also hoping to learn to skate, although I'm a bit nervous. I've decided to read two books in English. At the weekends I'd like to visit friends. I don't want to spend every evening looking at a screen, so I'm going to try board games.",
+"What have you decided to change next year?": "Next year I've decided to sleep more and worry less. I want to start saving a little money every month. I've also agreed to join a friend for walks on Sundays. I'm going to stop putting things off. I can't promise to be perfect, but I hope to keep at least two of these changes.",
+"Do you prefer travelling alone or with friends? Why?": "I prefer travelling with friends, as long as they're relaxed. It's nice to share the food, the views and the funny moments. It's also cheaper to book a room together. However, I sometimes enjoy being alone, because I can avoid arguing about plans. For a long trip, I'd choose to go with one good friend.",
+"Have you met someone who has changed your life?": "Yes, I have. A few years ago I met a teacher on a short course. She asked good questions and really listened. Because of her, I have become more confident. I haven't seen her since then, but I often remember her advice: start small and don't wait for the perfect moment.",
+"Have you achieved something at work that you're proud of?": "Yes, I have. Last year I organised a small event for our team. I had never done anything like that before. I made a list, booked a room and asked people to help. It went well, and several colleagues have thanked me since. I'm proud that I didn't give up.",
+"Have you tried a new food or a new restaurant lately? What was it like?": "Yes, I have. I recently tried a small Georgian café near the station. I ordered a cheese pie and a bean soup. The pie was hot and very filling, and the soup had lots of herbs. The service was a bit slow, but I didn't mind. I've already recommended it to a friend.",
+"Have you lived in more than two places?": "Yes, I have. I have lived in three different flats. The first one was tiny and noisy. Then I moved closer to the centre. I have been in my present home for a while now, and I like it. It's quiet, and there's a park nearby, so I don't want to move again soon.",
+"Have you just started a new hobby or a new habit?": "Yes, I have. I've just started going for a short walk before breakfast. I've only done it for two weeks, so it isn't a real habit yet. It has already helped me to wake up. I haven't missed many mornings. When it rains, I stay at home and stretch instead.",
+"Have you done everything you wanted to do by now?": "Not yet. I've done some important things: I've found work I like and good friends. But I still haven't travelled as much as I wanted, and I haven't learned to drive well yet. I don't worry about it too much. There's still time, and I've already made a new list."
+};
+const LINK3 = ["because", "for example", "to be honest"];
+const wordsYouCanUse = q => { const w = SPEAK_WORDS[q]; return w && w.length ? w.slice(0, 6) : LINK3; };
+const chips = ws => `<div class="lbl" style="margin-top:10px">Words you can use</div><div class="wchips">${ws.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>`;
+function marked(text, words) {
+  const re = new RegExp("(" + words.slice().sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  return text.split(re).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
 }
 function spin(ids) {
   const prompts = shuffle(itemsFor(ids, "speak").length ? ids.flatMap(id => (T(id).speak || []).map(s => ({ s, topic: id }))) : []);
@@ -3213,37 +3986,26 @@ function spin(ids) {
     $("#wh").style.transform = `rotate(${rot}deg)`; $("#pr").innerHTML = "";
     setTimeout(() => {
       const p = prompts[idx]; let t = 60;
-      const words = wordsFor(p.topic, 9), rk = "spin" + Date.now();
-      if (words.length) {
-        const LINK = shuffle(["because","for example","to be honest","actually","I think","in my opinion","first of all","anyway","also"]);
-        while (words.length < 9 && LINK.length) words.push(LINK.shift()); }
+      const words = wordsYouCanUse(p.s), model = SPEAK_MODELS[p.s], rk = "spin" + Date.now();
       $("#pr").innerHTML = `<div class="prompt">${esc(p.s)}</div><div class="hint">${T(p.topic).icon} ${T(p.topic).name} · Talk for one minute and record yourself.</div>
-      ${words.length ? `<div class="lbl" style="margin-top:10px">Words worth using</div><div class="wchips">${words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+      ${chips(words)}
       <div class="big" id="tt">1:00</div>
       <div class="row center"><button class="primary" id="go1">Start 1:00 ▶</button></div>
-      <div class="row center"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled>▶ Listen to me</button></div>
-      <div class="row center"><button class="primary" id="dn">${words.length ? "Check my answer: Bingo 🎯" : "I've done it ✓"}</button></div><div id="bgo"></div>`;
+      <div class="row center predone" id="recrow"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled hidden>▶ Listen to me</button></div>
+      <div class="row center"><button class="primary" id="dn">I've done it ✓</button></div><div id="after"></div>`;
       $("#go1").onclick = () => { $("#go1").remove(); clearInterval(timer);
         timer = setInterval(() => { t--; const el = $("#tt"); if (!el) return clearInterval(timer); el.textContent = "0:" + pad(Math.max(0, t)); if (t <= 0) { clearInterval(timer); el.textContent = "Time!"; } }, 1000); };
       $("#dn").onclick = () => {
         clearInterval(timer); if (REC.rec && REC.rec.state === "recording") REC.rec.stop();
         addPts(2, p.topic, "spin");
-        if (!words.length) { $("#pr").innerHTML = `<div class="good">Well done! Spin again for another question.</div>`; return; }
-        $("#dn").remove(); $("#go1") && $("#go1").remove();
-        const oldRec = $("#rb" + rk); if (oldRec) { oldRec.id = ""; oldRec.disabled = true; }
-        document.querySelectorAll("#pr .wchips, #pr .wchips + .lbl").forEach(e => e.remove()); [...document.querySelectorAll("#pr .lbl")].filter(e => e.textContent === "Words worth using").forEach(e => e.remove());
-        const hit = new Set(); let lines = 0;
-        const LINES = words.length === 9 ? [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]] : [];
-        $("#bgo").innerHTML = `<div class="bingo-check"><div class="lbl">🎯 Bingo: listen to your answer and tick the words you used (+1 each${LINES.length ? ", +3 for a line" : ""})</div>
-          <div class="row center"><button class="ghost" onclick="playMine('${rk}')">▶ Listen to my answer</button></div>
-          <div class="bingo ${words.length === 9 ? "" : "free"}">${words.map((w, k) => `<button class="bcell2" data-k="${k}">${esc(w)}</button>`).join("")}</div>
-          <p class="hint">Didn't use some? That's fine. Want to try? Record again and tick more.</p>
-          <div class="row center"><button class="ghost rec" onclick="toggleRec('${rk}','spin')" id="rb${rk}">🎙️ Record again</button><button class="primary" id="nx">Spin again ↻</button></div><div id="bmsg"></div></div>`;
-        document.querySelectorAll("#bgo .bcell2").forEach(b => b.onclick = () => {
-          const k = +b.dataset.k; if (hit.has(k)) return; hit.add(k); b.classList.add("hit"); addPts(1, p.topic, "spin");
-          const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
-          if (nl > lines) { addPts(3 * (nl - lines), null, "spin"); lines = nl; $("#bmsg").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; }
-        });
+        $("#dn").remove(); $("#go1") && $("#go1").remove(); $("#tt").remove();
+        $("#recrow").classList.remove("predone"); $("#pb" + rk).hidden = false;
+        $("#after").innerHTML = `<div class="row center">${model ? `<button class="ghost" id="mdl">💡 One possible answer</button>` : ""}<button class="primary" id="nx">Spin again ↻</button></div><div id="mbox"></div>`;
+        if (model) $("#mdl").onclick = () => {
+          $("#mdl").remove();
+          $("#mbox").innerHTML = `<div class="expect"><div class="lbl">One possible answer</div><p class="model">${marked(model, words)}</p><div class="row center"><button class="ghost" id="saym">🔊 Listen</button></div></div>`;
+          $("#saym").onclick = () => say(model);
+        };
         $("#nx").onclick = () => { $("#pr").innerHTML = ""; $("#sp").click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
       };
     }, 3100);
@@ -3296,13 +4058,14 @@ function soundsHub() {
     <div class="bar-t">🔊 Sounds <small class="hint">${done}/${list.length}</small></div>
     <div class="bar-pts">⭐ <span id="hudPts">${weekPts()}</span>/${WEEK_GOAL}</div></div>
   <div class="feed" id="feed">
+    ${myWordsCard(0, 4)}
     <section class="fcard intro"><div class="fin">
       <div class="big-ic">👋</div><h2>Your sounds</h2>
       <p>Swipe <b>up ⬆</b> for the next sound.<br>Swipe <b>left ⬅</b> to practise the sound on the screen.</p>
       <div class="mini-chart">${list.map((s, k) => `<button onclick="feedTo(${k + 1})" class="${S.sDone[s.sym] ? "ok" : ""}">/${s.sym}/${fresh.includes(s) ? "<i>new</i>" : ""}</button>`).join("")}</div>
       <button class="next-snd" onclick="feedNext(this)">⬆ Swipe up to start</button></div></section>
     ${lastPrCard()}
-    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2, 4) : "")).join("")}
+    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2 + 1, 4) : "")).join("")}
     ${myWordsCard("all", 0)}
   </div>`;
   document.querySelectorAll(".steps").forEach(el => el.addEventListener("scroll", () => stepDots(el), { passive: true }));
@@ -3492,7 +4255,7 @@ function prOrder() {
 function prWordStep(x, id) {
   const say1 = x.w.replace(/^(to|a|an) /, "").replace(/ \/ /g, ". ");
   return [x.w, `<div class="sym-big small">${esc(x.w)}</div><div class="ipa ipa2">/${esc(x.i)}/</div>
-    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}
+    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}${prEx(x.w)}
     <div class="row center"><button class="ghost" onclick="say(${ATT(say1)},0.8)">🔊</button><button class="ghost" onclick="say(${ATT(say1)},0.5)">🐢</button>
     <button class="ghost rec" id="rb${id}" onclick="toggleRec('${id}')">🎙️ Record</button><button class="ghost" id="pb${id}" onclick="playMine('${id}')" disabled>▶ Me</button></div>
     <div class="row center pr-mark" data-w="${esc(x.w)}"><button class="ghost" onclick="prMark(this,1)">✓ Got it</button><button class="ghost" onclick="prMark(this,0)">😬 Still hard</button></div>
@@ -3515,7 +4278,7 @@ function myWordsCard(part, n) {
   const words = n ? all.slice(part * n, part * n + n).concat(all.slice(0, Math.max(0, n - all.slice(part * n, part * n + n).length))) : all;
   const id = "stpr" + part;
   const intro = n
-    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←</p>`
+    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←${part === 0 ? "<br>Scroll down for more ↓" : ""}</p>`
     : `<div class="big-ic">🎯</div><h2>All your words</h2><p>${all.length} words from your <b>main file</b> (our lesson notes) that were hard to say. The ones you mark <b>Still hard</b> come back first.</p><p class="hint">Swipe left ←</p>`;
   const steps = [[n ? "Your words" : "All your words", intro]].concat(words.map((x, k) => prWordStep(x, "pr" + part + "_" + k)));
   return `<section class="fcard prcard">${stepFrame(id, "", steps)}</section>`;
@@ -3553,7 +4316,7 @@ async function toggleRec(k, game) {
       const old = document.getElementById("sv" + k); if (old) old.remove();
       (pb || btn).insertAdjacentHTML("afterend", `<a class="ghost save-a" id="sv${k}" href="${REC.urls[k]}" download="${name}">💾 Save</a>`);
     }
-    addPts(1, null, game || "sounds"); playMine(k);
+    addPts(1, null, game || "sounds"); if (game !== "spin") playMine(k);
   };
   REC.rec.start(); btn.classList.add("on"); btn.textContent = "⏹ Stop";
 }
@@ -3633,6 +4396,8 @@ function settingsOpen() {
   $("#stSheet") && $("#stSheet").remove();
   const hid = S.hid || [];
   document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="stSheet"><div class="sheet"><h3>⚙️ Settings</h3>
+    <div class="lbl">Activities</div><p class="hint">Turn off the activities you don't want to see. You can turn them on again at any time.</p>
+    <div class="gm-list">${allActivities().map(g => `<button class="gm-r ${isOff(g) ? "" : "on"}" role="switch" aria-checked="${!isOff(g)}" data-g="${g}"><span>${G(g).icon} ${G(g).name}</span><i></i></button>`).join("")}</div>
     <div class="lbl">Words I know (hidden)</div>
     ${hid.length ? `<div class="hid-list">${hid.map((w, k) => `<div class="hid-r"><span>${esc(w)}</span><button class="ghost" data-k="${k}">↺ Bring back</button></div>`).join("")}</div>`
       : `<p class="hint">No hidden words yet. In a Vocabulary game, tap 🙈 to hide a word you know well.</p>`}
@@ -3642,6 +4407,7 @@ function settingsOpen() {
     <div class="row center"><button class="primary" id="stX">Close</button></div></div></div>`);
   document.querySelectorAll("#stSheet .hid-r button[data-k]").forEach(b => b.onclick = () => { S.hid.splice(+b.dataset.k, 1); save(); applyHidden(); settingsOpen(); });
   document.querySelectorAll("#stSheet .hid-r button[data-d]").forEach(b => b.onclick = () => { S.disc.splice(+b.dataset.d, 1); save(); settingsOpen(); });
+  document.querySelectorAll("#stSheet .gm-r").forEach(b => b.onclick = () => { if (toggleGame(b.dataset.g)) { const on = !isOff(b.dataset.g); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); } });
   $("#stX").onclick = () => $("#stSheet").remove();
   $("#stSheet").onclick = e => { if (e.target.id === "stSheet") $("#stSheet").remove(); };
 }
@@ -3664,7 +4430,7 @@ Days: ${daysPlayed.join(", ") || "—"}
 Stars (weeks with the goal): ${starCount()}
 Mistakes fixed: ${Object.keys(S.fixed).length} / ${MIST.length}
 Points by topic (all time): ${top.map(x => x[0] + " " + x[1]).join(", ") || "—"}
-Sounds: ${S.games.sounds || 0} points${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\n🤔 Mistakes to discuss with Kate:\n" + S.disc.map(d => `- ${d.d} · "${d.s}"${d.t ? ": " + d.t : ""}`).join("\n") : ""}${weekFb(ws, we)}`;
+Sounds: ${S.games.sounds || 0} points${(S.off || []).length ? "\nActivities turned off: " + S.off.map(g => (G(g) || {}).name || g).join(", ") : ""}${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\n🤔 Mistakes to discuss with Kate:\n" + S.disc.map(d => `- ${d.d} · "${d.s}"${d.t ? ": " + d.t : ""}`).join("\n") : ""}${weekFb(ws, we)}${weekAnswers(ws, we)}`;
   app().innerHTML = header("📋 My report") + `<section class="card"><p>Show this at the lesson or copy it and send it to Kate.</p><pre class="rep">${esc(txt)}</pre>
   <div class="row"><button class="primary" id="cp">Copy</button></div></section>`;
   $("#cp").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied!")).catch(() => toast("Select the text and copy it.")); };
@@ -3722,6 +4488,27 @@ function fits(gid, id) {
   TOPIC_GAMES.rx = ["react"];
   TOPIC_GAMES.cp = ["compl"];   // Compliments: one activity of its own
 })();
+/* ---------- ACTIVITIES ON / OFF (⚙️ Settings) ---------- */
+const TG_ALL = Object.fromEntries(Object.entries(TOPIC_GAMES).map(([id, g]) => [id, g.slice()]));
+function isOff(g) { return (S.off || (typeof CONFIG !== "undefined" && CONFIG.off) || []).includes(g); }
+function applyOff() { Object.keys(TG_ALL).forEach(id => { TOPIC_GAMES[id] = TG_ALL[id].filter(g => !isOff(g)); }); }
+function sectionGames() {
+  const all = ids => [...new Set(ids.flatMap(id => TG_ALL[id] || []))].filter(g => g !== "tower");
+  return [["Grammar", all(KINDS.gram.ids)], ["Vocabulary", all(KINDS.voc.ids)], ["Speaking", SPEAK.slice()]];
+}
+const allActivities = () => { const used = [...new Set(Object.values(TG_ALL).flat().concat(SPEAK))]; return GAMES.map(g => g.id).filter(g => g !== "tower" && used.includes(g)); };
+function toggleGame(g) {
+  const off = new Set(S.off || (typeof CONFIG !== "undefined" && CONFIG.off) || []);
+  if (off.has(g)) off.delete(g);
+  else {
+    off.add(g);
+    const empty = sectionGames().find(([, gs]) => gs.includes(g) && gs.every(x => off.has(x)));
+    if (empty) { toast("Keep at least one activity in " + empty[0] + "."); return false; }
+  }
+  S.off = [...off]; save(); applyOff(); return true;
+}
+applyOff();
+
 
 /* ---------- SMART PICK ----------
    Every answer is remembered per question: 0 = never seen, 1 = last answer wrong,
@@ -3886,11 +4673,11 @@ function skyjump(ids) {
     mark(it, good); JG.busy = true;
     if (good) {
       if (!(n in JG.first)) JG.first[n] = true; JG.ok++; JG.q.shift(); addPts(1, it.topic, "skyjump");
-      msg = '<span style="color:var(--good)">✓ ' + full + "</span>";
+      msg = '<span style="color:var(--good)">✓ ' + full + "</span>" + (it.w ? exLine(it.w) : "");
       move(JG.lv + 1);
     } else {
       if (!(n in JG.first)) JG.first[n] = false; JG.q.push(JG.q.shift());
-      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "");
+      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "") + (it.w ? exLine(it.w) : "");
       jgPlat(JG.lv).broken = true; move(Math.max(0, JG.lv - 1), true);
     }
   };
@@ -4081,7 +4868,7 @@ function alias(ids) {
       <div class="row"><button class="primary" id="alGo">Show the definition</button></div><div id="fb"></div></section>`;
     $("#alGo").onclick = () => {
       $("#alGo").remove();
-      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div></div>
+      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div>${exLine(it.w)}</div>
         <p class="hint">Was your explanation close?</p><div class="opts two"><button class="opt" data-v="1">👍 Close</button><button class="opt" data-v="0">🔁 Not yet</button></div>`;
       document.querySelectorAll("#fb .opt").forEach(b => b.onclick = () => {
         const ok = b.dataset.v === "1"; mark(it, ok); if (ok) { close++; addPts(1, it.topic, "alias"); } else tpMark(it.topic, false);
@@ -4373,13 +5160,13 @@ function tfGame(ids) {
       if ($("#fb").innerHTML) return; const ok = (b.dataset.v === "1") === it.t;
       b.classList.add(ok ? "right" : "wrong"); mark(it, ok); if (ok) { score++; addPts(1, it.topic, "tf"); } else tpMark(it.topic, false);
       const ow = it.ow.replace(/^to /, "");
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}</div>
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}${exLine(it.w)}</div>
         ${true ? `<div class="tf-bonus"><div class="lbl">⭐ Extra point</div><div>Which word means “${esc(it.show)}”?</div>
         <div class="typed"><input id="bw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ow.split(" ").map(x => x[0] + "…").join(" "))}"><button class="ghost" id="bgo">Check</button></div><div id="bfb"></div></div>` : ""}
         <div class="row"><button class="primary" id="nx">Next →</button></div>`;
       const bcheck = () => { if ($("#bfb").innerHTML) return; const good = isRight($("#bw").value, [it.ow, ow]);
         if (good) { addPts(1, it.topic, "tf"); }
-        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b></div>`; };
+        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b>${it.ow === it.w ? "" : exLine(it.ow)}</div>`; };
       if ($("#bgo")) $("#bgo").onclick = bcheck; if ($("#bw")) $("#bw").onkeydown = e => { if (e.key === "Enter") { if ($("#bfb").innerHTML) $("#nx").click(); else bcheck(); } };
       $("#nx").onclick = () => { if (alive) { i++; draw(); } };
     });
@@ -4402,7 +5189,7 @@ function guess(ids) {
     const check = () => {
       if ($("#fb").innerHTML) return; const ok = isRight(inp.value, [w, target]);
       if (ok) { score++; addPts(1, "wd", "guess"); } else tpMark("wd", false);
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b></div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b>${exLine(w)}</div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
       $("#nx").onclick = () => { i++; draw(); };
     };
     $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") { if ($("#nx")) $("#nx").click(); else check(); } };
@@ -4411,7 +5198,7 @@ function guess(ids) {
 }
 
 /* ---------- BOARD GAME "By 26 I have …" ---------- */
-/* What we hoped to hear: grammar from the topic and the question, plus words worth using */
+/* What we hoped to hear: grammar from the topic and the question, plus words you can use */
 const BOARD_EXPECT = {
   rs: ["Reported speech: She said (that) she was tired. · He told me he would call. · She asked me if I was OK."],
   iv: ["Irregular Past Simple: fell, bought, forgot, fought, flew, slept, dreamt."],
@@ -4438,14 +5225,14 @@ function boardExpect(c) {
   if (/^(would you|where would you)/i.test(q)) g.push("would + verb: I'd love to … because … · I wouldn't … because …");
   if (/planning|going to|next year|this winter/i.test(q)) g.push("Plans: I'm going to … · I'm planning to … · I've decided to …");
   (BOARD_EXPECT[c.key || c.topic] || []).forEach(x => { if (!g.includes(x)) g.push(x); });
-  const words = c.key === "life" ? shuffle(BINGO).slice(0, 6) : wordsFor(c.topic, 6);
+  const words = wordsYouCanUse(c.q);
   return { g, words };
 }
 function expectCard(c) {
   const E = boardExpect(c);
   return `<div class="expect"><div class="lbl">What we hoped to hear</div>
     ${E.g.map(x => `<p>🧩 ${esc(x)}</p>`).join("")}
-    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words worth using</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words you can use</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
     <p class="hint">Did you use some of these? If not, try the answer once more with them.</p></div>`;
 }
 function boardPool() {
@@ -4482,31 +5269,6 @@ function board() {
   };
   draw();
 }
-
-/* ---------- BINGO ---------- */
-function bingo() {
-  const cells = shuffle(BINGO).slice(0, 9); const hit = new Set(); let lines = 0;
-  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  const draw = () => {
-    app().innerHTML = header("🎯 Bingo", BACK) + `<section class="card"><p class="hint">Tap a square, write a sentence about your life with that phrase, and the square is yours. Get three in a row!</p>
-    <div class="bingo">${cells.map((c, k) => `<button class="bcell2 ${hit.has(k) ? "hit" : ""}" data-k="${k}">${esc(c)}</button>`).join("")}</div><div id="bw"></div></section>`;
-    document.querySelectorAll(".bcell2").forEach(b => b.onclick = () => {
-      const k = +b.dataset.k; if (hit.has(k)) return;
-      $("#bw").innerHTML = `<div class="lbl">Your sentence with “${esc(cells[k])}”</div><textarea id="bs" rows="2"></textarea><div class="row"><button class="primary" id="bok">Done ✓</button></div>`;
-      $("#bs").focus();
-      $("#bok").onclick = () => {
-        const v = $("#bs").value.trim(); const key = cells[k].toLowerCase().replace(/[…?.]/g, " ").split(/\s+/).filter(x => x.length > 2);
-        if (v.split(/\s+/).length < 4) return toast("Write a full sentence, please.");
-        if (key.length && !key.some(x => v.toLowerCase().includes(x.replace(/['’]/g, "'")))) return toast("Use the phrase in your sentence.");
-        hit.add(k); addPts(1, "tm", "bingo");
-        const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
-        if (nl > lines) { addPts(3 * (nl - lines), null, "bingo"); lines = nl; draw(); $("#bw").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; } else draw();
-      };
-    });
-  };
-  draw();
-}
-go("home");
 
 /* ---------- WORD SEARCH (from the Lesson 24 warm-up) ---------- */
 function wordsearch(ids) {
@@ -4723,4 +5485,164 @@ function compl(ids) {
   draw();
 }
 
-</script></body></html>
+</script>
+<script>
+const EX = {"stuff": "I found a box of stuff from my childhood.", "dairy products": "I don't eat many dairy products.", "painful": "The injection wasn't painful at all.", "trauma": "It can take years to get over a trauma.", "to regret": "I regret not calling her earlier.", "to feel sorry for yourself": "Stop feeling sorry for yourself and try again.", "compassion": "She listened to me with real compassion.", "to be kind to yourself": "I'm learning to be kind to myself.", "to relive": "I don't want to relive that day.", "to revisit old memories": "We like to revisit old memories together.", "to process emotions": "Films help me process emotions.", "nearby": "There is a nice café nearby.", "to look back on sth with regret": "I look back on that job with regret.", "to memorise": "It's hard to memorise all these dates.", "to recall": "I can't recall his surname.", "to go skating": "Let's go skating this weekend.", "in three minutes": "The bus leaves in three minutes.", "it's a difficult process": "Moving house is tiring; it's a difficult process.", "How have you been?": "Hi! How have you been?", "to fly into a rage": "My boss flew into a rage yesterday.", "to be on the way": "Don't worry, the taxi is on the way.", "to put sth off": "I keep putting off my dentist visit.", "to put sth aside": "I put some money aside every month.", "to reconnect with sb": "I'd love to reconnect with old friends.", "noisy parties": "I'm too tired for noisy parties.", "at the metro station": "Let's meet at the metro station.", "I'm thinking of … Can you": "I'm thinking of visiting Kazan. Can you give me advice?", "Well, you could": "Well, you could take the night train.", "In that case, how": "In that case, how about Saturday?", "I'm not really a big": "I'm not really a big fan of horror.", "I'm not really": "I'm not really into camping.", "Oh, that sounds": "A boat trip? Oh, that sounds lovely.", "Why don't": "Why don't we invite Masha?", "amazing": "The view from the top was amazing.", "confusing": "The instructions were really confusing.", "disappointing": "The ending was so disappointing.", "embarrassing": "I called him by the wrong name. It was embarrassing.", "fascinating": "The documentary about space was fascinating.", "shocking": "The news was shocking.", "thrilling": "The last ten minutes were thrilling.", "fed up with": "I'm fed up with this rain.", "You said you were feeling a bit tired.": "You said you were feeling a bit tired.", "I told you I had bought a new flat.": "I told you I had bought a new flat.", "I was working at a small agency.": "She said she had been working at a small agency.", "You were thinking about changing jobs.": "You said you were thinking about changing jobs.", "You had never been to Japan.": "You told me you had never been to Japan.", "I hadn't finished the report yet.": "I said I hadn't finished the report yet.", "chill": "On Sunday we just chill at home.", "relief": "It was such a relief to hear her voice.", "decisive": "A good manager needs to be decisive.", "thoughtful": "It was very thoughtful of you to call.", "eventful": "We had a very eventful weekend.", "comforting": "A cup of tea is so comforting.", "over the top": "The decorations were a bit over the top.", "to persuade": "She tried to persuade me to go.", "to find out": "I need to find out the price.", "around the clock": "The pharmacy is open around the clock.", "sensitive to sth": "I'm very sensitive to loud noise.", "to stand up for": "You should stand up for yourself.", "on a tight budget": "We are on a tight budget this month.", "go on the rides": "The kids want to go on the rides.", "luxury accommodation": "We can't afford luxury accommodation.", "a cruise": "My parents went on a cruise.", "peace and quiet": "I go to the lake for some peace and quiet.", "historic sites": "We visited historic sites in Rome.", "to pour down": "It started to pour down.", "local cuisine": "I always try the local cuisine.", "humid": "The air is hot and humid here.", "volunteering": "She does volunteering at an animal shelter.", "adrenaline": "Climbing gives me an adrenaline rush.", "surroundings": "The hotel is in beautiful surroundings.", "entertainment": "The town doesn't offer much entertainment.", "have it delivered": "You can have it delivered to your door.", "five-star reviews": "The café has lots of five-star reviews.", "can't afford to": "I can't afford to buy a new car.", "a huge range to choose from": "The shop has a huge range to choose from.", "a charge to return it": "There is a charge to return it.", "cruise": "We saw dolphins during the cruise.", "ruins": "We walked around the old ruins.", "stalls": "The market stalls sell fresh fruit.", "luxury": "They spent their honeymoon in luxury.", "district": "We live in a quiet district.", "restored": "The old theatre has been restored.", "pour down": "Take an umbrella, it might pour down.", "I love": "I love your new haircut!", "It really": "It really suits you.", "Where did you": "Where did you get that bag?", "That colour goes": "That colour goes so well with your eyes.", "It looks really": "It looks really comfortable.", "Oh, thanks! It was": "Oh, thanks! It was a present.", "viral": "The video went viral in two days.", "to release": "The studio will release the film in May.", "at first glance": "At first glance, the plan looked simple.", "palpable": "The tension in the room was palpable.", "a cult classic": "That old comedy is a cult classic.", "unprecedented": "The heat this summer was unprecedented.", "atrocious": "The acting was atrocious.", "implausible": "The story was completely implausible.", "to revolve around": "The series revolves around a family business.", "to be portrayed": "The villain is portrayed as a lonely man.", "a twist": "The film has a great twist at the end.", "catchy": "This song is so catchy.", "inevitable": "After so many mistakes, the delay was inevitable.", "a trope": "The secret twin is an old trope.", "superficial": "The characters felt superficial.", "to broadcast": "They will broadcast the match live.", "to relive memories": "Old photos help us relive memories.", "stunned": "I was stunned by the news.", "fulfilling": "Teaching can be very fulfilling.", "to struggle": "I struggle to wake up in winter.", "to look on the bright side": "Try to look on the bright side.", "to give in": "I didn't want cake, but I gave in.", "appealing": "The idea of a quiet holiday is appealing.", "an acquaintance": "He is just an acquaintance, not a friend.", "to romanticise": "People often romanticise the past.", "a swamp": "Be careful, there's a swamp behind the forest.", "pale pink": "She painted the walls pale pink.", "a cool shade": "Grey-blue is a cool shade.", "to file a legal claim": "They decided to file a legal claim.", "a tent": "We slept in a tent by the river.", "absent-minded": "I'm so absent-minded: I lost my keys again.", "when it comes to": "When it comes to food, I'm not picky.", "a puddle": "The dog jumped into a puddle.", "genuine": "Her smile was warm and genuine.", "to devote time to sth": "I devote an hour a day to English.", "to do sth by hand": "She does all the embroidery by hand.", "to beware of": "Beware of the dog.", "a breakup": "He was sad after the breakup.", "a stray cat": "We are feeding a stray cat.", "straps": "The straps of my bag are too long.", "to take everything into account": "We need to take everything into account.", "delivery time": "The delivery time is three days.", "a factory": "My uncle works at a factory.", "to merge cells": "How do I merge cells in this table?", "to meet the requirements": "The room meets all the requirements.", "to live up to expectations": "The film didn't live up to my expectations.", "a godmother": "My godmother always remembers my birthday.", "to wish sb a happy birthday": "I called to wish her a happy birthday.", "a ceiling": "The room has a high ceiling.", "a heater": "Turn on the heater, please.", "somehow": "Somehow we arrived on time.", "to improvise": "I had no notes, so I had to improvise.", "inaction": "His inaction made things worse.", "from this perspective": "From this perspective, the problem looks small.", "croutons": "I put croutons in my soup.", "an amusement park": "The children love the amusement park.", "buns": "I bought two buns for breakfast.", "a project fee": "The project fee was paid in May.", "to make sure": "Please make sure the door is locked.", "It was so kind of them": "It was so kind of them to help.", "diverse": "Our city has a diverse food scene.", "a conifer": "A pine is a conifer.", "dough": "Leave the dough to rise for an hour.", "to be on a tight budget": "We have to be on a tight budget.", "a slice of pizza": "I ate a slice of pizza for lunch.", "a living room": "We watch films in the living room.", "an oven": "The cake is still in the oven.", "to feel sick": "The boat made me feel sick.", "vice versa": "I help her, and vice versa.", "a bin": "Throw the paper in the bin.", "to ask for a favour": "Can I ask you for a favour?", "wrongdoing": "He denied any wrongdoing.", "at first": "At first I didn't like the city.", "to make out": "I couldn't make out the words on the sign.", "along the river": "We cycled along the river.", "a parcel": "I need to pick up a parcel.", "noise level": "The noise level in the office is high.", "to compose yourself": "Take a minute to compose yourself.", "humidity": "The humidity makes the heat worse.", "to put up with": "I can't put up with this noise.", "to be caught off guard": "I was caught off guard by the question.", "apparently": "Apparently, the shop is closing.", "to get stuck": "We got stuck in traffic.", "braces": "My nephew wears braces on his teeth.", "to hesitate": "Don't hesitate to ask me.", "quotation marks": "Put the title in quotation marks.", "to be sensitive to criticism": "He is very sensitive to criticism.", "fame": "The actor didn't expect such fame.", "in good condition": "The bike is still in good condition.", "to pollute": "Factories can pollute rivers.", "to pill": "This jumper started to pill after one wash.", "compared to": "This summer was cool compared to last year's.", "frequency": "The frequency of the trains is higher at rush hour."};
+const PR_EX = {"diary / dairy": "I write in my diary every night.", "trauma": "It was a real trauma for him.", "height": "I'm afraid of height.", "climb": "We climb the stairs every day.", "war": "My grandfather fought in the war.", "vintage": "She wears a vintage dress.", "casino": "The hotel has a casino.", "Croatia": "Croatia is lovely in June.", "Palestine": "The news talked about Palestine.", "Romania": "My friend comes from Romania.", "during": "I fell asleep during the film.", "Argentina": "Argentina is famous for football.", "interior": "I love the interior of this café.", "Italy": "Italy is my favourite country.", "furniture": "We bought new furniture.", "Serbia": "Serbia has delicious food.", "sincere": "I'd like to say a sincere thank you.", "to conceive": "They hope to conceive next year.", "womb": "A baby grows in the womb.", "christening": "We were invited to a christening.", "sauce": "This sauce is too spicy.", "exact": "I don't know the exact time.", "reel": "I watched a funny reel.", "luteal": "The luteal phase comes after ovulation.", "fulfilling": "My job is fulfilling.", "superficial": "The plot was superficial.", "ninja": "The children dressed up as ninja.", "duties": "I have a lot of duties at work.", "migraine": "I had a bad migraine yesterday.", "sensitivity": "I have some sensitivity in my teeth.", "subordinate": "A manager should respect every subordinate.", "paragraph": "Read the first paragraph.", "worried": "I'm worried about the exam.", "to cleanse": "I cleanse my face in the evening.", "absolutely": "You're absolutely right.", "confidently": "She spoke confidently.", "fund": "The money goes to a charity fund.", "choose / chose": "I chose the blue one.", "calm": "Please stay calm.", "dough": "Knead the dough for five minutes.", "a report": "I have to finish a report.", "to capture": "The photo captures the moment.", "alarm": "My alarm rings at seven.", "diagnosis": "The doctor explained the diagnosis.", "currently": "I'm currently reading a memoir.", "memoir": "Her memoir was a bestseller.", "patriarchal": "The story shows a patriarchal family.", "patriarchy": "The book criticises patriarchy.", "event": "It was a memorable event.", "criteria / criterion": "What are your criteria for a good film?", "similar": "Our tastes are similar.", "current": "What is your current job?", "content": "This channel has great content.", "apocalypse": "The film is about an apocalypse.", "rouble": "A coffee costs two hundred roubles.", "an influencer": "She follows an influencer.", "crisis": "The company survived the crisis.", "fashion hacks": "I watched a video about fashion hacks.", "thermal": "I wear thermal socks in winter.", "also / although": "I'm tired, although I slept well.", "a company": "She works for a small company.", "comfortable": "This chair is really comfortable."};
+/* ---------- EXAMPLES with the word (after the answer and on "Your words" cards) ---------- */
+const EX_FORMS = { make: "made", take: "took|taken", break: "broke|broken", get: "got", fall: "fell|fallen", run: "ran", keep: "kept", find: "found", leave: "left", lose: "lost", build: "built", catch: "caught", go: "went|gone|goes", pay: "paid", buy: "bought", wear: "wore", eat: "ate", choose: "chose", grow: "grew", hang: "hung", fly: "flew|flies" };
+function exMark(w, s) {
+  const skip = ["to", "a", "an", "the", "sb", "sth", "do", "be", "of", "your", "my"], all = String(w).replace(/\([^)]*\)/g, "").toLowerCase().split(/[^a-z'-]+/).filter(Boolean);
+  let ks = all.filter(x => !skip.includes(x)); if (!ks.length) ks = all;
+  if (!ks.length) return esc(s);
+  const alt = ks.flatMap(k => [k.length > 4 ? k.slice(0, -1) + "[a-z]*" : k + "(?:s|es|ed|ing)?"].concat(EX_FORMS[k] ? EX_FORMS[k].split("|") : []));
+  return esc(s).replace(new RegExp("(?<![a-z])(" + alt.join("|") + ")(?![a-z])", "gi"), "<b>$1</b>");
+}
+const exLine = w => EX[w] ? `<div class="ex-l">📝 ${exMark(w, EX[w])}</div>` : "";
+const prEx = w => PR_EX[w] ? `<p class="pr-ex">📝 ${exMark(w, PR_EX[w])} <button class="link" aria-label="Listen to the example" data-exsay="${esc(PR_EX[w]).replace(/"/g, "&quot;")}">🔊</button></p>` : "";
+document.addEventListener("click", e => { const b = e.target.closest("[data-exsay]"); if (b) say(b.dataset.exsay, 0.85); });
+function blitz(ids) {
+  BLOG.length = 0;
+  let pool = smartPick(itemsFor(ids, "mc"), 30);
+  if (!pool.length) return toast("No questions here yet.");
+  let t = 60, right = 0, wrong = 0, qi = 0, timer, lock = false;
+  S.best = S.best || {};
+  app().innerHTML = header("⚡ Blitz", BACK) + `
+  <section class="card"><div class="catch-hud"><span>✔ <b id="br">0</b> · ✗ <b id="bw">0</b></span><span>⏱️ <b id="bt">60</b>s</span></div>
+  <div class="meter"><i id="bm" style="width:100%"></i></div><div id="bq"></div></section>`;
+  const next = () => {
+    if (qi >= pool.length) { pool = shuffle(pool); qi = 0; }
+    const it = pool[qi++]; lock = false;
+    $("#bq").innerHTML = `<div class="lbl">${T(it.topic).icon} ${T(it.topic).name}</div><div class="q">${esc(it.q)}</div>
+      <div class="opts">${shuffle(it.o).map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    document.querySelectorAll("#bq .opt").forEach(b => b.onclick = () => {
+      if (lock) return; lock = true; const ok = b.dataset.v === it.o[0] || (it.ok && it.ok.includes(b.dataset.v));
+      mark(it, ok); BLOG.push({ q: it.q, a: b.dataset.v, right: it.o[0], ok });
+      if (ok) { right++; addPts(1, it.topic, "blitz"); b.classList.add("right"); setTimeout(next, 250); }
+      else { wrong++; b.classList.add("wrong"); document.querySelectorAll("#bq .opt").forEach(x => { if (x.dataset.v === it.o[0]) x.classList.add("right"); }); setTimeout(next, 1100); }
+      $("#br").textContent = right; $("#bw").textContent = wrong;
+    });
+  };
+  timer = setInterval(() => { t--; const el = $("#bt"); if (!el) return clearInterval(timer); el.textContent = t; $("#bm").style.width = (t / 60 * 100) + "%"; if (t <= 0) finish(); }, 1000);
+  const finish = () => {
+    clearInterval(timer); const key = ids.slice().sort().join("+"); const best = S.best[key] || 0;
+    if (right > best) { S.best[key] = right; save(); }
+    if (right >= 10) addPts(3, null, "blitz");
+    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids); blitzReview();
+  };
+  CLEANUP = () => clearInterval(timer);
+  next();
+}
+
+
+GAMES.push({ id: "blitz", name: "Blitz", icon: "⚡", desc: "60 seconds. As many right answers as you can." });
+KINDS.gram.ids.forEach(id => { if (itemsFor([id], "mc").length >= 6) [TOPIC_GAMES, TG_ALL].forEach(m => { (m[id] = m[id] || []).push("blitz"); }); });
+applyOff();
+/* ---------- BLITZ: look through the answers at the end ---------- */
+const BLOG = [];
+function blitzReview() {
+  const card = document.querySelector("#app section.card"); if (!card || !BLOG.length) return;
+  const put = (q, a) => { const s = "<b>" + esc(a) + "</b>"; return /_{2,}/.test(q) ? esc(q).replace(/_{2,}/, s) : esc(q) + " " + s; };
+  const bad = BLOG.filter(x => !x.ok), good = BLOG.filter(x => x.ok);
+  const box = document.createElement("div"); box.className = "brev";
+  box.innerHTML = (bad.length ? `<div class="lbl">✗ Mistakes: ${bad.length}</div>` + bad.map(x => `<div class="br-r br-bad">${put(x.q, x.right)}<div>Your answer: <s>${esc(x.a)}</s> · Right: <b>${esc(x.right)}</b></div></div>`).join("") : `<p>No mistakes! 🎉</p>`)
+    + (good.length ? `<div class="lbl">✔ Right: ${good.length}</div>` + good.map(x => `<div class="br-r br-ok">${put(x.q, x.a)}</div>`).join("") : "");
+  card.insertBefore(box, card.querySelector(".row"));
+}
+const ASKQ = {"pe": [["Yes, I have. I've been to Serbia twice.", "Have you ever been to Serbia?;Have you been to Serbia?"], ["No, I haven't. I've never tried sushi.", "Have you ever tried sushi?"], ["Yes, she has. She has seen this film.", "Has she seen this film?;Has she ever seen this film?"], ["No, he hasn't. He has never ridden a horse.", "Has he ever ridden a horse?"], ["Yes, they have. They've gone to Italy.", "Have they gone to Italy?"], ["Yes, I have. I've met a famous actor.", "Have you ever met a famous actor?"], ["I've been to **three** countries.", "How many countries have you been to?"], ["I've known her **for ten years**.", "How long have you known her?"], ["She has gone **to the shop**.", "Where has she gone?"], ["No, I haven't. I've never flown in a balloon.", "Have you ever flown in a balloon?"]], "tm": [["No, I haven't. I haven't finished the report yet.", "Have you finished the report yet?;Have you finished the report?"], ["Yes, I have. I've already booked the tickets.", "Have you booked the tickets yet?;Have you already booked the tickets?;Have you booked the tickets?"], ["Yes, he has. He has just left.", "Has he just left?;Has he left?"], ["No, she hasn't. She hasn't called yet.", "Has she called yet?;Has she called?"], ["Yes, they have. They've already eaten.", "Have they eaten yet?;Have they already eaten?"], ["No, it hasn't. The film hasn't started yet.", "Has the film started yet?;Has the film started?"], ["I've just bought **a new dress**.", "What have you just bought?"], ["I've already seen **two** episodes.", "How many episodes have you already seen?;How many episodes have you seen?"], ["Yes, we have. We've already had lunch.", "Have you had lunch yet?;Have you already had lunch?"], ["No, I haven't. I still haven't unpacked.", "Have you unpacked yet?;Have you unpacked?"]]};
+/* ---------- ASK THE QUESTION: see the answer, type the question ---------- */
+const askNorm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\bwhat's\b/g, "what is").replace(/\bwhere's\b/g, "where is").replace(/\bwho's\b/g, "who is").replace(/\bhow's\b/g, "how is").replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+function askHint(input, q) {
+  const a = askNorm(input).split(" "), r = askNorm(q).split(" "), has = w => a.includes(w), aux = ["do", "does", "did", "am", "is", "are", "was", "were", "can", "could", "have", "has", "will", "would", "might", "may"];
+  const need = r.find(w => aux.includes(w));
+  const wh = ["what", "where", "when", "why", "who", "whose", "how"];
+  if (wh.includes(r[0]) && a[0] !== r[0]) return "Check the question word at the start. What is the bold part about: a place, a time, a reason, a person, a thing?";
+  if (r[0] === "how" && ["much", "many", "old", "often", "long"].includes(r[1]) && a[1] !== r[1]) return "How …? Choose: how much, how many, how old, how often, how long.";
+  if (need && !has(need)) {
+    if ((need === "do" && has("does")) || (need === "does" && has("do"))) return "do or does? Look at the person: he / she / it → does.";
+    if ((need === "is" && has("are")) || (need === "are" && has("is")) || (need === "am" && (has("is") || has("are")))) return "am, is or are? Look at the person.";
+    if ((need === "have" && has("has")) || (need === "has" && has("have"))) return "have or has? he / she / it → has.";
+    if (["do", "does", "did"].includes(need) && (has("is") || has("are") || has("am"))) return "This question has an action verb: use do / does / did, not am / is / are.";
+    return "One helping word is missing or different. Which tense is the answer in?";
+  }
+  if (need && a.indexOf(need) !== r.indexOf(need)) return "Check the word order: (question word) + helping verb + who + verb?";
+  if (has("i") && r.includes("you")) return "You are asking another person: I → you, my → your.";
+  if (has("my") && r.includes("your")) return "You are asking another person: my → your.";
+  if (has("does") && a.some(w => w.length > 3 && /s$/.test(w) && !r.includes(w))) return "After does the verb has no -s.";
+  return "Almost. Check every word of the question against the answer.";
+}
+function askGame(ids) {
+  const all = ids.filter(id => ASKQ[id]).flatMap(id => ASKQ[id].map(x => ({ id, a: x[0], q: x[1].split(";") })));
+  if (!all.length) return toast("No questions here yet.");
+  const pool = shuffle(all).slice(0, 10), done = []; let i = 0, score = 0;
+  const show = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b class=\"askb\">$1</b>");
+  const draw = () => {
+    if (i >= pool.length) {
+      if (score >= 14) addPts(3, null, "ask");
+      return endScreen("Ask the question", `<h2>${done.filter(d => d.st !== "bad").length} / ${pool.length} questions</h2><p>${score >= 14 ? "+3 bonus!" : "Get 14 points or more for a bonus."}</p><div class="brev">${done.map(d => `<div class="br-r ${d.st === "ok" ? "br-ok" : d.st === "mid" ? "br-mid" : "br-bad"}">${show(d.it.a)}<div>→ <b>${esc(d.it.q[0])}</b></div>${d.st === "mid" ? `<div>First try: <s>${esc(d.first)}</s></div>` : ""}</div>`).join("")}</div>`, "ask", ids);
+    }
+    const it = pool[i]; let tries = 0, first = "", over = false;
+    const part = /\*\*/.test(it.a);
+    app().innerHTML = header("❓ Ask the question", BACK) + `<section class="card"><div class="lbl">${i + 1} of ${pool.length} · ${T(it.id).icon} ${esc(T(it.id).name)}</div>
+      <p class="hint">${part ? "Ask about the bold part." : "Ask the question for this answer."}</p><div class="q">${show(it.a)}</div>
+      <div class="typed"><input id="ans" autocomplete="off" spellcheck="false" placeholder="Write the question"><button class="primary" id="go">Check</button></div><div id="fb"></div></section>`;
+    const inp = $("#ans"); inp.focus();
+    const end = st => { over = true; done.push({ it, st, first }); $("#fb").innerHTML += `<div class="row center"><button class="primary" id="nx">Next →</button></div>`; $("#nx").onclick = () => { i++; draw(); }; };
+    const check = () => {
+      if (over) return; const v = inp.value.trim(); if (!v) return;
+      const ok = it.q.some(q => askNorm(q) === askNorm(v));
+      tries++; if (tries === 1) first = v;
+      mark({ q: it.a, topic: it.id }, ok);
+      if (ok) {
+        const p = tries === 1 ? 2 : 1; score += p; addPts(p, it.id, "ask");
+        const tip = !/\?$/.test(v) ? " Don't forget the question mark ?" : v[0] !== v[0].toUpperCase() ? " Start with a capital letter." : "";
+        $("#fb").innerHTML = `<div class="good">✓ Yes! +${p}${tip}</div>`; end(tries === 1 ? "ok" : "mid");
+      } else if (tries >= 4) { $("#fb").innerHTML = `<div class="bad">The question is: <b>${esc(it.q[0])}</b></div>`; end("bad"); }
+      else $("#fb").innerHTML = `<div class="bad">${esc(askHint(v, it.q[0]))}</div>`;
+    };
+    $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+  };
+  draw();
+}
+GAMES.push({ id: "ask", name: "Ask the question", icon: "❓", desc: "You see the answer. Write the question." });
+Object.keys(ASKQ).forEach(id => { if (!T(id)) return; [TOPIC_GAMES, typeof TG_ALL !== "undefined" ? TG_ALL : null].forEach(m => { if (m) m[id] = ["ask"].concat((m[id] || []).filter(g => g !== "ask")); }); });
+if (typeof applyOff === "function") applyOff();
+/* ---------- MY ANSWERS (typed only) ---------- */
+let LASTQ = "";
+function logTyped(e) {
+  const el = e.target;
+  if (e.type === "keydown" ? !(e.key === "Enter" && !e.shiftKey && /^(INPUT|TEXTAREA)$/.test(el.tagName)) : !el.closest("button")) return;
+  const fields = [...document.querySelectorAll("#app input:not([type=checkbox]):not([type=radio]), #app textarea")]
+    .filter(f => !["fn", "why", "fbT", "jgIn"].includes(f.id) && !f.disabled && f.value.trim() && f.value !== f.defaultValue);
+  if (!fields.length) return;
+  const bar = document.querySelector("#app .bar");
+  const g = bar ? (bar.querySelector("h1,h2,.bar-t") || bar).textContent.trim() : "Sounds";
+  const got = fields.map(f => {
+    const card = f.closest(".card, .fcard, .step") || document.querySelector("#app");
+    const qEl = card.querySelector(".q, .tfw, .wrongline") || card.querySelector("h2, p, .lbl");
+    const q = qEl ? [...qEl.childNodes].filter(n => n.nodeName !== "BUTTON").map(n => n.textContent).join("").trim().slice(0, 160) : "";
+    const fb = card.querySelector("#fb, .fb");
+    return { f, card, q, a: f.value.trim().slice(0, 300), before: fb ? fb.innerText : "" };
+  });
+  setTimeout(() => {
+    S.ans = S.ans || [];
+    got.forEach(x => {
+      const fb = x.card.querySelector("#fb, .fb");
+      let r = fb && fb.isConnected && fb.innerText !== x.before ? fb.innerText : "";
+      r = r.replace(/My version is also right ✓|Next →/g, "").replace(/\s+/g, " ").trim().slice(0, 200);
+      const same = S.ans.find(o => o.d === today() && o.g === g && o.q === x.q && o.a === x.a);
+      if (same) { if (r) same.r = r; } else S.ans.push({ d: today(), g, q: x.q, a: x.a, r });
+    });
+    S.ans = S.ans.slice(-400); save();
+  }, 80);
+}
+document.addEventListener("click", logTyped, true);
+document.addEventListener("keydown", logTyped, true);
+function weekAnswers(ws, we) {
+  const list = (S.ans || []).filter(x => x.d >= dkey(ws) && x.d <= dkey(we));
+  if (!list.length) return "";
+  return "\n\nMy answers this week:" + [...new Set(list.map(x => x.g))].map(g => "\n\n" + g + "\n" +
+    list.filter(x => x.g === g).map(x => `- ${x.q}\n  me: ${x.a}${x.r ? "\n  game: " + x.r : ""}`).join("\n")).join("");
+}
+
+</script><script>go("home");</script></body></html>

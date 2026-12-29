@@ -239,9 +239,6 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .bcell.here{box-shadow:0 0 0 3px var(--gold)}
 .token{position:absolute;top:-10px;right:-4px;font-style:normal;font-size:1.3rem}
 .dice{font-size:2.6rem;line-height:1}
-.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.bcell2{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:80px;padding:8px;font-weight:600;font-size:.92rem}
-.bcell2.hit{background:#FFF2CC;border-color:var(--gold)}
 /* home like Tolik's: two big choices */
 .center-t{text-align:center;margin-top:26px}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -634,8 +631,6 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 @media (max-width:480px){.bar .fbk{padding:4px 7px;font-size:.95rem;margin-right:4px}}
 .pv-hop{animation:pvHop 2.4s ease-in-out infinite}
 @keyframes pvHop{0%{transform:translate(0,0)}25%{transform:translate(18px,-8px)}50%{transform:translate(36px,0)}75%{transform:translate(54px,-8px)}100%{transform:translate(72px,0)}}
-.bingo-check{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.6)}
-.bingo.free{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .wchips span.wchip{cursor:default}
 .expect{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(160,140,220,.35);backdrop-filter:blur(8px)}
 .expect p{margin:6px 0;line-height:1.45}
@@ -789,6 +784,11 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 .ask{padding:2px 11px;min-height:0;font-size:.9rem;vertical-align:middle}.askbox{display:flex;flex-direction:column;gap:8px;margin:8px 0}.askbox input{padding:10px;border-radius:10px;border:1px solid #ccc;font-size:16px}
 a.save{display:inline-block;text-decoration:none;text-align:center}
 @media (min-width:701px){.tower-wrap .blk{width:200px;height:42px}}
+.predone a.save,.predone a.save-a{display:none}[hidden]{display:none!important}mark{background:#E9F9A8;border-radius:5px;padding:0 3px}.model{line-height:1.6;text-align:left}
+.gm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:8px 0 18px}.gm-r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.6);color:#161620;font:inherit;text-align:left;opacity:.6}.gm-r.on{opacity:1}.gm-r i{flex:none;position:relative;width:40px;height:24px;border-radius:12px;background:#C9C9D6}.gm-r i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.gm-r.on i{background:#6952EB}.gm-r.on i::after{transform:translateX(16px)}
+.ex-l{margin-top:6px;font-weight:400;font-size:.95rem;color:#4A4A5E}.clock-list .ex-l{margin:2px 0 6px}.pr-ex{margin:8px auto;max-width:420px;line-height:1.5;color:#2c2c3a}
+.brev{max-height:46vh;overflow-y:auto;text-align:left;margin:10px 0}.br-r{padding:7px 10px;margin:6px 0;border-radius:10px;border-left:4px solid;line-height:1.45}.br-bad{background:#FFEDEE;border-color:#D9485F}.br-ok{background:#ECF8EC;border-color:#3E9B55}.br-mid{background:#FFF7DC;border-color:#D9A514}.askb{background:#E9F9A8;border-radius:5px;padding:0 4px}
+.rev-note{margin:18px 10px 4px;font-size:.98rem;line-height:1.45;text-align:center}.rev-note a{display:inline-block;padding:4px 2px;font-weight:700;color:inherit;text-underline-offset:3px}
 </style></head><body><div id="app"></div>
 <script>
 /* =====================================================================
@@ -807,7 +807,7 @@ const SPELL_IPA = {"bird": "bɜːd", "first": "fɜːst", "shirt": "ʃɜːt", "th
 const MY_PR = [["listened to", "ˈlɪsnd tə", "the t is silent: LIS-nd", "26.12.26"], ["chapter", "ˈtʃæptə", "ch = /tʃ/, a = /æ/ as in cat: CHAP-ter", "26.12.26"], ["pupils", "ˈpjuːpəlz", "u = /juː/", "26.12.26"], ["event", "ɪˈvent", "stress on -VENT", "26.12.26"], ["the exam", "ðiː ɪɡˈzæm", "the before a vowel = /ðiː/", "08.12.26"], ["exam", "ɪɡˈzæm", "x = /ɡz/, stress on -ZAM", "08.12.26"], ["crepes", "kreps", "thin pancakes: e = /e/ as in bed, one syllable", "Lesson 20"], ["sky / ski", "skaɪ / skiː", "sky = /aɪ/, ski = /iː/", "Lesson 20"], ["skiing", "ˈskiːɪŋ", "i = /iː/: SKEE-ing", "Lesson 20"], ["skating", "ˈskeɪtɪŋ", "a = /eɪ/, as in late", "Lesson 20"], ["early", "ˈɜːli", "ear = /ɜː/, as in bird", "20.10.26"], ["clothes", "kləʊðz", "one syllable: /kləʊðz/, not clo-thes", "08.12.26"], ["cafe", "ˈkæfeɪ", "two syllables, e = /eɪ/", "03.11.26"], ["warm", "wɔːm", "ar after w = /ɔː/", "22.09.26"], ["St Petersburg", "seɪnt ˈpiːtəzbɜːɡ", "Saint /seɪnt/, stress on PE-, -burg /bɜːɡ/", "05.12.26"], ["task", "tɑːsk", "a = /ɑː/ in British English", "04.08.26"], ["alcohol", "ˈælkəhɒl", "stress on AL-, say the h", "17.11.26"], ["great", "ɡreɪt", "ea = /eɪ/ here. Greet = /ɡriːt/", "07.04.26"], ["tap", "tæp", "a = /æ/, as in bag, fan", "Lesson 20"], ["often", "ˈɒfn", "the t is silent", "24.01.26"], ["correct", "kəˈrekt", "stress on -RECT, o = /ə/", "04.08.26"], ["clients", "ˈklaɪənts", "cli = /klaɪ/", "27.10.26"], ["know VS now", "nəʊ · naʊ", "know /əʊ/, now /aʊ/", "27.10.26"], ["results", "rɪˈzʌlts", "s = /z/, u = /ʌ/", "03.02.26"], ["course", "kɔːs", "our = /ɔː/, no r", "24.11.26"], ["soup", "suːp", "ou = /uː/", "Lesson 20"], ["gloves", "ɡlʌvz", "o = /ʌ/, as in love", "22.09.26"], ["thigh", "θaɪ", "th = /θ/, gh is silent", "13.10.26"], ["rubbish", "ˈrʌbɪʃ", "u = /ʌ/", "19.09.26"], ["chess", "tʃes", "ch = /tʃ/, e = /e/", "08.09.26"], ["guide", "ɡaɪd", "the u is silent", "17.02.26"], ["bouquet", "buˈkeɪ", "French word: the t is silent", "28.04.26"], ["whole", "həʊl", "the w is silent, sounds like hole", "07.07.26"], ["floor / door", "flɔː · dɔː", "oor = /ɔː/", "16.07.26"], ["journalist", "ˈdʒɜːnəlɪst", "our = /ɜː/", "08.11.25"], ["both", "bəʊθ", "o = /əʊ/, th = /θ/", "17.11.26"], ["Thursday", "ˈθɜːzdeɪ", "th = /θ/, ur = /ɜː/", "20.10.26"], ["through", "θruː", "ough = /uː/", "17.11.26"], ["purchase", "ˈpɜːtʃəs", "-chase = /tʃəs/, not chase", "17.11.26"], ["assistant", "əˈsɪstənt", "stress on -SIS-", "17.11.26"], ["own", "əʊn", "ow = /əʊ/, not /aʊ/", "17.11.26"], ["charger", "ˈtʃɑːdʒə", "ar = /ɑː/, g = /dʒ/", "17.11.26"], ["entrance", "ˈentrəns", "stress on EN-", "03.11.26"], ["theory", "ˈθɪəri", "th = /θ/, eo = /ɪə/", "24.11.26"], ["term", "tɜːm", "er = /ɜː/", "24.11.26"], ["turkey", "ˈtɜːki", "ur = /ɜː/, as in Thursday", "08.12.26"], ["twelve", "twelv", "e = /e/", "08.12.26"], ["wore", "wɔː", "ore = /ɔː/", "08.12.26"], ["per cent", "pəˈsent", "stress on CENT", "20.10.26"], ["perfume", "ˈpɜːfjuːm", "er = /ɜː/, stress on PER-", "20.10.26"], ["audio", "ˈɔːdiəʊ", "au = /ɔː/", "20.10.26"], ["late VS later", "leɪt · ˈleɪtə", "a = /eɪ/ in both", "20.10.26"], ["gas", "ɡæs", "a = /æ/", "27.10.26"], ["electricity", "ɪˌlekˈtrɪsəti", "stress on -TRI-", "13.10.26"], ["nail salon", "neɪl ˈsælɒn", "ai = /eɪ/, salon /ˈsælɒn/", "13.10.26"], ["bun", "bʌn", "u = /ʌ/", "13.10.26"], ["mountains", "ˈmaʊntənz", "ou = /aʊ/", "13.10.26"], ["service", "ˈsɜːvɪs", "er = /ɜː/", "13.10.26"], ["half", "hɑːf", "the l is silent", "22.09.26"], ["melon", "ˈmelən", "e = /e/, stress on ME-", "22.09.26"], ["quantity", "ˈkwɒntəti", "qua = /kwɒ/", "22.09.26"], ["guess VS guest", "ɡes · ɡest", "the u is silent in both", "19.09.26"], ["castle", "ˈkɑːsl", "the t is silent", "19.09.26"], ["tour", "tʊə", "our = /ʊə/", "19.09.26"], ["Korean", "kəˈriːən", "stress on -RE-", "08.09.26"], ["chose", "tʃəʊz", "o_e = /əʊ/", "08.09.26"], ["ate", "et", "/et/ (or /eɪt/)", "04.08.26"], ["hotel", "həʊˈtel", "stress on -TEL", "08.09.26"], ["broke", "brəʊk", "o_e = /əʊ/", "04.08.26"], ["burnt", "bɜːnt", "ur = /ɜː/", "04.08.26"], ["caught", "kɔːt", "augh = /ɔː/", "04.08.26"], ["found", "faʊnd", "ou = /aʊ/", "04.08.26"], ["adults", "ˈædʌlts", "stress on AD-", "16.07.26"], ["nose VS noise", "nəʊz · nɔɪz", "o_e = /əʊ/, oi = /ɔɪ/", "07.07.26"], ["pizza", "ˈpiːtsə", "zz = /ts/", "07.07.26"], ["yogurt", "ˈjɒɡət", "o = /ɒ/", "30.06.26"], ["syrup", "ˈsɪrəp", "y = /ɪ/", "30.06.26"], ["hour", "ˈaʊə", "the h is silent", "30.06.26"], ["heating", "ˈhiːtɪŋ", "ea = /iː/", "23.06.26"], ["glass", "ɡlɑːs", "a = /ɑː/", "16.06.26"], ["cow", "kaʊ", "ow = /aʊ/", "02.06.26"], ["cereal", "ˈsɪəriəl", "like serial", "26.05.26"], ["cover", "ˈkʌvə", "o = /ʌ/", "26.05.26"], ["handle", "ˈhændl", "a = /æ/", "26.05.26"], ["colour", "ˈkʌlə", "o = /ʌ/", "26.05.26"], ["item", "ˈaɪtəm", "i = /aɪ/", "26.05.26"], ["cardigan", "ˈkɑːdɪɡən", "ar = /ɑː/", "26.05.26"], ["jumper", "ˈdʒʌmpə", "u = /ʌ/", "26.05.26"], ["aunt", "ɑːnt", "au = /ɑː/", "24.04.26"], ["sofa", "ˈsəʊfə", "o = /əʊ/", "24.04.26"], ["exhausted", "ɪɡˈzɔːstɪd", "h is silent, au = /ɔː/", "14.04.26"], ["dirt", "dɜːt", "ir = /ɜː/", "14.04.26"], ["Easter", "ˈiːstə", "ea = /iː/", "14.04.26"], ["journey", "ˈdʒɜːni", "our = /ɜː/", "14.04.26"], ["stadium", "ˈsteɪdiəm", "a = /eɪ/", "07.04.26"], ["opposite", "ˈɒpəzɪt", "stress on OP-", "07.04.26"], ["front", "frʌnt", "o = /ʌ/", "31.03.26"], ["climb", "klaɪm", "the b is silent", "28.03.26"], ["relatives", "ˈrelətɪvz", "stress on REL-", "24.03.26"], ["world", "wɜːld", "or after w = /ɜː/", "10.03.26"], ["novel", "ˈnɒvl", "o = /ɒ/", "10.03.26"], ["sauce", "sɔːs", "au = /ɔː/", "10.03.26"], ["fridge", "frɪdʒ", "dge = /dʒ/", "17.02.26"], ["nervous", "ˈnɜːvəs", "er = /ɜː/", "03.02.26"], ["Lyceum", "laɪˈsiːəm", "stress on -CE-", "03.02.26"], ["Arctic", "ˈɑːktɪk", "ar = /ɑː/", "03.02.26"], ["machine", "məˈʃiːn", "ch = /ʃ/", "13.12.25"], ["build", "bɪld", "the u is silent", "13.12.25"], ["industry", "ˈɪndəstri", "stress on IN-", "13.12.25"], ["concert", "ˈkɒnsət", "stress on CON-", "20.12.25"], ["same VS some", "seɪm · sʌm", "a_e = /eɪ/, o = /ʌ/", "14.11.25"], ["character", "ˈkærəktə", "ch = /k/", "01.11.25"], ["live VS life", "lɪv · laɪf", "i = /ɪ/ vs i_e = /aɪ/", "27.09.25"], ["quite", "kwaɪt", "i_e = /aɪ/", "27.09.25"], ["mushrooms", "ˈmʌʃrʊmz", "u = /ʌ/", "27.09.25"], ["tall", "tɔːl", "al = /ɔː/", "27.09.25"]];
 const DEFTOPICS = ["home", "chores", "time", "food", "money", "mall", "edu", "school", "life", "mfhome", "mfcafe", "mfphr"];
 const LAST = {"dates": ["26.12.26", "Lesson 20"], "words": [["crayfish", "раки", 0], ["to fall asleep", "засыпать", 0], ["preparation", "подготовка", 0], ["a Russian language teacher", "учитель русского языка", 0], ["a statement", "утверждение", 0], ["it depends (on)", "это зависит (от)", 0], ["ambitious", "целеустремлённый, амбициозный", 0], ["a difference", "разница", 0], ["an opportunity", "возможность", 0], ["to put effort into sth", "прилагать усилия", 0], ["a change", "изменение", 0], ["state schools", "государственные школы", 0], ["choices", "выбор, варианты", 0], ["an influential person", "влиятельный человек", 0], ["a successful person", "успешный человек", 0], ["icy roads", "заледенелые дороги", 0], ["a journalist", "журналист", 0], ["a puddle", "лужа", 0], ["an opinion", "мнение", 0], ["a matter of practice", "вопрос практики", 0], ["international", "международный", 0], ["to show off", "хвастаться", 0], ["rude", "грубый", 0], ["communication", "общение", 0]], "speak": ["Are pupils today more ambitious than pupils 20 years ago? Why do you think so?", "What opportunities are there in a big city that you can't find in a small town?", "Are you good at explaining things? What is easier for you to explain?", "What do you put a lot of effort into these days?", "What is the biggest difference between state schools now and when you were at school?", "Is it easy for you to fall asleep? What do you do before you go to sleep?", "What was a big change in your life this year?", "Do young people have more choices now than 20 years ago? It depends on what?"]};
-const BINGO = ["because","for example","to be honest","actually","I think","in my opinion","first of all","anyway","also"];
+
 /* ---------- modules ---------- */
 const TOPIC_GAMES = {}, HUNT = {}, SORTS = {}, MEMO = {}, WSEARCH = {}, DIALOGS = {}, DIALOG_TASKS = {}, BOARD_EXPECT = {"past": ["Past Simple: went, bought, saw · didn't + verb · Did you …?"], "pc": ["Present Continuous for now: I'm + -ing · Present Simple for usually"], "plans": ["Fixed plans: I'm meeting … on Friday · I'm going to …"], "comp": ["Comparatives: bigger than, more expensive than, better / worse"], "can": ["Can you …? Could you …? · I can / I can't + verb"], "poss": ["my / mine, your / yours, Tom's"], "vp": ["want / would like + to · enjoy / like + -ing"], "sa": ["Short answers: Yes, I do. / No, I'm not. / Yes, she did."], "shop": ["How much is / are …? · a kilo of, a carton of · some / any"], "art": ["a / an for one new thing, the when we both know which one"], "irr": ["Past Simple of irregular verbs: go → went, buy → bought"]};
 const LETTER_PARTS = [], BUILD = [], JUDGE = [], BOARD = [["🌤️", "My life", "What do you usually do at the weekend?"], ["🎯", "My life", "What are you going to do next month?"], ["😊", "My life", "What makes you happy at home?"], ["📚", "My life", "Why are you learning English?"], ["🗓️", "My life", "What did you do last New Year?"], ["🏙️", "My life", "What do you like about your city?"]], DIALOG_MIX = [{"title": "In a clothes shop", "place": "street", "who": ["agent", "me"], "steps": [{"say": "Good morning! Can I help you?", "task": "Say you're just looking.", "o": ["I'm just looking, thanks."], "e": "Can I help you? → I'm just looking, thanks."}, {"say": "No problem. Let me know if you need anything.", "task": "You like a jumper. Ask if you can try it on.", "o": ["Excuse me, can I try this jumper on?", "Can I try this on, please?"], "e": "Can I try … on?"}, {"say": "Of course. The changing rooms are at the back of the shop.", "task": "It's too small. Ask for a bigger size.", "o": ["It's a bit small. Do you have it in a bigger size?", "Have you got this in a medium?"], "e": "Do you have it in …? / Have you got …?"}, {"say": "Here you are, a medium. Anything else?", "task": "Say no and ask how much it is.", "o": ["No, thanks. How much is that?", "No, that's all, thanks. How much is it?"], "e": "Anything else? → No, thanks. How much is that?"}, {"say": "It's 3,500 roubles. How would you like to pay?", "task": "Say how you want to pay.", "o": ["By card, please.", "Can I pay in cash?"], "e": "pay by card · pay in cash"}]}, {"title": "Where is the lift?", "place": "street", "who": ["friend", "me"], "steps": [{"say": "Excuse me, can you help me? I'm looking for the changing rooms.", "task": "You work here. Say where they are (next to …).", "o": ["Yes, of course. The changing rooms are next to the shoe shop.", "They're at the back of the shop, next to the mirrors."], "e": "the + a place both people know: the changing rooms, the lift"}, {"say": "Thank you! And where can I find a café?", "task": "Say it's on the second floor. Tell them to take the lift.", "o": ["There's a café on the second floor. Take the lift, it's just over there.", "Go upstairs. The café is on the second floor, opposite the cinema."], "e": "a café (one of many) · on the second floor · take the lift"}, {"say": "Where is the lift, please?", "task": "Show the way: go straight on, then turn left.", "o": ["Go straight on and turn left. The lift is next to the main entrance.", "Follow me. Let's go together."], "e": "Go straight on. · Turn left / right. · Follow me."}, {"say": "Great, thanks a lot!", "task": "Answer politely.", "o": ["You're welcome! Have a nice day.", "No problem. Enjoy your shopping!"], "e": "You're welcome!"}]}, {"title": "At the café", "place": "cafe", "who": ["colleague", "me"], "steps": [{"say": "Hi! What can I get you?", "task": "Order a latte. Use I'd like…", "o": ["Hi! I'd like a latte, please.", "Can I have a latte, please?"], "e": "I'd like … / Can I have …?"}, {"say": "Sure. Hot or iced?", "task": "Choose and say what milk you want.", "o": ["Hot, please. With whole milk.", "Iced, please, with oat milk."], "e": "hot or iced · whole milk"}, {"say": "Would you like it sweetened with syrup? We have vanilla or caramel.", "task": "Say no, but ask what the cake comes with.", "o": ["No syrup, thanks. What does the cheesecake come with?", "No, thank you. Does the cheesecake come with cream?"], "e": "sweetened with · comes with"}, {"say": "It comes with fresh berries. It's homemade!", "task": "Order it and ask how much everything is.", "o": ["Great, I'll have a piece of cheesecake too. How much is that?", "Sounds good! One cheesecake, please. How much is it all together?"], "e": "I'll have … · How much is that?"}]}, {"title": "A very high bill", "place": "office", "who": ["agent", "me"], "steps": [{"say": "Good morning, customer service. How can I help you?", "task": "Say you're calling about your gas bill.", "o": ["Good morning. I'm calling about my gas bill.", "Hello. I have a question about my gas bill."], "e": "I'm calling about …"}, {"say": "What seems to be the problem?", "task": "Complain: the bill is very high this month.", "o": ["My bill is very high this month. I usually pay about 1,000 roubles, but now it's 5,000!", "The bill is too high. I think there's a mistake."], "e": "a high bill · usually (Present Simple) · but now"}, {"say": "I'm very sorry. I'm checking your account now… Yes, there's a mistake.", "task": "Ask what they are going to do.", "o": ["OK. Are you going to correct the bill?", "So what are you going to do? Can I get a refund?"], "e": "Are you going to …? · ask for a refund"}, {"say": "We're correcting it now, and we're offering you a discount next month.", "task": "Thank them and end the call.", "o": ["Thank you very much. That's very kind. Goodbye!", "Great, thanks for your help. Have a good day!"], "e": "End politely."}]}, {"title": "Have you seen my keys?", "place": "street", "who": ["neighbour", "me"], "steps": [{"say": "have you seen my keys? I can't find them anywhere.", "task": "Say no and ask if these are his (on the table).", "o": ["No, I haven't. Are these your keys? They're on the table.", "No. Are these yours?"], "e": "your keys = yours"}, {"say": "No, they aren't mine. Mine have a red key ring.", "task": "Say whose they are: your mum's.", "o": ["Oh, then they're my mum's. They're hers.", "Ah, these are Mum's keys. They're hers."], "e": "my mum's · hers"}, {"say": "And whose is this black umbrella?", "task": "Say it's yours.", "o": ["It's mine! I bought it last week.", "That's my umbrella. It's mine."], "e": "my umbrella = mine"}, {"say": "Found them! They were in my coat pocket.", "task": "React and say something nice.", "o": ["Phew, that's good! Let's go, we're late.", "Great! Next time put them in your bag."], "e": "React and end the chat."}]}], REACTS = [{"who": "👩‍🦰 Your friend Lena", "n": "We moved to a spacious flat with a big balcony!", "ok": [0, 5, 4], "m": "That sounds great!", "L": "Lessons 1–3"}, {"who": "🧔 Your friend Tom", "n": "I bought a soft blanket and a new armchair for the living room. It's so cosy now.", "ok": [4, 1, 0], "m": "That sounds lovely!", "L": "Lessons 1–3"}, {"who": "👨 Your friend Max", "n": "Our neighbour plays the drums every night until two.", "ok": [7, 6], "m": "That sounds awful!", "L": "Lessons 1–3"}, {"who": "👩‍🦳 Mum", "n": "The heating doesn't work, and the engineer can't come until Monday.", "ok": [7, 6], "m": "That sounds awful!", "L": "Lessons 1–5, 8, 11"}, {"who": "🧔 Your friend Tom", "n": "I spent the whole Saturday doing the laundry and ironing the clothes.", "ok": [8, 6], "m": "That sounds boring!", "L": "Lessons 1–5, 8, 11"}, {"who": "👩‍🦰 Your friend Lena", "n": "We take turns now: I cook and my husband washes the dishes.", "ok": [0, 1], "m": "That sounds great!", "L": "Lessons 1–5, 8, 11"}, {"who": "👨 Your friend Max", "n": "I repaired the washing machine myself. I watched a video online!", "ok": [0, 5, 2], "m": "That sounds great!", "L": "Lessons 1–5, 8, 11"}, {"who": "👩‍🦰 Your friend Lena", "n": "We rented a boat and went boating on the lake. There was a light breeze.", "ok": [4, 0, 3, 1], "m": "That sounds lovely!", "L": "Lessons 6–10"}, {"who": "👨 Your friend Max", "n": "We went sightseeing and visited an old castle with a guide.", "ok": [2, 0, 5], "m": "That sounds interesting!", "L": "Lessons 6–10"}, {"who": "👩‍🦳 Mum", "n": "The heat was terrible, and the trip was exhausting.", "ok": [7, 6], "m": "That sounds awful!", "L": "Lessons 6–10"}, {"who": "🧔 Your friend Tom", "n": "My relatives came round, and we had a picnic in the countryside.", "ok": [4, 1, 3], "m": "That sounds lovely!", "L": "Lessons 6–10"}, {"who": "👩‍🦳 Mum", "n": "Grandma made raspberry pie with a little cream for all the family.", "ok": [4, 1, 0], "m": "That sounds lovely!", "L": "Lessons 3, 5, 11–13"}, {"who": "👩‍🦰 Your friend Lena", "n": "I bought an air fryer. Chicken thighs are ready in 20 minutes!", "ok": [0, 2, 5], "m": "That sounds great!", "L": "Lessons 3, 5, 11–13"}, {"who": "🧔 Your friend Tom", "n": "I opened a carton of milk, and it was old. I had no breakfast.", "ok": [6, 7], "m": "That sounds bad!", "L": "Lessons 3, 5, 11–13"}, {"who": "👨 Your friend Max", "n": "The shop gave me a 30 per cent discount on a new jacket.", "ok": [0, 1, 5], "m": "That sounds great!", "L": "Lessons 12–14"}, {"who": "👩‍🦳 Mum", "n": "Our electricity bill is very high this month.", "ok": [6, 7], "m": "That sounds bad!", "L": "Lessons 12–14"}, {"who": "👩‍🦰 Your friend Lena", "n": "I complained about my order, and they gave me a refund.", "ok": [0, 1], "m": "That sounds great!", "L": "Lessons 12–14"}, {"who": "🧔 Your friend Tom", "n": "I'm saving money for a trip to Japan.", "ok": [0, 5, 2], "m": "That sounds great!", "L": "Lessons 12–14"}, {"who": "👩‍🦰 Your friend Lena", "n": "The lift wasn't working, so we walked to the fifth floor with the shopping.", "ok": [7, 6], "m": "That sounds awful!", "L": "Lessons 5, 15–16"}, {"who": "👨 Your friend Max", "n": "There's a new food court on the top floor of the shopping centre with twenty cafés.", "ok": [0, 2, 3], "m": "That sounds great!", "L": "Lessons 5, 15–16"}, {"who": "👩‍🦳 Mum", "n": "I waited in the queue at the information desk for forty minutes.", "ok": [8, 6, 7], "m": "That sounds boring!", "L": "Lessons 5, 15–16"}, {"who": "🧔 Your friend Tom", "n": "I passed my driving test at the first attempt!", "ok": [0, 5], "m": "That sounds great!", "L": "Lessons 17–19"}, {"who": "👩‍🦰 Your friend Lena", "n": "I'm doing an online course in chemistry. We do experiments in the kitchen!", "ok": [2, 3, 0], "m": "That sounds interesting!", "L": "Lessons 17–19"}, {"who": "👨 Your friend Max", "n": "I failed my maths exam, and I have to take it again.", "ok": [6, 7], "m": "That sounds bad!", "L": "Lessons 17–19"}, {"who": "👩‍🦳 Mum", "n": "My colleague is writing a thesis about bees.", "ok": [2], "m": "That sounds interesting!", "L": "Lessons 17–19"}, {"who": "🧔 Your friend Tom", "n": "My classmates from primary school found me online, and we're meeting on Friday.", "ok": [4, 0, 3], "m": "That sounds lovely!", "L": "Lessons 20–21"}, {"who": "👩‍🦰 Your friend Lena", "n": "I read some research: children who speak two languages solve problems faster.", "ok": [2], "m": "That sounds interesting!", "L": "Lessons 20–21"}, {"who": "👨 Your friend Max", "n": "My son got the best marks in his class this term.", "ok": [0, 5, 4], "m": "That sounds great!", "L": "Lessons 20–21"}, {"who": "👩‍🦳 Mum", "n": "It was drizzling all week, so I stayed at home with an audiobook.", "ok": [8, 1, 4], "m": "That sounds boring!", "L": "Lessons 4–16"}, {"who": "🧔 Your friend Tom", "n": "I got a gym membership and I go at least three times a week.", "ok": [0, 1], "m": "That sounds great!", "L": "Lessons 4–16"}, {"who": "👨 Your friend Max", "n": "I was so clumsy today: I broke two mugs and got a bruise.", "ok": [6, 7, 3], "m": "That sounds bad!", "L": "Lessons 4–16"}, {"who": "👩‍🦰 Your friend Lena", "n": "We went to a bathhouse and a sauna by a lake in winter.", "ok": [4, 0, 3, 2], "m": "That sounds lovely!", "L": "Lessons 4–16"}], RX_WORDS = ["That sounds great!", "That sounds nice!", "That sounds interesting!", "That sounds fun!", "That sounds lovely!", "That sounds amazing!", "That sounds bad!", "That sounds awful!", "That sounds boring!"], SCENES = [], ARR = [], ROUNDS = [];
@@ -1029,6 +1029,7 @@ function go(screen, arg) {
 }
 
 /* ---------- HOME ---------- */
+const REVIEW_NOTE = true;   // reminder to leave a review: set to false once it is left
 function home() {
   ADAPT = false; LASTGAME = null; HUB = null;
   const ws = weekStart(), wp = weekPts(ws);
@@ -1051,8 +1052,9 @@ function home() {
     <div class="days">${days}</div>
     <p class="hint">${wp >= WEEK_GOAL ? "Goal reached this week. Brilliant! Show your report at the lesson." : "Play a little before the lesson. 30 points a week is the goal."}</p>
   </section>
+  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовала своего учителя новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="https://kate-english.github.io/game-zone/otzyv/#trainer" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
   ${lastWords().length ? `<section class="card center"><b>📒 ${esc(LAST.dates[0])}: ${lastWords().length} new words</b>
-    <div class="row center"><button class="primary" onclick="rules('last')">Words</button>${(LAST.speak || []).length ? `<button class="ghost" onclick="HUB=null;startGame('spin',['last'])">Speak</button>` : ""}${lastPr().length ? `<button class="ghost" onclick="go('sounds')">Say it</button>` : ""}</div></section>` : ""}
+    <div class="row center"><button class="primary" onclick="rules('last')">Words</button>${(LAST.speak || []).length && !isOff("spin") ? `<button class="ghost" onclick="HUB=null;startGame('spin',['last'])">Speak</button>` : ""}${lastPr().length ? `<button class="ghost" onclick="go('sounds')">Say it</button>` : ""}</div></section>` : ""}
   <h2 class="sec center-t">What do you want to do?</h2>
   <div class="big6">
     <button class="bigtile alt" onclick="go('games')"><span class="ic">🎮</span><b>Activities</b><small>Games with live previews</small></button>
@@ -1078,7 +1080,8 @@ const GEN = { id: "gen", icon: "📝", name: "Everyday English", from: "All less
 const TI = id => id === "gen" ? GEN : T(id);
 let HUB = null;
 const HUBI = { mix: { icon: "🌈", name: "Mix of all", sub: "All topics together" }, random: { icon: "🎲", name: "Random topic", sub: "A new surprise every time" } };
-function kindIds(kind) {
+function kindIds(kind) { const all = kindIdsAll(kind); if (kind !== "gram" && kind !== "voc") return all; return all.filter(id => (TOPIC_GAMES[id] || []).length); }
+function kindIdsAll(kind) {
   if (kind === "spk") return TOPICS.filter(t => (t.speak || []).length).map(t => t.id);
   if (kind === "mis") { const n = {}; live().forEach(m => n[m.t] = (n[m.t] || 0) + 1); return Object.keys(n).sort((a, b) => n[b] - n[a]); }
   return KINDS[kind].ids;
@@ -1094,7 +1097,7 @@ function hubPick(kind) {
   return p;
 }
 function hubGames(kind, topic) {
-  if (KINDS[kind].games) return KINDS[kind].games.slice();
+  if (KINDS[kind].games) return KINDS[kind].games.filter(g => !isOff(g));
   const ids = Array.isArray(topic) ? topic : HUBI[topic] ? kindIds(kind) : [topic];
   const out = [];
   ids.forEach(id => (TOPIC_GAMES[id] || []).forEach(g => { if (!out.includes(g)) out.push(g); }));
@@ -1104,6 +1107,8 @@ function topicsList(kind) {
   VIA = null; ADAPT = false; LASTGAME = null; HUB = null; KIND = kind || KIND;
   const p = hubPick(KIND), sel = selOf(p), one = sel && sel.length === 1;
   const t = !sel ? HUBI[p.topic] : one ? TI(sel[0]) : { icon: "🧩", name: sel.length + " topics", from: sel.map(id => TI(id).name).join(" · ") };
+  if (Array.isArray(p.topic) && !hubGames(KIND, p.topic).length) { p.topic = "mix"; return topicsList(KIND); }
+  if (p.game !== "any" && isOff(p.game)) p.game = "any";
   const games = hubGames(KIND, p.topic), single = games.length === 1;
   const g = single ? G(games[0]) : p.game === "any" ? { icon: "✨", name: "Any game" } : G(p.game);
   const kids = kindIds(KIND);
@@ -1119,7 +1124,7 @@ function topicsList(kind) {
       <p class="hint">Real sentences from our lessons. Type the correct version: every fix adds a block to your tower. New ones come first.</p></section>`;
   else if (one && TI(sel[0]).rule) side = `<section class="card hubrule"><div class="lbl">📌 The rule in short · ${esc(t.from)}</div><div class="rule">${TI(sel[0]).rule}</div></section>
     ${mine && KIND !== "spk" ? `<button class="ghost hubmis" onclick="hubMine('${sel[0]}')">🧱 My mistakes on this topic <small>${mine}</small></button>` : ""}`;
-  else if (KIND === "spk") side = `<section class="card hubstats"><div class="lbl">How it works</div><p class="hint">Say your answers out loud. Spin & speak uses the questions of the topics you choose. Talk it through, the board game and bingo mix all our topics.</p></section>`;
+  else if (KIND === "spk") side = `<section class="card hubstats"><div class="lbl">How it works</div><p class="hint">Say your answers out loud. Spin & speak uses the questions of the topics you choose. Talk it through, the board game mix all our topics.</p></section>`;
   else side = `<section class="card hubstats"><div class="lbl">Your progress in ${secName}</div>
       <div class="hs-row"><div><b>${learnt}</b><small>answers you know</small></div><div><b>${again}</b><small>to practise again</small></div><div><b>${played}/${kids.length}</b><small>topics played</small></div></div>
       <p class="hint">${p.topic === "mix" ? "Mix of all gives you more of what you got wrong and of the topics you haven't played yet." : p.topic === "random" ? "Random topic picks one topic for you each time." : "Tip: tick the topics of your next lesson."}</p></section>`;
@@ -1218,7 +1223,7 @@ function preview(id) {
 }
 function gamesList() {
   VIA = null; HUB = null;
-  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && (topicsOf(id).length || SPEAK.includes(id)));
+  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && !isOff(id) && (topicsOf(id).length || SPEAK.includes(id)));
   app().innerHTML = header("🎮 Activities") + `<p class="hint">Choose an activity and play. It picks the questions for you: a mix at first, then more of what you got wrong and of the topics you haven't played yet.</p>
   <div class="acts">${ids.map(id => `<button class="act" onclick="go('game','${id}')">${preview(id)}<span class="act-t"><b>${G(id).icon} ${G(id).name}</b><small>${G(id).desc}</small><em class="tag">${TRAINS[id] || "Grammar + Words"}</em></span></button>`).join("")}</div>`;
 }
@@ -1257,7 +1262,7 @@ function rules(id) {
 function speakHub() {
   HUB = null;
   app().innerHTML = header("🗣️ Speaking") + `<p class="hint">Say your answers out loud. You can record a voice message and send it to Kate.</p>
-  <div class="grid">${SPEAK.map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
+  <div class="grid">${SPEAK.filter(g => !isOff(g)).map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
 }
 
 /* ---------- TOWER SETUP ---------- */
@@ -1279,9 +1284,9 @@ function startGame(gid, ids) {
   if (ADAPT && SPECIAL.includes(gid) && !BACKLIST) { const all = topicsOf(gid).map(t => t.id); if (all.length > 1) ids = [pickTopic(all)]; }
   BACKLIST = false;
   if (ids[0] === "__speak") ids = gid === "spin" ? TOPICS.map(t => t.id) : ids;
-  ({ house: house, whose: whose, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
+  ({ ask: askGame, house: house, whose: whose, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
      skyjump: skyjump, hunt: hunt, sort: sortGame, letter: letter, door: door, build: build, judge: judge, tf: tfGame, guess: guess,
-     board: board, bingo: bingo, wordsearch: wordsearch, scene: scene, react: react, alias: alias })[gid](ids);
+     board: board, wordsearch: wordsearch, scene: scene, react: react, alias: alias })[gid](ids);
 }
 function endScreen(title, lines, gid, ids) {
   app().innerHTML = header(title, BACK) + `<section class="card center"><div class="end-ic">🎉</div>${lines}
@@ -1518,6 +1523,7 @@ function tower(ids) {
 
 /* ---------- BLITZ (Grammar only) ---------- */
 function blitz(ids) {
+  BLOG.length = 0;
   let pool = smartPick(itemsFor(ids, "mc"), 30);
   if (!pool.length) return toast("No questions here yet.");
   let t = 60, right = 0, wrong = 0, qi = 0, timer, lock = false;
@@ -1532,7 +1538,7 @@ function blitz(ids) {
       <div class="opts">${shuffle(it.o).map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
     document.querySelectorAll("#bq .opt").forEach(b => b.onclick = () => {
       if (lock) return; lock = true; const ok = b.dataset.v === it.o[0] || (it.ok && it.ok.includes(b.dataset.v));
-      mark(it, ok);
+      mark(it, ok); BLOG.push({ q: it.q, a: b.dataset.v, right: it.o[0], ok });
       if (ok) { right++; addPts(1, it.topic, "blitz"); b.classList.add("right"); setTimeout(next, 250); }
       else { wrong++; b.classList.add("wrong"); document.querySelectorAll("#bq .opt").forEach(x => { if (x.dataset.v === it.o[0]) x.classList.add("right"); }); setTimeout(next, 1100); }
       $("#br").textContent = right; $("#bw").textContent = wrong;
@@ -1543,7 +1549,7 @@ function blitz(ids) {
     clearInterval(timer); const key = ids.slice().sort().join("+"); const best = S.best[key] || 0;
     if (right > best) { S.best[key] = right; save(); }
     if (right >= 10) addPts(3, null, "blitz");
-    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids);
+    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids); blitzReview();
   };
   CLEANUP = () => clearInterval(timer);
   next();
@@ -1728,7 +1734,7 @@ function clock(ids) {
   timer = setInterval(() => { time--; const t = $("#t"); if (t) t.textContent = time; if (time <= 0) finish(false); }, 1000);
   const finish = ok => { clearInterval(timer); if (ok) addPts(3, null, "clock");
     endScreen("Beat the clock", `<h2>${ok ? "All matched with " + time + "s left!" : "Time's up!"}</h2><p>${matched} of ${pairs.length} pairs${ok ? " · +3 bonus" : ""}</p>
-      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span></div>`).join("")}</div>`, "clock", ids); };
+      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span>${exLine(x.p[0])}</div>`).join("")}</div>`, "clock", ids); };
   CLEANUP = () => clearInterval(timer);
 }
 
@@ -1755,15 +1761,1840 @@ function memory(ids) {
 }
 
 /* ---------- SPIN & SPEAK ---------- */
-function wordsFor(id, n = 9) {
-  const t = T(id); if (!t) return [];
-  let c = [];
-  if (id === "iv") c = VERBS.map(v => v[1].split(" / ")[0]);
-  (t.pairs || []).forEach(p => c.push(DEFTOPICS.includes(id) || id === "tr" || id === "ru" || id === "last" ? p[0] : (p[0] + " " + p[1]).replace(/ …|… /g, " ").trim()));
-  if (SORTS[id]) SORTS[id].items.forEach(x => c.push(x[0]));
-  if (HUNT[id]) c = c.concat(HUNT[id].yes);
-  c = [...new Set(c)].filter(w => w.length <= 32);
-  return shuffle(c).slice(0, n);
+/* Every speaking question: words to use (taken from its answer) and one possible answer. */
+const SPEAK_WORDS = {
+"Are pupils today more ambitious than pupils 20 years ago? Why do you think so?": [
+"more ambitious",
+"good marks",
+"good job",
+"more choices",
+"more tired"
+],
+"What opportunities are there in a big city that you can't find in a small town?": [
+"more opportunities",
+"better jobs",
+"interesting courses",
+"quieter and cheaper",
+"less choice"
+],
+"Are you good at explaining things? What is easier for you to explain?": [
+"quite good at",
+"explain how to",
+"simple words",
+"give examples",
+"try again"
+],
+"What do you put a lot of effort into these days?": [
+"put a lot of effort into",
+"keep my flat tidy",
+"sleep more",
+"after work",
+"a matter of practice"
+],
+"What is the biggest difference between state schools now and when you were at school?": [
+"different now",
+"more computers",
+"bigger than",
+"fewer subjects",
+"everything by hand"
+],
+"Is it easy for you to fall asleep? What do you do before you go to sleep?": [
+"not always easy",
+"fall asleep",
+"have a shower",
+"read a little",
+"look at my phone",
+"open the window"
+],
+"What was a big change in your life this year?": [
+"a new routine",
+"started to study",
+"hard to find",
+"easier",
+"feel more confident"
+],
+"Do young people have more choices now than 20 years ago? It depends on what?": [
+"have more choices",
+"study online",
+"work from home",
+"it depends on",
+"be difficult"
+],
+"Look around your room. Name five things and say whose they are.": [
+"is mine",
+"are Tom's",
+"is ours",
+"is hers",
+"isn't mine",
+"my brother's"
+],
+"Tell me about something in your flat that is only yours.": [
+"is only mine",
+"write my plans",
+"reads it",
+"in my drawer",
+"is mine",
+"don't take it"
+],
+"Did you or Tom lose something this year? Whose was it? What happened?": [
+"Tom lost",
+"not his",
+"mine",
+"left it",
+"called the bus company",
+"didn't find"
+],
+"Describe your bag: what's in it, and is everything yours?": [
+"black and quite big",
+"my keys",
+"my phone",
+"isn't mine",
+"my friend's",
+"give it back"
+],
+"Who in your family has the best things? Tell me about their things.": [
+"My sister's",
+"Her coat",
+"Her kitchen things",
+"Mine",
+"her scarf"
+],
+"Tell me about a present you got. Whose present was the best?": [
+"a warm blanket",
+"from a friend",
+"her present",
+"every evening",
+"My present",
+"hers"
+],
+"Tom left his things everywhere in the living room. Ask him politely to tidy up.": [
+"can you",
+"please",
+"on the sofa",
+"on the floor",
+"Could you",
+"Thank you"
+],
+"The heating isn't working. Ask Tom to call the engineer.": [
+"isn't working",
+"Can you",
+"the engineer",
+"Could you",
+"today",
+"make some tea"
+],
+"You can't find your keys. Ask someone to help you look for them.": [
+"can you help me",
+"can't find",
+"Could you",
+"under the sofa",
+"check my bag",
+"in my coat pocket"
+],
+"A friend is staying with you. She asks: can I use the kitchen, the washing machine, the wi-fi? Play both people.": [
+"Can I use",
+"Of course you can",
+"not after ten",
+"could I have",
+"Sure, no problem",
+"Make yourself at home"
+],
+"What can't you do at home without help? Who helps you?": [
+"can't move",
+"can't repair",
+"ask a friend",
+"call a plumber",
+"can change"
+],
+"Make five polite requests for your family before New Year.": [
+"Can you",
+"Could you",
+"Thank you so much"
+],
+"What can you repair yourself at home?": [
+"can repair",
+"can sew",
+"change a battery",
+"can fix",
+"can't repair",
+"call a professional"
+],
+"What can't you do in the kitchen?": [
+"can't make",
+"can cook",
+"too difficult",
+"can't cut",
+"can bake",
+"ask her"
+],
+"Can you ask a neighbour for help? What for?": [
+"can ask",
+"can ask her",
+"water my plants",
+"borrow a ladder",
+"Could she"
+],
+"A problem at home. What was the problem? What did you do? Who helped you?": [
+"was leaking",
+"on the floor",
+"turned off",
+"called a plumber",
+"helped me",
+"took an hour"
+],
+"Tell me about the last time you drove or rode somewhere.": [
+"drove anywhere",
+"went by car",
+"drove",
+"looked at the map",
+"was busy",
+"arrived late"
+],
+"Did you enjoy your last holiday? Why or why not?": [
+"enjoyed it",
+"went to",
+"was warm",
+"was good",
+"didn't work",
+"came back"
+],
+"Where did you go last weekend? What did you do?": [
+"went to",
+"walked a lot",
+"took photos",
+"cooked dinner",
+"stayed at home",
+"watched a film"
+],
+"What did you make for dinner recently?": [
+"made chicken soup",
+"bought vegetables",
+"cut the carrots",
+"cooked everything",
+"was very tasty",
+"had some"
+],
+"What time did you get up today? What did you have for breakfast?": [
+"got up",
+"had a shower",
+"had breakfast",
+"ate porridge",
+"drank coffee",
+"left home"
+],
+"When did you last laugh a lot? What happened?": [
+"laughed a lot",
+"told me",
+"got into",
+"couldn't get out",
+"showed me",
+"laughed for"
+],
+"Tell me about your summer: five moments you remember.": [
+"swam in a lake",
+"ate fresh berries",
+"visited friends",
+"sat outside",
+"slept in",
+"got caught"
+],
+"Did you ever miss a train, bus or flight? What happened?": [
+"missed a train",
+"got up",
+"ran to",
+"left",
+"arrived",
+"bought another"
+],
+"What do you usually do at the weekend?": [
+"usually sleep",
+"clean the flat",
+"go shopping",
+"meet friends",
+"cook something",
+"relax at home"
+],
+"Do you prefer a busy weekend or a quiet weekend? Why?": [
+"prefer a quiet",
+"very busy",
+"rest",
+"stay at home",
+"is fun",
+"only sometimes"
+],
+"What is your favourite thing to do when you have time off?": [
+"walk slowly",
+"have time off",
+"read in bed",
+"cook new dishes",
+"helps me relax",
+"don't check"
+],
+"Do you like spending time outside? What do you usually do?": [
+"like being",
+"usually walk",
+"sit on a bench",
+"go out",
+"short walk"
+],
+"How often did your family have a holiday when you were a child?": [
+"had a holiday",
+"usually went",
+"stayed there",
+"played outside",
+"loved it"
+],
+"Did you enjoy your last holiday? Why?": [
+"did",
+"needed a rest",
+"slept a lot",
+"walked by",
+"tried local food",
+"didn't think"
+],
+"What did you eat at the last party you went to?": [
+"ate some salad",
+"a piece of",
+"was also",
+"had two",
+"was delicious",
+"drank"
+],
+"How long did you sleep last night?": [
+"slept for",
+"went to bed",
+"woke up",
+"didn't sleep",
+"was too warm"
+],
+"Did you go away anywhere last summer? Who did you go with?": [
+"went away",
+"went with",
+"went by train",
+"stayed in",
+"walked in",
+"cooked together"
+],
+"My last weekend. Where did you go? Who were you with? What did you do?": [
+"went to",
+"was with",
+"visited a museum",
+"had lunch",
+"went home",
+"watched a series"
+],
+"My best holiday. Where did you go and when? Where did you stay? What did you see?": [
+"was in",
+"went to",
+"stayed in",
+"saw old",
+"swam every day",
+"felt very happy"
+],
+"A special holiday in my family. What do you celebrate? What did you do last time? What did you eat?": [
+"put up",
+"made salads",
+"ate mandarins",
+"opened presents",
+"went to bed"
+],
+"Tell me about the last time you broke something.": [
+"broke something",
+"was washing up",
+"fell out of",
+"broke into",
+"picked them up",
+"threw them away"
+],
+"What did you buy this month? Where did you buy it?": [
+"bought a pair",
+"bought them",
+"chose",
+"paid by card",
+"weren't cheap",
+"wear them"
+],
+"Tell me about a dream you remember.": [
+"remember a dream",
+"was late",
+"couldn't find",
+"ran up",
+"woke up",
+"felt happy"
+],
+"When did you last forget something important?": [
+"forgot",
+"saw",
+"felt bad",
+"called her",
+"wasn't angry",
+"write dates"
+],
+"What did you bring home from your last trip?": [
+"brought home",
+"local cheese",
+"took",
+"gave",
+"ate them"
+],
+"Who taught you to cook? What did you learn first?": [
+"grandmother taught",
+"learned to",
+"burned",
+"laughed",
+"made soup",
+"still cook"
+],
+"What's on your shopping list this week? Say how much of everything.": [
+"a loaf of",
+"a bottle of",
+"a kilo of",
+"some cheese",
+"a few",
+"a packet of"
+],
+"Tell me a recipe you love. What do you need for it?": [
+"apple pie",
+"some flour",
+"three eggs",
+"a little",
+"a few apples",
+"put it"
+],
+"Market or supermarket: where do you buy vegetables? Why?": [
+"in the supermarket",
+"near my home",
+"prefer the market",
+"fresher",
+"taste better",
+"more expensive"
+],
+"Tell me about the last time you bought clothes. Did you try them on?": [
+"bought clothes",
+"bought a",
+"tried it on",
+"was a bit",
+"asked for",
+"fits me"
+],
+"What healthy food do you always have at home?": [
+"always have",
+"apples and bananas",
+"some yoghurt",
+"a few",
+"some vegetables",
+"always a little"
+],
+"Look out of the window. What is happening now? Say six sentences.": [
+"is walking",
+"are playing",
+"is carrying",
+"is falling",
+"are waiting",
+"is sitting"
+],
+"Open a photo on your phone. What are the people doing?": [
+"are sitting",
+"is drinking",
+"is laughing",
+"is looking at",
+"is bringing",
+"is having"
+],
+"What are you reading at the moment? Do you like it?": [
+"am reading",
+"is looking for",
+"am enjoying it",
+"every evening"
+],
+"What is your family doing right now, do you think?": [
+"is cooking",
+"is probably working",
+"is travelling",
+"is definitely sleeping",
+"always does"
+],
+"Guess what's happening: think of a place and say six facts. Who can guess it?": [
+"are standing",
+"is showing",
+"is eating",
+"is getting",
+"is looking for",
+"is starting"
+],
+"What is changing in your life this year?": [
+"is changing",
+"am learning",
+"am getting up",
+"am trying",
+"am spending"
+],
+"What are you reading or watching at the moment?": [
+"am watching",
+"am also reading",
+"is getting",
+"am not sleeping"
+],
+"What are you working on this month?": [
+"am working on",
+"am learning",
+"practising",
+"am sorting out",
+"is taking"
+],
+"What are you doing this weekend? Day, time, people.": [
+"am meeting",
+"are going",
+"am cleaning",
+"are having"
+],
+"What are you doing on New Year's Eve?": [
+"am staying",
+"are coming",
+"are cooking",
+"are opening",
+"are going"
+],
+"Tell me about your plans for the January holidays.": [
+"am having",
+"am visiting",
+"am going",
+"am not working",
+"might also"
+],
+"Invite me somewhere. Then I say no politely and you suggest another time.": [
+"Are you free",
+"are going",
+"to come",
+"No problem",
+"How about",
+"Great, see you"
+],
+"Tell me three fixed plans and two ideas for next year.": [
+"am starting",
+"am visiting",
+"am taking",
+"Maybe I will",
+"I'd like to"
+],
+"Are you meeting anyone this week? Who, where and when?": [
+"am meeting",
+"are meeting",
+"seven o'clock",
+"near the metro",
+"am seeing",
+"are going"
+],
+"What are you doing this weekend?": [
+"am going",
+"am having",
+"am not doing",
+"am just relaxing"
+],
+"Who are you meeting this week? Where?": [
+"am meeting",
+"am seeing",
+"for coffee",
+"am visiting",
+"are cooking",
+"her place"
+],
+"Are you going anywhere for the New Year holidays?": [
+"am going",
+"am travelling",
+"am staying",
+"for three days",
+"am coming back"
+],
+"My week: plans. What are you doing this week? Who are you meeting? Are you free at the weekend?": [
+"am working",
+"am meeting",
+"am having",
+"I am free",
+"let's meet"
+],
+"Describe your favourite shopping centre: what is there and where?": [
+"a food court",
+"a bookshop",
+"the lift",
+"some clothes shops",
+"the first floor",
+"The cinema"
+],
+"Tell me about a shop near your home. What can you buy there?": [
+"a small shop",
+"The shop",
+"a loaf of bread",
+"The woman",
+"a friendly person"
+],
+"Describe your kitchen. Use a / an and the.": [
+"a white table",
+"the window",
+"a fridge",
+"a cooker",
+"The fridge",
+"an old clock"
+],
+"Tell me about a café you like. What do you usually order?": [
+"a little café",
+"The coffee",
+"a cappuccino",
+"an apple cake",
+"The waiter",
+"a quiet place"
+],
+"Describe a photo on your phone. Use a / an for new things and the after that.": [
+"a dog",
+"an old bench",
+"The dog",
+"the bench",
+"a girl",
+"The girl"
+],
+"Ask me five yes/no questions about my week. I answer, then you answer mine.": [
+"Did you have",
+"Are you",
+"Do you work",
+"Did you cook",
+"Can you"
+],
+"Answer with a short answer and one more sentence: Are you reading a book now? Do you do sport? Did you go out yesterday?": [
+"Yes, I am",
+"No, I don't",
+"Yes, I did",
+"in the evening",
+"made dinner"
+],
+"Make three Do you…? and three Are you…? questions for your friend.": [
+"Do you",
+"Are you",
+"it's your turn"
+],
+"My Christmas tree: this year I learned to… Tell me about it.": [
+"learned to",
+"decided to",
+"enjoyed making",
+"wants to"
+],
+"Next year I want to…: three wishes for 2027.": [
+"want to",
+"would like to",
+"hope to",
+"am planning to",
+"enjoy being"
+],
+"What do you enjoy doing in winter?": [
+"enjoy drinking",
+"reading",
+"like walking",
+"love watching",
+"don't mind staying"
+],
+"What do you hate doing at home?": [
+"hate washing",
+"don't like ironing",
+"don't mind cooking",
+"enjoy watering",
+"try to do"
+],
+"What do you need to do before New Year?": [
+"need to",
+"want to",
+"have to",
+"would like to",
+"mustn't forget to"
+],
+"What did you try to do this year for the first time?": [
+"tried to",
+"managed to",
+"started to",
+"kept falling",
+"didn't want to"
+],
+"What do you enjoy doing on winter evenings?": [
+"enjoy sitting",
+"like reading",
+"watching series",
+"love cooking",
+"avoid going"
+],
+"What do you want to learn next year?": [
+"want to learn",
+"would like to",
+"hope to",
+"am going to"
+],
+"New Year in my family. Where do you celebrate? What do you enjoy doing? What do you want to do next year?": [
+"celebrate at home",
+"enjoy decorating",
+"making salads",
+"love giving",
+"want to",
+"hope to"
+],
+"Compare: skiing or ice skating? (exciting)": [
+"more exciting than",
+"faster",
+"more beautiful",
+"cheaper",
+"easier",
+"most enjoyable"
+],
+"Compare: shopping online or in a shopping centre? (cheap, fast)": [
+"faster than",
+"cheaper",
+"better",
+"more convenient"
+],
+"Compare: a big New Year party or a quiet evening at home? (relaxing)": [
+"more relaxing than",
+"noisier",
+"more tiring",
+"funnier",
+"better"
+],
+"Compare: English or Russian? (hard, beautiful)": [
+"easier than",
+"harder",
+"more difficult",
+"more beautiful",
+"shorter"
+],
+"Compare your life now and five years ago. Say five sentences.": [
+"simpler",
+"busier than",
+"more confident",
+"better",
+"happier with",
+"less than"
+],
+"Schools now and 20 years ago: better or worse? Class sizes, exams, ways of teaching.": [
+"more modern",
+"bigger than",
+"more stressful",
+"better",
+"more important",
+"worse"
+],
+"Compare two people in your family: who is sportier, more patient, more active?": [
+"sportier than",
+"faster",
+"more patient",
+"most active",
+"busier than"
+],
+"Compare: winter in St Petersburg or winter in Moscow? (cold, dark, beautiful)": [
+"darker than",
+"wetter",
+"colder",
+"snowier",
+"more beautiful"
+],
+"How many pupils were there in your class? Are classes bigger or smaller now?": [
+"about thirty",
+"are similar",
+"bigger",
+"often noisy",
+"smaller class",
+"easier to learn"
+],
+"Do you still talk to your old classmates?": [
+"still talk to",
+"send messages",
+"don't meet",
+"busier than",
+"remember funny"
+],
+"What did you try hard to do this year? Was it easier than you thought?": [
+"tried hard to",
+"harder than",
+"more nervous",
+"a bit easier",
+"better at"
+],
+"What did you believe when you were a child? What do you believe now?": [
+"believed that",
+"knew everything",
+"very old",
+"believe that",
+"never stop learning",
+"quite young"
+],
+"Who helps you to solve problems? Are you better at it now?": [
+"helps me to",
+"calmer than",
+"better at",
+"think first",
+"easier than"
+],
+"What do you do at least once a week?": [
+"clean the kitchen",
+"once a week",
+"call my family",
+"go shopping",
+"wash my clothes",
+"walk in the park"
+],
+"What is easier for you: to explain your ideas in a message or when you speak?": [
+"easier for me",
+"think about",
+"correct mistakes",
+"sometimes forget",
+"quicker",
+"friendlier"
+],
+"Is the population of your home town getting bigger or smaller? Why?": [
+"getting bigger",
+"more new",
+"more cars",
+"more families",
+"busier than"
+],
+"What is better: shopping online or in a shopping centre?": [
+"better",
+"quicker",
+"more fun",
+"safer"
+],
+"Languages in my life. Which languages are the most important? Did you try to learn another language? What are the benefits?": [
+"the most important",
+"tried to learn",
+"harder than",
+"travelling",
+"meeting people"
+],
+"School then and now. What was your school like? Were classes bigger or smaller? Is school better or worse now?": [
+"quite small",
+"smaller than",
+"better computers",
+"more exams",
+"better",
+"more stressful"
+],
+"Growing up. Where did you grow up? What was good about it? Is it better for children now?": [
+"a quiet place",
+"safer",
+"greener",
+"played outside",
+"more clubs",
+"better now"
+],
+"Winter in St Petersburg. What do you do in winter? Is it colder than in Moscow? What is nicer: skiing or a walk in the snow?": [
+"walk",
+"warmer than",
+"colder",
+"nicer than"
+],
+"Compare: being a pupil or being a university student? (easy, stressful, fun, busy)": [
+"easier than",
+"busier",
+"more stressed",
+"more fun",
+"freer"
+],
+"Compare: primary school or the last years at school? (difficult, interesting, boring)": [
+"easier",
+"more interesting",
+"more difficult",
+"more exams",
+"more boring",
+"more independent"
+],
+"Compare: your classmates at school or your classmates at university? (friendly, noisy, serious)": [
+"noisier than",
+"more serious",
+"friendlier",
+"younger",
+"funnier"
+],
+"Compare: growing up with brothers and sisters or growing up as the only child? (noisy, lonely, happy)": [
+"noisier",
+"quieter",
+"less lonely",
+"happier",
+"easier"
+],
+"Compare: explaining your ideas in Russian or explaining your ideas in English? (easy, difficult, tiring)": [
+"easier than",
+"slower",
+"more tiring",
+"more careful",
+"simpler"
+],
+"Compare: solving a problem alone or solving a problem with a friend? (fast, easy, interesting)": [
+"more interesting",
+"better",
+"faster",
+"much better"
+],
+"Compare: doing research or writing about your research? (interesting, boring, useful)": [
+"more interesting than",
+"slower",
+"more boring",
+"more useful",
+"read your results"
+],
+"Compare: Monday mornings or Friday evenings? (happy, bad, good)": [
+"happier than",
+"more tired",
+"more relaxed",
+"the worst",
+"the best"
+],
+"Hot take: Good marks are more important than good friends at school. Do you agree? Why?": [
+"I don't agree",
+"feel happier",
+"more useful than",
+"On the other hand",
+"later"
+],
+"Hot take: Pupils today are lazier than pupils twenty years ago. Do you agree?": [
+"I'm not sure",
+"lazier",
+"differently",
+"faster",
+"less patient",
+"depends on"
+],
+"Hot take: AI is better at explaining ideas than a teacher. Do you agree?": [
+"I partly agree",
+"more patient",
+"again and again",
+"better",
+"more human",
+"prefer a teacher"
+],
+"Hot take: Growing up in a small town is better than growing up in a big city. Do you agree?": [
+"I agree",
+"safer",
+"quieter",
+"more opportunities",
+"better",
+"harder"
+],
+"Hot take: It is easier to solve problems alone than to ask for help. Do you agree?": [
+"I don't agree",
+"faster",
+"make more mistakes",
+"try first",
+"too difficult"
+],
+"Hot take: It is more important to try hard than to be clever. Do you agree?": [
+"I agree",
+"lazy",
+"try hard",
+"better",
+"easier",
+"practice"
+],
+"Better or worse now than when you were at school? Class sizes, exams, schools. Give a reason and an example.": [
+"more difficult",
+"bigger than",
+"better",
+"For example"
+],
+"Better or worse now? Degree subjects, universities, ways of teaching. Use five comparatives + than.": [
+"more modern",
+"more degree subjects",
+"more practical",
+"more easily",
+"more expensive"
+],
+"Are classes bigger now? Is it harder for a teacher to explain ideas to thirty pupils?": [
+"bigger now",
+"harder",
+"noisier",
+"less time",
+"much better"
+],
+"Do pupils try harder now, or are they lazier?": [
+"try hard",
+"more exams",
+"more stress",
+"lazier",
+"harder than",
+"depends on"
+],
+"Are marks more important now than ten years ago? Why?": [
+"very important",
+"more important",
+"harder to get",
+"matter too"
+],
+"Is it easier to do research now? What about AI?": [
+"much easier",
+"faster",
+"help you to",
+"need to check",
+"make mistakes"
+],
+"I think exams are easier now. Do you agree?": [
+"I don't think so",
+"different",
+"more topics",
+"shorter",
+"more nervous",
+"not easier"
+],
+"Tell me about your flat in St Petersburg: the rooms, the size, your favourite corner.": [
+"not very big",
+"a kitchen",
+"a bedroom",
+"cosy and light",
+"by the window",
+"a soft chair"
+],
+"Tell me about the family house in Kazan: the rooms, the garden, the furniture.": [
+"bigger than",
+"three bedrooms",
+"a garden",
+"apple trees",
+"old but comfortable",
+"a wooden table"
+],
+"Who does the housework in your home? Who cooks, cleans and repairs things?": [
+"share the housework",
+"does the cooking",
+"does the cleaning",
+"do the washing",
+"call someone"
+],
+"Which housework do you love? Which do you hate?": [
+"love cooking",
+"watering the plants",
+"hate ironing",
+"cleaning the oven",
+"takes too long",
+"only when"
+],
+"Describe a typical day at home: morning, meals, evening.": [
+"make the bed",
+"have breakfast",
+"cook dinner",
+"do the washing-up",
+"relax on the sofa"
+],
+"Describe your dream home: where is it, and what is inside?": [
+"near a lake",
+"a wooden house",
+"big windows",
+"a spacious kitchen",
+"lots of bookshelves",
+"a small garden"
+],
+"Family routines: what traditions do you have at home?": [
+"family traditions",
+"have lunch together",
+"clean the whole",
+"bake a cake",
+"like these"
+],
+"What do you want to change in your flat? Why?": [
+"change the curtains",
+"old and dark",
+"lighter ones",
+"buy a new",
+"everywhere",
+"tidier"
+],
+"Do you have a lot of drawers at home? Do you keep them organised?": [
+"quite a few drawers",
+"try to keep",
+"full of",
+"sort it out"
+],
+"Do you like sitting in an armchair? Do you have one at home?": [
+"love sitting",
+"one at home",
+"soft and comfortable",
+"read there",
+"likes it too"
+],
+"Do you like sleeping under a blanket, even in summer?": [
+"like sleeping",
+"a very thin",
+"don't feel comfortable",
+"two warm blankets",
+"thick socks"
+],
+"Do you think that curtains are a necessary item at home?": [
+"very useful",
+"keep out",
+"keep the room",
+"they are necessary"
+],
+"How many mirrors do you have at home? Do you like mirrors?": [
+"three mirrors",
+"in the bathroom",
+"in the hall",
+"like mirrors",
+"look bigger"
+],
+"Do you often serve food in bowls or on flat plates?": [
+"serve soup",
+"in bowls",
+"flat plates",
+"like bowls",
+"easier to"
+],
+"Do you like unusual things for the kitchen: special mugs, plates, bowls? Or simple ones?": [
+"like simple",
+"everything",
+"unusual mugs",
+"a big mug",
+"my favourite"
+],
+"Do you have a lot of cupboards at home? What do you keep in them?": [
+"several cupboards",
+"keep plates",
+"packets of",
+"a big cupboard",
+"always full"
+],
+"Do you have an electric or a gas cooker? Are electric cookers safer?": [
+"an electric cooker",
+"safer than",
+"no open flame",
+"heats up",
+"always be careful"
+],
+"Do you prefer liquid soap or bar soap? Why?": [
+"prefer liquid soap",
+"cleaner",
+"easier to use",
+"gets soft",
+"less plastic",
+"better for nature"
+],
+"What is your favourite piece of furniture in the flat?": [
+"the sofa",
+"big and soft",
+"sit there",
+"drink tea",
+"sleep on it"
+],
+"Do you repair things yourself when they break, or do you call a professional?": [
+"repair small things",
+"use a screwdriver",
+"call a professional",
+"safer that way"
+],
+"Do you have a spacious kitchen? Is that important to you?": [
+"not very spacious",
+"would like",
+"enjoy cooking",
+"little space",
+"take turns"
+],
+"What do you want to change or improve in your flat? Why?": [
+"paint the walls",
+"change the lamp",
+"too dark",
+"more storage",
+"bigger and brighter"
+],
+"Can you let someone come round when your place is messy?": [
+"don't mind",
+"can come round",
+"tidy up",
+"put things away",
+"wash the cups"
+],
+"My flat in St Petersburg. What rooms are there? How big is it? Is it spacious? What is your favourite corner?": [
+"two rooms",
+"quite small",
+"warm and cosy",
+"next to the window",
+"a lamp"
+],
+"The house in Kazan. What is the house like? What is in the garden? Who lives there?": [
+"old and wooden",
+"a big kitchen",
+"apple trees",
+"flowers",
+"live there",
+"visit in summer"
+],
+"A typical day at home. What do you do in the morning? What do you eat? What do you do in the evening?": [
+"wake up",
+"eat porridge",
+"cook something simple",
+"watch a film",
+"read"
+],
+"My neighbours. Who lives next to you? Do you talk to them? Are they noisy or quiet?": [
+"young family",
+"say hello",
+"chat in the lift",
+"not very noisy",
+"cries at night",
+"very quiet"
+],
+"My dream home. Where is it? Is it a flat or a house? What rooms and furniture are there?": [
+"a small house",
+"two bedrooms",
+"a big kitchen",
+"a comfortable sofa",
+"a terrace"
+],
+"Who does the housework?. Who cooks and who cleans? Who repairs things? Do you take turns?": [
+"take turns",
+"cook dinner",
+"does the washing-up",
+"clean together",
+"tries to repair"
+],
+"Housework I love or hate. Which jobs do you enjoy? Which jobs do you avoid? Why?": [
+"enjoy cooking",
+"changing the sheets",
+"avoid cleaning",
+"ironing shirts",
+"take a long time",
+"get bored"
+],
+"News from my life. How have you felt lately? Who did you meet? What new thing did you try?": [
+"felt quite tired",
+"met an old friend",
+"talked for hours",
+"tried something new",
+"made bread"
+],
+"What was the dish of this autumn for you?": [
+"pumpkin soup",
+"cooked it",
+"warm and sweet",
+"add a little",
+"some cream",
+"liked it"
+],
+"How much fruit do you eat in a week? Which fruit?": [
+"quite a lot of",
+"a few apples",
+"some bananas",
+"lots of mandarins",
+"much",
+"a little"
+],
+"Food shopping. Where do you buy food? What do you always buy? Do you make a shopping list?": [
+"in a supermarket",
+"some milk",
+"a loaf of",
+"make a shopping list",
+"often forget"
+],
+"Which bills are the highest in your home in winter?": [
+"the electricity bill",
+"The heating",
+"quite expensive",
+"try to save",
+"switch off"
+],
+"Tell me about a time you complained in a shop, a café or online.": [
+"complained in a café",
+"was cold",
+"told the waiter",
+"said sorry",
+"brought a new",
+"gave us"
+],
+"Do you buy things in the sales? What did you buy last time?": [
+"buy things",
+"bought a warm coat",
+"a big discount",
+"half price",
+"try not to",
+"don't need"
+],
+"Cash or card: how do you usually pay? Why?": [
+"usually pay by card",
+"quick and easy",
+"don't need to",
+"a little cash",
+"doesn't work"
+],
+"Are you saving money for something now?": [
+"am saving",
+"put a little",
+"every month",
+"try not to",
+"going slowly"
+],
+"Tell me about the best discount you ever got.": [
+"ever got",
+"seventy per cent",
+"the last pair",
+"paid very little",
+"wore them"
+],
+"Which bakery near your home is the best? What do you buy there?": [
+"a small bakery",
+"the best",
+"usually buy",
+"cinnamon buns",
+"fresh in the morning",
+"a queue"
+],
+"Did you buy something that was poor quality? Did you complain?": [
+"bought a kettle",
+"poor quality",
+"stopped working",
+"took it back",
+"complained",
+"gave me a new"
+],
+"Is it easy for you to see that something fits you when you try it on?": [
+"Not always",
+"look in the mirror",
+"walk a bit",
+"sit down",
+"too tight",
+"ask for"
+],
+"Do you pay in cash or by card? Why?": [
+"usually pay",
+"faster than",
+"see all",
+"can control",
+"at small markets"
+],
+"What do you buy online? What do you never buy online?": [
+"buy books",
+"saves time",
+"never buy",
+"need to try",
+"fresh fish"
+],
+"Money and bills. How do you pay bills? Do you pay in cash or by card? How do you save money?": [
+"pay my bills",
+"once a month",
+"pay by card",
+"cook at home",
+"make a list",
+"wait for"
+],
+"Shopping online or in a shop?. What did you buy online last? Did you ever complain? What is better for you?": [
+"bought a lamp",
+"arrived quickly",
+"complained because",
+"returned the money",
+"better"
+],
+"Explain the way from the entrance of your favourite shopping centre to a café.": [
+"Go straight on",
+"Take the escalator",
+"turn left",
+"Walk past",
+"on your right",
+"opposite"
+],
+"You need batteries. Ask a shop assistant where they are.": [
+"Excuse me",
+"I'm looking for",
+"Where can I find",
+"next to",
+"by the till",
+"Thank you very much"
+],
+"Describe your street: what is next to, opposite and behind your house?": [
+"next to",
+"Opposite",
+"Behind",
+"on the corner",
+"between"
+],
+"You work at an information desk. A customer needs the toilets and a phone shop. Help them.": [
+"Hello, can I help you",
+"on the first floor",
+"next to",
+"on the ground floor",
+"Go straight on",
+"turn right"
+],
+"Tell me about a shopping centre in St Petersburg. Do you like it?": [
+"a big shopping centre",
+"many shops",
+"like it",
+"too crowded"
+],
+"Is there a shopping centre near your home? What is on the ground floor?": [
+"ten minutes away",
+"On the ground floor",
+"a chemist's",
+"Next to"
+],
+"Do you take the lift or the stairs? Why?": [
+"usually take",
+"only one floor",
+"take the lift",
+"use the escalator"
+],
+"What do you do when you can't find a shop in a mall?": [
+"look for a map",
+"can't find",
+"ask someone",
+"excuse me",
+"check the website"
+],
+"A shopping centre I know. Where is it? What shops are there? What is on each floor?": [
+"near the metro",
+"On the ground floor",
+"On the first floor",
+"On the top floor",
+"a cinema"
+],
+"The test I failed: what was it, what went wrong, did you take it again?": [
+"failed a driving test",
+"was too nervous",
+"forgot to",
+"took it again",
+"prepared better",
+"passed it"
+],
+"It was the hardest test, but I passed it. Tell me the story.": [
+"a physics exam",
+"studied for",
+"was very nervous",
+"difficult",
+"did my best",
+"passed it"
+],
+"How I got my driving licence: the course, the test, the first attempt.": [
+"did a course",
+"had lessons",
+"not too hard",
+"failed the driving",
+"passed it"
+],
+"How I wrote a thesis: the degree, the topic, the experiments.": [
+"wrote my thesis",
+"chose a topic",
+"did some experiments",
+"collected data",
+"wrote for weeks",
+"got my degree"
+],
+"Am I interested in science? What are you curious about now?": [
+"am interested in",
+"like reading",
+"curious about",
+"want to know",
+"forget things"
+],
+"“You don't need a degree today. You can learn everything online.” Do you agree?": [
+"I don't agree",
+"learn a lot",
+"need a degree",
+"gives you practice",
+"people to ask"
+],
+"What are you studying at the moment? How is it going?": [
+"am studying",
+"It is going",
+"am learning",
+"still difficult",
+"am getting better"
+],
+"Did you pass all your exams at the first attempt?": [
+"No, I didn't",
+"passed most of",
+"at the first attempt",
+"failed one",
+"studied again",
+"passed it"
+],
+"Do you feel nervous before exams?": [
+"Yes, I do",
+"feel nervous",
+"hands get cold",
+"calm down",
+"breathe slowly",
+"drink some water"
+],
+"Would you like to do an online course? Which one?": [
+"Yes, I would",
+"would like to",
+"useful and fun",
+"study in the evening",
+"don't want"
+],
+"Do you agree: you don't need a degree today, you can learn everything online?": [
+"I partly agree",
+"many good courses",
+"at your own pace",
+"without a teacher",
+"still necessary"
+],
+"The test I failed. What was the test? How did you prepare? What went wrong?": [
+"a driving test",
+"prepared for it",
+"watched videos",
+"was very nervous",
+"made a mistake",
+"failed"
+],
+"The hardest test I passed. What was it? Why was it hard? Did you do a course?": [
+"a maths exam",
+"wasn't much time",
+"didn't do a course",
+"studied at home",
+"helped me",
+"passed it"
+],
+"How I got my driving licence. When did you learn? Who taught you? When did you take the test?": [
+"learned to drive",
+"taught me",
+"took lessons",
+"took the test",
+"was afraid"
+],
+"How I wrote a thesis. What degree do you have? What was your thesis about? Did you do experiments?": [
+"have a degree",
+"was about",
+"did experiments",
+"wrote down",
+"was hard work"
+],
+"Am I interested in science?. What subjects did you like? Were you curious about science as a child? What are you curious about now?": [
+"liked biology",
+"was very curious",
+"asked many questions",
+"curious about",
+"learn languages"
+],
+"Do you still talk to your old classmates? Who was funnier, you or your best friend at school?": [
+"still talk to",
+"was funnier than",
+"told great stories",
+"was quieter",
+"more serious",
+"laugh together"
+],
+"What did you try hard to do this year? Was it easier or more difficult than you thought?": [
+"tried to",
+"more difficult than",
+"was afraid of",
+"feel more comfortable",
+"still need"
+],
+"What do you remember about primary school? Was it better or worse than your last years at school?": [
+"my first teacher",
+"easier",
+"more fun",
+"more stressful",
+"better"
+],
+"What was your research about at university? Was it more interesting than your lessons?": [
+"did research",
+"more interesting than",
+"did things myself",
+"longer",
+"more boring",
+"helped me"
+],
+"How do you feel about your work now? Do you feel happier about it than a year ago?": [
+"feel quite good",
+"more confident",
+"what to do",
+"tiring",
+"happier"
+],
+"What was good about growing up in your home town? What is better there for children now?": [
+"quiet and safe",
+"played outside",
+"knew our neighbours",
+"better schools",
+"more clubs",
+"better now"
+],
+"Who helps you to solve problems? Are you better at it now than five years ago?": [
+"help me",
+"better at",
+"stay calmer",
+"make a plan",
+"ask for help",
+"five years ago"
+],
+"Were your marks better at school or at university? Why?": [
+"better at school",
+"easier",
+"more difficult",
+"less time",
+"learned more"
+],
+"What do you do at least once a week? Is it more useful or more relaxing for you?": [
+"go for a walk",
+"once a week",
+"more relaxing",
+"clean the flat",
+"more useful",
+"do both"
+],
+"What are you going to do next month?": [
+"am going to",
+"am also going to",
+"am meeting",
+"are going to"
+],
+"What makes you happy at home?": [
+"A warm blanket",
+"make me happy",
+"a clean kitchen",
+"quiet evenings",
+"come round",
+"cook together"
+],
+"Why are you learning English?": [
+"am learning English",
+"want to travel",
+"talk to people",
+"also want to",
+"helps me at",
+"makes me feel"
+],
+"What did you do last New Year?": [
+"stayed at home",
+"made salads",
+"decorated the tree",
+"came over",
+"opened presents",
+"went for a walk"
+],
+"What do you like about your city?": [
+"like the old",
+"the parks",
+"many museums",
+"cosy cafés",
+"get around",
+"looks very beautiful"
+]
+};
+const SPEAK_MODELS = {
+"Are pupils today more ambitious than pupils 20 years ago? Why do you think so?": "I think they are more ambitious in some ways. Many pupils want good marks and a good job. They have more choices than before. But some are also more tired. It depends on the family and the school.",
+"What opportunities are there in a big city that you can't find in a small town?": "A big city gives you more opportunities. There are better jobs, universities and interesting courses. You can also go to concerts and museums. In a small town life is quieter and cheaper, but there is less choice.",
+"Are you good at explaining things? What is easier for you to explain?": "Yes, I think I am quite good at it. It is easier for me to explain how to cook something than to explain grammar. I use simple words and give examples. If people are confused, I try again.",
+"What do you put a lot of effort into these days?": "These days I put a lot of effort into my English. I also try to keep my flat tidy and sleep more. It is not easy after work, but I do a little every day. It is a matter of practice.",
+"What is the biggest difference between state schools now and when you were at school?": "State schools are different now. There are more computers and pupils use the internet. Classes are sometimes bigger than before. When I was at school, we had fewer subjects and we wrote everything by hand.",
+"Is it easy for you to fall asleep? What do you do before you go to sleep?": "It is not always easy for me to fall asleep. Before I go to sleep, I have a shower and read a little. I try not to look at my phone. Sometimes I open the window, because fresh air helps.",
+"What was a big change in your life this year?": "A big change for me this year was a new routine. I started to study English more often. At first it was hard to find time. Now it is easier, and I feel more confident when I speak.",
+"Do young people have more choices now than 20 years ago? It depends on what?": "I think they have more choices now. They can study online or work from home. But it depends on their money, their family and where they live. More choice is good, but it can also be difficult.",
+"Look around your room. Name five things and say whose they are.": "The blue chair is mine. The books on the table are Tom's. The big lamp is ours. The green bag is hers, my friend forgot it. The old guitar isn't mine, it is my brother's.",
+"Tell me about something in your flat that is only yours.": "There is a small notebook that is only mine. I write my plans in it. Nobody else reads it. It lives in my drawer. The pen next to it is mine too, so please don't take it!",
+"Did you or Tom lose something this year? Whose was it? What happened?": "Yes, Tom lost an umbrella. It was not his, it was mine! He left it on the bus. We called the bus company, but they didn't find it. Now he says he will buy a new one.",
+"Describe your bag: what's in it, and is everything yours?": "My bag is black and quite big. In it there are my keys, my phone, a bottle of water and some receipts. There is also a lipstick that isn't mine. I think it is my friend's. I must give it back.",
+"Who in your family has the best things? Tell me about their things.": "My sister's things are the best in our family. Her coat is warm and beautiful. Her kitchen things are new. Mine are old but I like them. Sometimes I borrow her scarf, but I always give it back.",
+"Tell me about a present you got. Whose present was the best?": "I got a warm blanket as a present. It was from a friend. I think her present was the best, because I use it every evening. My present to her was a mug. I hope she likes hers too.",
+"Tom left his things everywhere in the living room. Ask him politely to tidy up.": "Tom, can you tidy up the living room, please? Your socks are on the sofa and your books are on the floor. Could you also take your cup to the kitchen? Thank you, that would be great.",
+"The heating isn't working. Ask Tom to call the engineer.": "Tom, the heating isn't working and it is very cold. Can you call the engineer, please? Could you ask him to come today? I will make some tea while we wait. Thanks a lot.",
+"You can't find your keys. Ask someone to help you look for them.": "Excuse me, can you help me, please? I can't find my keys. Could you look under the sofa? I will check my bag and the kitchen. Oh, here they are, in my coat pocket. Thank you!",
+"A friend is staying with you. She asks: can I use the kitchen, the washing machine, the wi-fi? Play both people.": "Can I use the kitchen? Of course you can. Can I use the washing machine too? Yes, but not after ten. And could I have the wi-fi password? Sure, no problem. It is on the fridge. Make yourself at home.",
+"What can't you do at home without help? Who helps you?": "I can't move heavy furniture without help. I also can't repair the washing machine. When something is broken, I ask a friend or call a plumber. I can change a light bulb, but I need a chair.",
+"Make five polite requests for your family before New Year.": "Can you help me clean the windows, please? Could you buy some mandarins? Can you put up the tree? Could you wash the big plates? And can you wrap the presents? Thank you so much!",
+"What can you repair yourself at home?": "I can repair small things at home. For example, I can sew a button and change a battery. I can fix a loose chair leg with a screwdriver. I can't repair electric things, so I call a professional.",
+"What can't you do in the kitchen?": "I can't make a good cake. I can cook soup and pasta, but cakes are too difficult for me. I also can't cut onions without crying. My friend can bake very well, so I ask her to help.",
+"Can you ask a neighbour for help? What for?": "Yes, I can ask my neighbour. I can ask her to water my plants when I am away. Sometimes I ask to borrow a ladder. Could she take my parcel? Yes, she often does. I help her too.",
+"A problem at home. What was the problem? What did you do? Who helped you?": "The kitchen tap was leaking. There was water on the floor. First I turned off the water. Then I called a plumber. A neighbour helped me to clean up. It took an hour, and now it works.",
+"Tell me about the last time you drove or rode somewhere.": "The last time I drove anywhere was two weeks ago. I went by car with a friend to a big shop. She drove and I looked at the map. The road was busy, so we arrived late.",
+"Did you enjoy your last holiday? Why or why not?": "Yes, I enjoyed it very much. I went to a small town by the sea. The weather was warm and the food was good. I didn't work at all. I came back happy and relaxed.",
+"Where did you go last weekend? What did you do?": "Last weekend I went to the park on Saturday. I walked a lot and took photos. In the evening I cooked dinner. On Sunday I stayed at home and watched a film. It was nice.",
+"What did you make for dinner recently?": "Yesterday I made chicken soup for dinner. I bought vegetables in the morning. I cut the carrots and cooked everything for an hour. It was very tasty, and I had some today too.",
+"What time did you get up today? What did you have for breakfast?": "I got up at half past seven today. I had a shower and then I had breakfast. I ate porridge with a banana and drank coffee. I left home a bit late.",
+"When did you last laugh a lot? What happened?": "I laughed a lot last week. My friend told me a story about her cat. The cat got into a box and couldn't get out. She showed me a video, and we laughed for a long time.",
+"Tell me about your summer: five moments you remember.": "Last summer I swam in a lake. I ate fresh berries. I visited friends and we sat outside late. I slept in on Sundays. And one day I got caught in heavy rain!",
+"Did you ever miss a train, bus or flight? What happened?": "Yes, I missed a train once. I got up late and ran to the station. The train left one minute before I arrived. I bought another ticket and waited for two hours.",
+"What do you usually do at the weekend?": "I usually sleep a bit longer. On Saturday I clean the flat and go shopping. In the evening I meet friends. On Sunday I cook something nice and relax at home.",
+"Do you prefer a busy weekend or a quiet weekend? Why?": "I prefer a quiet weekend. During the week I am very busy, so I want to rest. I like to stay at home, read and cook. A busy weekend is fun, but only sometimes.",
+"What is your favourite thing to do when you have time off?": "My favourite thing is to walk slowly in a park. When I have time off, I also like to read in bed and cook new dishes. It helps me relax. I don't check my messages so often.",
+"Do you like spending time outside? What do you usually do?": "Yes, I like being outside, especially in summer. I usually walk by the river or sit on a bench. In winter I go out for a short walk only, because it is cold and dark.",
+"How often did your family have a holiday when you were a child?": "When I was a child, we had a holiday once a year. We usually went to relatives in summer. We stayed there for a few weeks. I played outside all day. I loved it.",
+"Did you enjoy your last holiday? Why?": "Yes, I did, because I needed a rest. I slept a lot, walked by the water and tried local food. I didn't think about work. The only problem was that it was too short.",
+"What did you eat at the last party you went to?": "At the last party I ate some salad and a piece of pizza. There was also a big chocolate cake. I had two pieces because it was delicious. I drank apple juice with it.",
+"How long did you sleep last night?": "Last night I slept for seven hours. I went to bed at midnight and woke up at seven. I didn't sleep very well at first, because it was too warm in the room.",
+"Did you go away anywhere last summer? Who did you go with?": "Last summer I went away to a small village. I went with a friend. We went by train and stayed in a wooden house. We walked in the forest and cooked together.",
+"My last weekend. Where did you go? Who were you with? What did you do?": "Last weekend I went to the centre. I was with two friends. First we visited a museum. Then we had lunch in a café. In the evening I went home and watched a series.",
+"My best holiday. Where did you go and when? Where did you stay? What did you see?": "My best holiday was in August. I went to the sea. I stayed in a small hotel near the beach. I saw old churches and beautiful sunsets. I swam every day and felt very happy.",
+"A special holiday in my family. What do you celebrate? What did you do last time? What did you eat?": "In my family New Year is special. Last time we put up a tree and made salads. We ate mandarins and a big cake. At midnight we opened presents. We went to bed very late.",
+"Tell me about the last time you broke something.": "The last time I broke something was last month. I was washing up and a glass fell out of my hands. It broke into small pieces. I picked them up carefully and threw them away.",
+"What did you buy this month? Where did you buy it?": "This month I bought a pair of warm boots. I bought them in a shop near the metro. I chose black ones. I paid by card. They weren't cheap, but I wear them every day.",
+"Tell me about a dream you remember.": "I remember a dream about my old school. I was late for an exam and I couldn't find the classroom. I ran up and down. Then I woke up and felt happy it was only a dream.",
+"When did you last forget something important?": "I forgot a friend's birthday in spring. I saw the message only in the evening. I felt bad and called her at once. She wasn't angry. Now I write dates in my phone.",
+"What did you bring home from your last trip?": "From my last trip I brought home some local cheese and a small cup. I also took a lot of photos. I gave some sweets to my friends. They ate them very quickly!",
+"Who taught you to cook? What did you learn first?": "My grandmother taught me to cook. First I learned to make pancakes. I burned the first one, and she laughed. Then I made soup with her. I still cook it her way.",
+"What's on your shopping list this week? Say how much of everything.": "I need a loaf of bread and a bottle of milk. I want a kilo of apples and some cheese. I also need a few eggs and a packet of tea. We don't have much butter.",
+"Tell me a recipe you love. What do you need for it?": "I love a simple apple pie. You need some flour, three eggs, a little sugar and a few apples. You mix everything and put it in the oven. It takes about forty minutes.",
+"Market or supermarket: where do you buy vegetables? Why?": "I usually buy vegetables in the supermarket, because it is near my home. In summer I prefer the market. The tomatoes there are fresher and taste better, but they are more expensive.",
+"Tell me about the last time you bought clothes. Did you try them on?": "The last time I bought clothes was in November. I bought a sweater. I tried it on first. It was a bit big, so I asked for a smaller size. It fits me well.",
+"What healthy food do you always have at home?": "I always have some fruit at home, usually apples and bananas. I also keep some yoghurt, a few eggs and some vegetables. There is always a little honey. I don't keep much chocolate.",
+"Look out of the window. What is happening now? Say six sentences.": "A man is walking his dog. Two children are playing. A woman is carrying shopping bags. Snow is falling. Some cars are waiting at the lights. A bird is sitting on a tree.",
+"Open a photo on your phone. What are the people doing?": "In this photo my friends are sitting in a café. One is drinking coffee. Another is laughing. A girl is looking at her phone. The waiter is bringing a cake. Everyone is having a good time.",
+"What are you reading at the moment? Do you like it?": "At the moment I am reading a detective story. The woman in it is looking for a lost letter. I am enjoying it a lot. I am reading it slowly, a few pages every evening.",
+"What is your family doing right now, do you think?": "I think my mum is cooking now. My brother is probably working. My friend is travelling home on the metro. And our cat is definitely sleeping on the sofa. It always does that.",
+"Guess what's happening: think of a place and say six facts. Who can guess it?": "People are standing in a queue. A man is showing his ticket. A child is eating popcorn. It is getting dark inside. Somebody is looking for a seat. The music is starting. Where are they?",
+"What is changing in your life this year?": "My life is changing slowly. I am learning more English. I am getting up earlier. I am trying to cook healthy food. I am spending less time on my phone.",
+"What are you reading or watching at the moment?": "At the moment I am watching a series about a family. I am also reading a short book. The series is getting more interesting. I am not sleeping enough because of it!",
+"What are you working on this month?": "This month I am working on my English. I am learning new words and practising past tenses. At home I am sorting out my wardrobe. It is taking a long time.",
+"What are you doing this weekend? Day, time, people.": "On Saturday morning I am meeting a friend at eleven. We are going to a market. In the afternoon I am cleaning the flat. On Sunday evening we are having dinner together.",
+"What are you doing on New Year's Eve?": "On New Year's Eve I am staying at home. Two friends are coming at nine. We are cooking together. At midnight we are opening presents. After that we are going for a walk.",
+"Tell me about your plans for the January holidays.": "In January I am having a few days off. I am visiting relatives on the third. Then I am going skating with a friend. I am not working at all. I might also sleep a lot.",
+"Invite me somewhere. Then I say no politely and you suggest another time.": "Are you free on Saturday? We are going to the theatre. Would you like to come? Oh, you can't? No problem. How about Sunday afternoon instead? Great, see you then!",
+"Tell me three fixed plans and two ideas for next year.": "I am starting a new course in February. I am visiting my family in May. I am taking a holiday in August. Maybe I will learn to swim better. I'd like to paint my room.",
+"Are you meeting anyone this week? Who, where and when?": "Yes, I am meeting a friend on Thursday. We are meeting at seven o'clock in a café near the metro. On Friday I am seeing my sister. We are going shopping.",
+"What are you doing this weekend?": "This weekend I am going to the park on Saturday. In the evening I am having dinner with friends. On Sunday I am not doing anything special. I am just relaxing at home.",
+"Who are you meeting this week? Where?": "I am meeting two people this week. On Tuesday I am seeing a colleague for coffee. On Saturday I am visiting an old friend. We are cooking at her place.",
+"Are you going anywhere for the New Year holidays?": "Yes, I am going to see my relatives. I am travelling by train on the second. I am staying there for three days. Then I am coming back to rest at home.",
+"My week: plans. What are you doing this week? Who are you meeting? Are you free at the weekend?": "This week I am working from Monday to Friday. On Wednesday I am meeting a friend after work. On Thursday I am having an English lesson. Yes, I am free at the weekend, so let's meet!",
+"Describe your favourite shopping centre: what is there and where?": "My favourite shopping centre is big. There is a food court on the top floor. There is a bookshop next to the lift. There are some clothes shops on the first floor. The cinema is very popular.",
+"Tell me about a shop near your home. What can you buy there?": "There is a small shop near my home. The shop is open late. You can buy a loaf of bread, milk and fruit there. The woman at the till is a friendly person.",
+"Describe your kitchen. Use a / an and the.": "My kitchen is small. There is a white table by the window. There is a fridge and a cooker. The fridge is old but it works. There is an old clock on the wall.",
+"Tell me about a café you like. What do you usually order?": "I like a little café on the corner. The coffee there is very good. I usually order a cappuccino and an apple cake. The waiter knows me. It is a quiet place.",
+"Describe a photo on your phone. Use a / an for new things and the after that.": "In the photo there is a dog and an old bench. The dog is brown and the bench is green. There is also a girl. The girl is holding an umbrella. The umbrella is red.",
+"Ask me five yes/no questions about my week. I answer, then you answer mine.": "Did you have a good week? Yes, I did. Are you tired? No, I'm not. Do you work on Saturday? No, I don't. Did you cook yesterday? Yes, I did. Can you come on Sunday? Yes, I can.",
+"Answer with a short answer and one more sentence: Are you reading a book now? Do you do sport? Did you go out yesterday?": "Yes, I am. It is a detective story. No, I don't. I only walk a lot. Yes, I did. I went to the shop in the evening. Then I came home and made dinner.",
+"Make three Do you…? and three Are you…? questions for your friend.": "Do you drink coffee? Do you like winter? Do you live near the metro? Are you busy today? Are you hungry? Are you going anywhere this weekend? Now it's your turn to answer!",
+"My Christmas tree: this year I learned to… Tell me about it.": "My Christmas tree is small but bright. This year I learned to make paper stars. I decided to put them on the tree. I enjoyed making them. My friend wants to learn too.",
+"Next year I want to…: three wishes for 2027.": "Next year I want to travel more. I would like to speak English with confidence. And I hope to sleep better. I am planning to walk every day, because I enjoy being outside.",
+"What do you enjoy doing in winter?": "In winter I enjoy drinking hot tea and reading. I also like walking when it snows. I love watching old films. I don't mind staying at home all evening.",
+"What do you hate doing at home?": "I hate washing the floor. I also don't like ironing. It is boring and it takes a long time. I don't mind cooking, and I enjoy watering the plants. I try to do a little every day.",
+"What do you need to do before New Year?": "Before New Year I need to buy presents. I want to clean the windows. I have to finish some work. I would like to put up a tree. I mustn't forget to buy mandarins.",
+"What did you try to do this year for the first time?": "This year I tried to bake bread for the first time. I managed to make one good loaf. I also started to go skating. At first I kept falling, but I didn't want to stop.",
+"What do you enjoy doing on winter evenings?": "On winter evenings I enjoy sitting under a blanket. I like reading or watching series. Sometimes I love cooking something warm. I avoid going out when it is very cold.",
+"What do you want to learn next year?": "Next year I want to learn to cook Italian food. I would like to improve my English too. I hope to learn to draw a little. I am going to find a good course.",
+"New Year in my family. Where do you celebrate? What do you enjoy doing? What do you want to do next year?": "We usually celebrate at home. I enjoy decorating the tree and making salads. I love giving presents. Next year we want to go outside at midnight and hope to see fireworks.",
+"Compare: skiing or ice skating? (exciting)": "I think skiing is more exciting than ice skating. You go faster and you see more beautiful places. But skating is cheaper and easier. For me the most enjoyable is a quiet rink.",
+"Compare: shopping online or in a shopping centre? (cheap, fast)": "Shopping online is faster than going to a shopping centre. It is often cheaper too. But a shopping centre is better for clothes, because you can try them on. Online shopping is more convenient.",
+"Compare: a big New Year party or a quiet evening at home? (relaxing)": "A quiet evening at home is more relaxing than a big party. A party is noisier and more tiring. But it is also funnier. For New Year I think home is better for me.",
+"Compare: English or Russian? (hard, beautiful)": "English is easier than Russian in grammar. Russian is harder because of the cases. English spelling is more difficult, I think. Russian sounds more beautiful to me, but English is shorter.",
+"Compare your life now and five years ago. Say five sentences.": "Five years ago my life was simpler. Now I am busier than before. But I am also more confident. My English is better. I am happier with my home. I sleep less than I did.",
+"Schools now and 20 years ago: better or worse? Class sizes, exams, ways of teaching.": "Schools now are more modern. Classes are sometimes bigger than before. Exams are more stressful. Teachers use better technology. But I think reading was more important twenty years ago. Some things are worse.",
+"Compare two people in your family: who is sportier, more patient, more active?": "My sister is sportier than me. She runs faster. But I am more patient. My brother is the most active person in the family. He is always busier than everyone else.",
+"Compare: winter in St Petersburg or winter in Moscow? (cold, dark, beautiful)": "Winter in St Petersburg is darker than in Moscow. It is also wetter. Moscow is often colder and snowier. But St Petersburg is more beautiful in winter, especially in the centre.",
+"How many pupils were there in your class? Are classes bigger or smaller now?": "There were about thirty pupils. I think classes are similar now or a bit bigger. In my class it was often noisy. In a smaller class it is easier to learn.",
+"Do you still talk to your old classmates?": "I still talk to two old classmates. We send messages on birthdays. We don't meet often, because everyone is busier than before. When we meet, we remember funny stories.",
+"What did you try hard to do this year? Was it easier than you thought?": "This year I tried hard to speak English more. It was harder than I thought. At first I was more nervous. Now it is a bit easier. I am better at it than in spring.",
+"What did you believe when you were a child? What do you believe now?": "As a child I believed that teachers knew everything. I also thought thirty was very old! Now I believe that people never stop learning. And thirty feels quite young.",
+"Who helps you to solve problems? Are you better at it now?": "My friend often helps me to solve problems. She is calmer than me. Yes, I am better at it now. I think first and then act. It is easier than five years ago.",
+"What do you do at least once a week?": "I clean the kitchen at least once a week. I also call my family. I go shopping and wash my clothes. I try to walk in the park too, because it is healthier.",
+"What is easier for you: to explain your ideas in a message or when you speak?": "It is easier for me to write a message. I can think about the words and correct mistakes. When I speak, I sometimes forget words. But speaking is quicker and friendlier.",
+"Is the population of your home town getting bigger or smaller? Why?": "I think it is getting bigger. There are more new houses and more cars. Some young people move away to study. But more families come to live there, so it is busier than before.",
+"What is better: shopping online or in a shopping centre?": "For me shopping online is better. It is quicker and I can compare prices. A shopping centre is more fun with friends. It is also safer to check the size there.",
+"Languages in my life. Which languages are the most important? Did you try to learn another language? What are the benefits?": "English and Russian are the most important languages for me. I tried to learn a little French. It was harder than I expected. The benefits are travelling, films and meeting people.",
+"School then and now. What was your school like? Were classes bigger or smaller? Is school better or worse now?": "My school was quite small. Classes were smaller than in some schools now. Today schools have better computers. But pupils have more exams. I think school is better now, but more stressful.",
+"Growing up. Where did you grow up? What was good about it? Is it better for children now?": "I grew up in a quiet place. It was safer and greener than a big city. Children played outside more. Now there are more clubs for them, so some things are better now.",
+"Winter in St Petersburg. What do you do in winter? Is it colder than in Moscow? What is nicer: skiing or a walk in the snow?": "In winter I walk and drink hot tea. St Petersburg is warmer than Moscow sometimes, but it feels colder because it is wet. For me a walk in the snow is nicer than skiing.",
+"Compare: being a pupil or being a university student? (easy, stressful, fun, busy)": "Being a pupil is easier than being a student. A student is busier and more stressed before exams. But student life is more fun. You are freer and you choose your subjects.",
+"Compare: primary school or the last years at school? (difficult, interesting, boring)": "Primary school was easier and more interesting for me. The last years were more difficult. There were more exams. Some lessons were more boring. But I was more independent then.",
+"Compare: your classmates at school or your classmates at university? (friendly, noisy, serious)": "My school classmates were noisier than my university classmates. At university people were more serious. They were also friendlier, I think. At school we were younger and funnier.",
+"Compare: growing up with brothers and sisters or growing up as the only child? (noisy, lonely, happy)": "Growing up with brothers and sisters is noisier. An only child is often quieter. But with a sister you are less lonely. I think a big family is happier, but not easier.",
+"Compare: explaining your ideas in Russian or explaining your ideas in English? (easy, difficult, tiring)": "Explaining ideas in Russian is easier than in English. In English I am slower. It is more tiring too. But I am more careful, and my sentences are simpler, which is good.",
+"Compare: solving a problem alone or solving a problem with a friend? (fast, easy, interesting)": "Solving a problem with a friend is more interesting than solving it alone. A friend can see better ideas. Alone you are sometimes faster. For big problems two people are much better.",
+"Compare: doing research or writing about your research? (interesting, boring, useful)": "Doing research is more interesting than writing about it. Writing is slower and sometimes more boring. But writing is more useful too, because other people can read your results.",
+"Compare: Monday mornings or Friday evenings? (happy, bad, good)": "Friday evenings are happier than Monday mornings! On Monday I feel more tired. On Friday I am more relaxed. Monday is the worst time, and Friday is the best.",
+"Hot take: Good marks are more important than good friends at school. Do you agree? Why?": "I don't agree. Marks are important, but friends help you feel happier. A good friend is more useful than one more five. On the other hand, good marks can help you later.",
+"Hot take: Pupils today are lazier than pupils twenty years ago. Do you agree?": "I'm not sure. I don't think they are lazier. They do things differently. They find information faster online. But some are less patient with long books. It depends on the person.",
+"Hot take: AI is better at explaining ideas than a teacher. Do you agree?": "I partly agree. AI is more patient and always free. It can explain things again and again. But a teacher understands you better and is more human. So I prefer a teacher.",
+"Hot take: Growing up in a small town is better than growing up in a big city. Do you agree?": "I agree a little. A small town is safer and quieter for children. But a big city has more opportunities. So it is better when you are small, and harder when you are older.",
+"Hot take: It is easier to solve problems alone than to ask for help. Do you agree?": "I don't agree. Asking for help is often faster. Alone you can make more mistakes. But it is good to try first. Then, if it is too difficult, ask somebody.",
+"Hot take: It is more important to try hard than to be clever. Do you agree?": "I agree. Clever people can be lazy sometimes. If you try hard, you get better every week. Of course, it is easier when you are clever, but practice is more important.",
+"Better or worse now than when you were at school? Class sizes, exams, schools. Give a reason and an example.": "I think exams are more difficult now. Classes are often bigger than before. But schools have better equipment. For example, my school had one computer room, and now pupils use laptops.",
+"Better or worse now? Degree subjects, universities, ways of teaching. Use five comparatives + than.": "Universities are more modern now. There are more degree subjects than before. Teaching is more practical. Students can find books more easily. But studying is more expensive than it was.",
+"Are classes bigger now? Is it harder for a teacher to explain ideas to thirty pupils?": "I think some classes are bigger now. It is harder for a teacher with thirty pupils. The room is noisier. She has less time for each child. A group of fifteen is much better.",
+"Do pupils try harder now, or are they lazier?": "I think pupils try hard too. They have more exams and more stress. Some are lazier with homework. But many work harder than we think. It depends on the pupil.",
+"Are marks more important now than ten years ago? Why?": "Marks are still very important. You need them for university. I think they are more important than ten years ago, because places are harder to get. But skills matter too.",
+"Is it easier to do research now? What about AI?": "Yes, it is much easier now. You can find articles faster. AI can help you to understand them. But you need to check the facts, because it can make mistakes.",
+"I think exams are easier now. Do you agree?": "I don't think so. Exams are different, not easier. Pupils learn more topics now. Some tests are shorter than before. But the students are more nervous. So for me they are not easier.",
+"Tell me about your flat in St Petersburg: the rooms, the size, your favourite corner.": "My flat is not very big. There is a kitchen, a living room and a bedroom. It is cosy and light. My favourite corner is by the window, where there is a soft chair.",
+"Tell me about the family house in Kazan: the rooms, the garden, the furniture.": "The family house is bigger than a flat. There are three bedrooms and a large kitchen. There is a garden with apple trees. The furniture is old but comfortable. There is a wooden table.",
+"Who does the housework in your home? Who cooks, cleans and repairs things?": "At home we share the housework. One person does the cooking. Another does the cleaning. I usually do the washing. When something is broken, we call someone to repair it.",
+"Which housework do you love? Which do you hate?": "I love cooking and watering the plants. It is calm and pleasant. I hate ironing and cleaning the oven. Ironing takes too long, so I do it only when I need to.",
+"Describe a typical day at home: morning, meals, evening.": "In the morning I make the bed and have breakfast. In the afternoon I work. In the evening I cook dinner and do the washing-up. Then I relax on the sofa with a book.",
+"Describe your dream home: where is it, and what is inside?": "My dream home is near a lake. It is a wooden house with big windows. Inside there is a spacious kitchen, a fireplace and lots of bookshelves. There is also a small garden.",
+"Family routines: what traditions do you have at home?": "We have some family traditions. On Sundays we have lunch together. Before New Year we clean the whole flat. We bake a cake for birthdays. I like these little things.",
+"What do you want to change in your flat? Why?": "I want to change the curtains. They are old and dark. I would like lighter ones. I also want to buy a new shelf, because there are books everywhere. Then it will look tidier.",
+"Do you have a lot of drawers at home? Do you keep them organised?": "Yes, I have quite a few drawers. I try to keep them organised, but it is hard. One drawer is full of cables and old receipts. I sort it out twice a year.",
+"Do you like sitting in an armchair? Do you have one at home?": "Yes, I love sitting in an armchair. We have one at home near the window. It is soft and comfortable. I read there in the evening. The cat likes it too, so we fight for it.",
+"Do you like sleeping under a blanket, even in summer?": "Yes, I like sleeping under a blanket. In summer I use a very thin one. Without it I don't feel comfortable. In winter I have two warm blankets and thick socks.",
+"Do you think that curtains are a necessary item at home?": "I think they are very useful. Curtains keep out the light in the morning. They also keep the room warm. In summer in St Petersburg nights are light, so they are necessary.",
+"How many mirrors do you have at home? Do you like mirrors?": "I have three mirrors. One is in the bathroom, one is in the hall and a small one is in my bag. I like mirrors because they make a room look bigger.",
+"Do you often serve food in bowls or on flat plates?": "I usually serve soup and salad in bowls. For meat or fish I use flat plates. I like bowls more, because it is easier to eat from them on the sofa.",
+"Do you like unusual things for the kitchen: special mugs, plates, bowls? Or simple ones?": "I like simple plates, because they go with everything. But I love unusual mugs. I have a big mug with a fox on it. It is my favourite for tea.",
+"Do you have a lot of cupboards at home? What do you keep in them?": "We have several cupboards. In the kitchen we keep plates, cups and packets of pasta. In the hall there is a big cupboard for coats and shoes. It is always full.",
+"Do you have an electric or a gas cooker? Are electric cookers safer?": "I have an electric cooker. I think it is safer than gas, because there is no open flame. But a gas cooker heats up faster. You must always be careful with both.",
+"Do you prefer liquid soap or bar soap? Why?": "I prefer liquid soap. It is cleaner and easier to use. Bar soap often gets soft near the sink. But bar soap has less plastic, so it is better for nature.",
+"What is your favourite piece of furniture in the flat?": "My favourite piece of furniture is the sofa. It is big and soft. I sit there to read, work and drink tea. Friends sleep on it when they stay late.",
+"Do you repair things yourself when they break, or do you call a professional?": "I repair small things myself, for example a loose handle. I use a screwdriver. If the washing machine or a pipe breaks, I call a professional. It is safer that way.",
+"Do you have a spacious kitchen? Is that important to you?": "My kitchen is not very spacious. I would like a bigger one. It is important to me, because I enjoy cooking. Now there is little space for two people, so we take turns.",
+"What do you want to change or improve in your flat? Why?": "I want to paint the walls a light colour. I also want to change the lamp, because it is too dark. And I need more storage. Then the flat will feel bigger and brighter.",
+"Can you let someone come round when your place is messy?": "I don't mind a little mess. A close friend can come round any time. If other guests are coming, I tidy up first. I put things away and wash the cups quickly.",
+"My flat in St Petersburg. What rooms are there? How big is it? Is it spacious? What is your favourite corner?": "My flat has two rooms and a kitchen. It is quite small, not spacious. But it is warm and cosy. My favourite corner is next to the window, with a lamp and a plant.",
+"The house in Kazan. What is the house like? What is in the garden? Who lives there?": "The house is old and wooden. There is a big kitchen and a warm stove. In the garden there are apple trees and flowers. My relatives live there all year. I visit in summer.",
+"A typical day at home. What do you do in the morning? What do you eat? What do you do in the evening?": "In the morning I wake up and make coffee. I usually eat porridge or eggs. Then I go to work. In the evening I cook something simple and watch a film or read.",
+"My neighbours. Who lives next to you? Do you talk to them? Are they noisy or quiet?": "A young family lives next to me. We say hello and sometimes chat in the lift. They are not very noisy. Only the baby cries at night sometimes. An old lady upstairs is very quiet.",
+"My dream home. Where is it? Is it a flat or a house? What rooms and furniture are there?": "My dream home is a small house near the sea. It has two bedrooms and a big kitchen. There is a comfortable sofa, a lot of books and a terrace for breakfast.",
+"Who does the housework?. Who cooks and who cleans? Who repairs things? Do you take turns?": "We take turns. I cook dinner on weekdays. My partner often does the washing-up. At the weekend we clean together. When something is broken, he tries to repair it first.",
+"Housework I love or hate. Which jobs do you enjoy? Which jobs do you avoid? Why?": "I enjoy cooking and changing the sheets. It feels nice after. I avoid cleaning the windows and ironing shirts. They take a long time and I get bored.",
+"News from my life. How have you felt lately? Who did you meet? What new thing did you try?": "I have felt quite tired lately, but happy. I met an old friend last week. We talked for hours. I also tried something new: I made bread at home for the first time.",
+"What was the dish of this autumn for you?": "The dish of this autumn for me was pumpkin soup. I cooked it many times. It is warm and sweet. I add a little ginger and some cream. My friends liked it too.",
+"How much fruit do you eat in a week? Which fruit?": "I eat quite a lot of fruit. I have a few apples and some bananas every week. In winter I eat lots of mandarins. I don't eat much melon, only a little in summer.",
+"Food shopping. Where do you buy food? What do you always buy? Do you make a shopping list?": "I buy food in a supermarket near home. I always buy some milk, a loaf of bread and vegetables. Yes, I make a shopping list, but I often forget it at home!",
+"Which bills are the highest in your home in winter?": "In winter the electricity bill is higher, because it gets dark early. The heating is also quite expensive. I try to save money: I switch off the lights when I leave.",
+"Tell me about a time you complained in a shop, a café or online.": "Once I complained in a café. My soup was cold. I told the waiter politely. He said sorry and brought a new one. He also gave us free tea, so I was satisfied.",
+"Do you buy things in the sales? What did you buy last time?": "Yes, I sometimes buy things in the sales. Last time I bought a warm coat with a big discount. It was half price. I try not to buy things that I don't need.",
+"Cash or card: how do you usually pay? Why?": "I usually pay by card. It is quick and easy, and I don't need to carry coins. I keep a little cash for the market. Sometimes the card doesn't work.",
+"Are you saving money for something now?": "Yes, I am saving money for a summer holiday. I put a little aside every month. I try not to spend too much on coffee. It is going slowly, but it is going.",
+"Tell me about the best discount you ever got.": "The best discount I ever got was on boots. They were seventy per cent off. They were the last pair in my size. I paid very little and wore them for three winters.",
+"Which bakery near your home is the best? What do you buy there?": "There is a small bakery near the metro. It is the best one. I usually buy rye bread and cinnamon buns. Everything is fresh in the morning. There is often a queue.",
+"Did you buy something that was poor quality? Did you complain?": "Yes, I bought a kettle that was poor quality. It stopped working after a week. I took it back to the shop with the receipt. I complained, and they gave me a new one.",
+"Is it easy for you to see that something fits you when you try it on?": "Not always. In the shop the light is different. I look in the mirror, walk a bit and sit down. If something is too tight, I ask for a bigger size.",
+"Do you pay in cash or by card? Why?": "I usually pay by card or with my phone. It is faster than cash. I see all my payments, so I can control money. But at small markets I sometimes need cash.",
+"What do you buy online? What do you never buy online?": "I buy books and household things online. It saves time. I never buy shoes online, because I need to try them on. I don't buy fresh fish online either.",
+"Money and bills. How do you pay bills? Do you pay in cash or by card? How do you save money?": "I pay my bills online once a month. In shops I pay by card. To save money, I cook at home and make a list. I also wait for the sales when I need clothes.",
+"Shopping online or in a shop?. What did you buy online last? Did you ever complain? What is better for you?": "Last time I bought a lamp online. It arrived quickly. Once I complained because a cup came broken, and they returned the money. For me online is better, except for clothes.",
+"Explain the way from the entrance of your favourite shopping centre to a café.": "Go straight on from the entrance. Take the escalator to the second floor. Then turn left. Walk past the bookshop. The café is on your right, opposite the cinema.",
+"You need batteries. Ask a shop assistant where they are.": "Excuse me, I'm looking for batteries. Where can I find them? Are they next to the lamps? On the second shelf, by the till? Thank you very much for your help.",
+"Describe your street: what is next to, opposite and behind your house?": "There is a chemist's next to my house. Opposite the house there is a small park. Behind it there is a playground. A bus stop is on the corner, between two shops.",
+"You work at an information desk. A customer needs the toilets and a phone shop. Help them.": "Hello, can I help you? The toilets are on the first floor, next to the lift. The phone shop is on the ground floor. Go straight on and turn right. It's opposite the bank.",
+"Tell me about a shopping centre in St Petersburg. Do you like it?": "There is a big shopping centre not far from the metro. It has many shops and a cinema. I like it in winter because it is warm. At the weekend it is too crowded.",
+"Is there a shopping centre near your home? What is on the ground floor?": "Yes, there is one ten minutes away. On the ground floor there is a supermarket. There is also a chemist's and a flower shop. Next to the entrance there is a café.",
+"Do you take the lift or the stairs? Why?": "I usually take the stairs if it is only one floor. It is good exercise. With heavy bags I take the lift. In a mall I often use the escalator, because it is quick.",
+"What do you do when you can't find a shop in a mall?": "First I look for a map near the entrance. If I can't find the shop, I ask someone. I say: excuse me, where is it? Or I check the website on my phone.",
+"A shopping centre I know. Where is it? What shops are there? What is on each floor?": "The centre is near the metro. On the ground floor there is a supermarket. On the first floor there are clothes shops. On the top floor there is a food court and a cinema.",
+"The test I failed: what was it, what went wrong, did you take it again?": "I failed a driving test once. I was too nervous. I forgot to look in the mirror. A month later I took it again. I prepared better and I passed it.",
+"It was the hardest test, but I passed it. Tell me the story.": "The hardest test was a physics exam. I studied for a whole month. I was very nervous in the morning. The first question was difficult, but I did my best and passed it.",
+"How I got my driving licence: the course, the test, the first attempt.": "I did a course for three months. I had lessons twice a week. The theory was not too hard. I failed the driving test at the first attempt, but I passed it later.",
+"How I wrote a thesis: the degree, the topic, the experiments.": "I wrote my thesis in my last year. I chose a topic in my subject. I did some experiments and collected data. Then I wrote for weeks. Finally I got my degree.",
+"Am I interested in science? What are you curious about now?": "Yes, I am interested in science. I like reading short articles. At the moment I am curious about sleep and memory. I want to know why we forget things so quickly.",
+"“You don't need a degree today. You can learn everything online.” Do you agree?": "I don't agree. You can learn a lot online. But for some jobs you need a degree, for example a doctor. A university also gives you practice and people to ask.",
+"What are you studying at the moment? How is it going?": "At the moment I am studying English. It is going quite well. I am learning new words every week. Speaking is still difficult, but I am getting better at it.",
+"Did you pass all your exams at the first attempt?": "No, I didn't. I passed most of them at the first attempt. But I failed one maths test. I studied again and passed it the second time. I felt so happy.",
+"Do you feel nervous before exams?": "Yes, I do. I feel nervous the night before. My hands get cold. To calm down, I breathe slowly and drink some water. After the first question I usually feel much better.",
+"Would you like to do an online course? Which one?": "Yes, I would. I would like to do a course in photography. It would be useful and fun. I could study in the evening. I don't want a very long one.",
+"Do you agree: you don't need a degree today, you can learn everything online?": "I partly agree. There are many good courses online. You can study at your own pace. But without a teacher it is easy to stop. For many jobs a degree is still necessary.",
+"The test I failed. What was the test? How did you prepare? What went wrong?": "It was a driving test. I prepared for it with a teacher. I watched videos too. On the day I was very nervous and made a mistake at the crossroads. So I failed.",
+"The hardest test I passed. What was it? Why was it hard? Did you do a course?": "The hardest one was a maths exam. It was hard because there wasn't much time. I didn't do a course, I studied at home. A friend helped me, and I passed it.",
+"How I got my driving licence. When did you learn? Who taught you? When did you take the test?": "I learned to drive as a young adult. An instructor taught me. I took lessons after work. I took the test in spring. At first I was afraid of big roads.",
+"How I wrote a thesis. What degree do you have? What was your thesis about? Did you do experiments?": "I have a degree in a science subject. My thesis was about an experiment. Yes, I did experiments in a lab. I wrote down the results. It was hard work but interesting.",
+"Am I interested in science?. What subjects did you like? Were you curious about science as a child? What are you curious about now?": "At school I liked biology and chemistry. As a child I was very curious. I asked many questions. Now I am curious about how people learn languages.",
+"Do you still talk to your old classmates? Who was funnier, you or your best friend at school?": "I still talk to a few of them. My best friend was funnier than me. She told great stories. I was quieter and more serious. We still laugh together today.",
+"What did you try hard to do this year? Was it easier or more difficult than you thought?": "I tried to speak more English this year. It was more difficult than I thought. I was afraid of mistakes. Now I feel more comfortable, but I still need practice.",
+"What do you remember about primary school? Was it better or worse than your last years at school?": "I remember my first teacher and the big windows. Primary school was easier and more fun. The last years were more stressful because of exams. So primary school was better.",
+"What was your research about at university? Was it more interesting than your lessons?": "At university I did research in science. It was more interesting than many lessons, because I did things myself. Lessons were longer and more boring. But they helped me too.",
+"How do you feel about your work now? Do you feel happier about it than a year ago?": "I feel quite good about my work now. I am more confident than a year ago. I know what to do. Some days are still tiring, but I am happier than before.",
+"What was good about growing up in your home town? What is better there for children now?": "It was quiet and safe. Children played outside without adults. We knew our neighbours. Today children there have better schools and more clubs. So some things are better now.",
+"Who helps you to solve problems? Are you better at it now than five years ago?": "My friend and my family help me. Yes, I am better at it now. I stay calmer and make a plan. I also ask for help earlier than five years ago.",
+"Were your marks better at school or at university? Why?": "My marks were better at school. It was easier for me. At university the subjects were more difficult. I also had less time to study. But I learned more there.",
+"What do you do at least once a week? Is it more useful or more relaxing for you?": "I go for a walk at least once a week. It is more relaxing than useful. I also clean the flat, and that is more useful! I try to do both at the weekend.",
+"What are you going to do next month?": "Next month I am going to start a new book in English. I am also going to tidy my wardrobe. I am meeting some friends, and we are going to go skating together.",
+"What makes you happy at home?": "A warm blanket and a cup of tea make me happy. I also love a clean kitchen and quiet evenings. When friends come round, we cook together, and that is the best.",
+"Why are you learning English?": "I am learning English because I want to travel and talk to people. I also want to watch films without subtitles. It helps me at work, and it makes me feel confident.",
+"What did you do last New Year?": "Last New Year I stayed at home. I made salads and decorated the tree. A friend came over. At midnight we opened presents and then went for a walk.",
+"What do you like about your city?": "I like the old buildings and the parks. There are many museums and cosy cafés. It is easy to get around by metro. In winter the centre looks very beautiful."
+};
+const LINK3 = ["because", "for example", "to be honest"];
+const wordsYouCanUse = q => { const w = SPEAK_WORDS[q]; return w && w.length ? w.slice(0, 6) : LINK3; };
+const chips = ws => `<div class="lbl" style="margin-top:10px">Words you can use</div><div class="wchips">${ws.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>`;
+function marked(text, words) {
+  const re = new RegExp("(" + words.slice().sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  return text.split(re).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
 }
 function spin(ids) {
   const prompts = shuffle(itemsFor(ids, "speak").length ? ids.flatMap(id => (T(id).speak || []).map(s => ({ s, topic: id }))) : []);
@@ -1780,37 +3611,26 @@ function spin(ids) {
     $("#wh").style.transform = `rotate(${rot}deg)`; $("#pr").innerHTML = "";
     setTimeout(() => {
       const p = prompts[idx]; let t = 60;
-      const words = wordsFor(p.topic, 9), rk = "spin" + Date.now();
-      if (words.length) {
-        const LINK = shuffle(["because","for example","to be honest","actually","I think","in my opinion","first of all","anyway","also"]);
-        while (words.length < 9 && LINK.length) words.push(LINK.shift()); }
+      const words = wordsYouCanUse(p.s), model = SPEAK_MODELS[p.s], rk = "spin" + Date.now();
       $("#pr").innerHTML = `<div class="prompt">${esc(p.s)}</div><div class="hint">${T(p.topic).icon} ${T(p.topic).name} · Talk for one minute and record yourself.</div>
-      ${words.length ? `<div class="lbl" style="margin-top:10px">Words worth using</div><div class="wchips">${words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+      ${chips(words)}
       <div class="big" id="tt">1:00</div>
       <div class="row center"><button class="primary" id="go1">Start 1:00 ▶</button></div>
-      <div class="row center"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled>▶ Listen to me</button></div>
-      <div class="row center"><button class="primary" id="dn">${words.length ? "Check my answer: Bingo 🎯" : "I've done it ✓"}</button></div><div id="bgo"></div>`;
+      <div class="row center predone" id="recrow"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled hidden>▶ Listen to me</button></div>
+      <div class="row center"><button class="primary" id="dn">I've done it ✓</button></div><div id="after"></div>`;
       $("#go1").onclick = () => { $("#go1").remove(); clearInterval(timer);
         timer = setInterval(() => { t--; const el = $("#tt"); if (!el) return clearInterval(timer); el.textContent = "0:" + pad(Math.max(0, t)); if (t <= 0) { clearInterval(timer); el.textContent = "Time!"; } }, 1000); };
       $("#dn").onclick = () => {
         clearInterval(timer); if (REC.rec && REC.rec.state === "recording") REC.rec.stop();
         addPts(2, p.topic, "spin");
-        if (!words.length) { $("#pr").innerHTML = `<div class="good">Well done! Spin again for another question.</div>`; return; }
-        $("#dn").remove(); $("#go1") && $("#go1").remove();
-        const oldRec = $("#rb" + rk); if (oldRec) { oldRec.id = ""; oldRec.disabled = true; }
-        document.querySelectorAll("#pr .wchips, #pr .wchips + .lbl").forEach(e => e.remove()); [...document.querySelectorAll("#pr .lbl")].filter(e => e.textContent === "Words worth using").forEach(e => e.remove());
-        const hit = new Set(); let lines = 0;
-        const LINES = words.length === 9 ? [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]] : [];
-        $("#bgo").innerHTML = `<div class="bingo-check"><div class="lbl">🎯 Bingo: listen to your answer and tick the words you used (+1 each${LINES.length ? ", +3 for a line" : ""})</div>
-          <div class="row center"><button class="ghost" onclick="playMine('${rk}')">▶ Listen to my answer</button></div>
-          <div class="bingo ${words.length === 9 ? "" : "free"}">${words.map((w, k) => `<button class="bcell2" data-k="${k}">${esc(w)}</button>`).join("")}</div>
-          <p class="hint">Didn't use some? That's fine. Want to try? Record again and tick more.</p>
-          <div class="row center"><button class="ghost rec" onclick="toggleRec('${rk}','spin')" id="rb${rk}">🎙️ Record again</button><button class="primary" id="nx">Spin again ↻</button></div><div id="bmsg"></div></div>`;
-        document.querySelectorAll("#bgo .bcell2").forEach(b => b.onclick = () => {
-          const k = +b.dataset.k; if (hit.has(k)) return; hit.add(k); b.classList.add("hit"); addPts(1, p.topic, "spin");
-          const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
-          if (nl > lines) { addPts(3 * (nl - lines), null, "spin"); lines = nl; $("#bmsg").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; }
-        });
+        $("#dn").remove(); $("#go1") && $("#go1").remove(); $("#tt").remove();
+        $("#recrow").classList.remove("predone"); $("#pb" + rk).hidden = false;
+        $("#after").innerHTML = `<div class="row center">${model ? `<button class="ghost" id="mdl">💡 One possible answer</button>` : ""}<button class="primary" id="nx">Spin again ↻</button></div><div id="mbox"></div>`;
+        if (model) $("#mdl").onclick = () => {
+          $("#mdl").remove();
+          $("#mbox").innerHTML = `<div class="expect"><div class="lbl">One possible answer</div><p class="model">${marked(model, words)}</p><div class="row center"><button class="ghost" id="saym">🔊 Listen</button></div></div>`;
+          $("#saym").onclick = () => say(model);
+        };
         $("#nx").onclick = () => { $("#pr").innerHTML = ""; $("#sp").click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
       };
     }, 3100);
@@ -1864,13 +3684,14 @@ function soundsHub() {
     <div class="bar-t">🔊 Sounds <small class="hint">${done}/${list.length}</small></div>
     <div class="bar-pts">⭐ <span id="hudPts">${weekPts()}</span>/${WEEK_GOAL}</div></div>
   <div class="feed" id="feed">
+    ${myWordsCard(0, 4)}
     <section class="fcard intro"><div class="fin">
       <div class="big-ic">👋</div><h2>Your sounds</h2>
       <p>Scroll <b>down</b> for the next sound.<br>Swipe <b>left</b> to practise the sound on the screen.</p>
       <div class="mini-chart">${list.map((s, k) => `<button onclick="feedTo(${k + 1 + (lastPr().length ? 1 : 0)})" class="${S.sDone[s.sym] ? "ok" : ""}">/${s.sym}/${fresh.includes(s) ? "<i>new</i>" : ""}</button>`).join("")}</div>
       <div class="hint">↓</div></div></section>
     ${lastPr().length ? lastCard() : ""}
-    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2, 4) : "")).join("")}
+    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2 + 1, 4) : "")).join("")}
     ${myWordsCard("all", 0)}
   </div>`;
   document.querySelectorAll(".steps").forEach(el => el.addEventListener("scroll", () => stepDots(el), { passive: true }));
@@ -2059,7 +3880,7 @@ function prOrder() {
 function prWordStep(x, id) {
   const say1 = x.w.replace(/^(to|a|an) /, "").replace(/ \/ /g, ". ");
   return [x.w, `<div class="sym-big small">${esc(x.w)}</div><div class="ipa ipa2">/${esc(x.i)}/</div>
-    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}
+    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}${prEx(x.w)}
     <div class="row center"><button class="ghost" onclick="say(${ATT(say1)},0.8)">🔊</button><button class="ghost" onclick="say(${ATT(say1)},0.5)">🐢</button>
     <button class="ghost rec" id="rb${id}" onclick="toggleRec('${id}')">🎙️ Record</button><button class="ghost" id="pb${id}" onclick="playMine('${id}')" disabled>▶ Me</button></div>
     <div class="row center pr-mark" data-w="${esc(x.w)}"><button class="ghost" onclick="prMark(this,1)">✓ Got it</button><button class="ghost" onclick="prMark(this,0)">😬 Still hard</button></div>
@@ -2083,7 +3904,7 @@ function myWordsCard(part, n) {
   const words = n ? all.slice(part * n, part * n + n).concat(all.slice(0, Math.max(0, n - all.slice(part * n, part * n + n).length))) : all;
   const id = "stpr" + part;
   const intro = n
-    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←</p>`
+    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←${part === 0 ? "<br>Scroll down for more ↓" : ""}</p>`
     : `<div class="big-ic">🎯</div><h2>All your words</h2><p>${all.length} words from your <b>main file</b> (our lesson notes) that were hard to say. The ones you mark <b>Still hard</b> come back first.</p><p class="hint">Swipe left ←</p>`;
   const steps = [[n ? "Your words" : "All your words", intro]].concat(words.map((x, k) => prWordStep(x, "pr" + part + "_" + k)));
   return `<section class="fcard prcard">${stepFrame(id, "", steps)}</section>`;
@@ -2101,7 +3922,7 @@ async function toggleRec(k, game) {
   REC.rec.onstop = () => {
     REC.urls[k] = URL.createObjectURL(new Blob(chunks, { type: REC.rec.mimeType || "audio/webm" }));
     btn.classList.remove("on"); btn.textContent = "🎙️ Record"; const pb = $("#pb" + k); if (pb) pb.disabled = false;
-    addPts(1, null, game || "sounds"); playMine(k);
+    addPts(1, null, game || "sounds"); if (game !== "spin") playMine(k);
     if (["spin", "board", "scene", "compliment"].includes(game)) saveLink(btn, k, game, REC.rec.mimeType || "audio/webm");
   };
   REC.rec.start(); btn.classList.add("on"); btn.textContent = "⏹ Stop";
@@ -2184,6 +4005,8 @@ function settingsOpen() {
   $("#stSheet") && $("#stSheet").remove();
   const hid = S.hid || [];
   document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="stSheet"><div class="sheet"><h3>⚙️ Settings</h3>
+    <div class="lbl">Activities</div><p class="hint">Turn off the activities you don't want to see. You can turn them on again at any time.</p>
+    <div class="gm-list">${allActivities().map(g => `<button class="gm-r ${isOff(g) ? "" : "on"}" role="switch" aria-checked="${!isOff(g)}" data-g="${g}"><span>${G(g).icon} ${G(g).name}</span><i></i></button>`).join("")}</div>
     <div class="lbl">Words I know (hidden)</div>
     ${hid.length ? `<div class="hid-list">${hid.map((w, k) => `<div class="hid-r"><span>${esc(w)}</span><button class="ghost" data-k="${k}">↺ Bring back</button></div>`).join("")}</div>`
       : `<p class="hint">No hidden words yet. In a Vocabulary game, tap 🙈 to hide a word you know well.</p>`}
@@ -2193,6 +4016,7 @@ function settingsOpen() {
     <div class="row center"><button class="primary" id="stX">Close</button></div></div></div>`);
   document.querySelectorAll("#stSheet button[data-d]").forEach(b => b.onclick = () => { S.disc.splice(+b.dataset.d, 1); save(); settingsOpen(); });
   document.querySelectorAll("#stSheet button[data-k]").forEach(b => b.onclick = () => { S.hid.splice(+b.dataset.k, 1); save(); applyHidden(); settingsOpen(); });
+  document.querySelectorAll("#stSheet .gm-r").forEach(b => b.onclick = () => { if (toggleGame(b.dataset.g)) { const on = !isOff(b.dataset.g); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); } });
   $("#stX").onclick = () => $("#stSheet").remove();
   $("#stSheet").onclick = e => { if (e.target.id === "stSheet") $("#stSheet").remove(); };
 }
@@ -2215,7 +4039,7 @@ Days: ${daysPlayed.join(", ") || "—"}
 Stars (weeks with the goal): ${starCount()}
 Mistakes fixed: ${live().filter(m => S.fixed[m.id]).length} / ${live().length}
 Points by topic (all time): ${top.map(x => x[0] + " " + x[1]).join(", ") || "—"}
-Sounds: ${S.games.sounds || 0} points${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\nMistakes to discuss with Kate:\n" + S.disc.map(x => "- " + x.s + (x.why ? " (" + x.why + ")" : "")).join("\n") : ""}${weekFb(ws, we)}`;
+Sounds: ${S.games.sounds || 0} points${(S.off || []).length ? "\nActivities turned off: " + S.off.map(g => (G(g) || {}).name || g).join(", ") : ""}${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\nMistakes to discuss with Kate:\n" + S.disc.map(x => "- " + x.s + (x.why ? " (" + x.why + ")" : "")).join("\n") : ""}${weekFb(ws, we)}${weekAnswers(ws, we)}`;
   app().innerHTML = header("📋 My report") + `<section class="card"><p>Show this at the lesson or copy it and send it to Kate.</p><pre class="rep">${esc(txt)}</pre>
   <div class="row"><button class="primary" id="cp">Copy</button></div></section>`;
   $("#cp").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied!")).catch(() => toast("Select the text and copy it.")); };
@@ -2276,6 +4100,27 @@ function fits(gid, id) {
   KINDS.voc.ids.forEach(id => { if (TOPIC_GAMES[id]) TOPIC_GAMES[id] = TOPIC_GAMES[id].filter(g => g !== "catch" && g !== "blitz"); });  // Catch is for Grammar only
   if (REACTS.length && T("rx")) TOPIC_GAMES.rx = ["react"];
 })();
+
+/* ---------- ACTIVITIES ON / OFF (⚙️ Settings) ---------- */
+const TG_ALL = Object.fromEntries(Object.entries(TOPIC_GAMES).map(([id, g]) => [id, g.slice()]));
+function isOff(g) { return (S.off || (typeof CONFIG !== "undefined" && CONFIG.off) || []).includes(g); }
+function applyOff() { Object.keys(TG_ALL).forEach(id => { TOPIC_GAMES[id] = TG_ALL[id].filter(g => !isOff(g)); }); }
+function sectionGames() {
+  const all = ids => [...new Set(ids.flatMap(id => TG_ALL[id] || []))].filter(g => g !== "tower");
+  return [["Grammar", all(KINDS.gram.ids)], ["Vocabulary", all(KINDS.voc.ids)], ["Speaking", SPEAK.slice()]];
+}
+const allActivities = () => { const used = [...new Set(Object.values(TG_ALL).flat().concat(SPEAK))]; return GAMES.map(g => g.id).filter(g => g !== "tower" && used.includes(g)); };
+function toggleGame(g) {
+  const off = new Set(S.off || (typeof CONFIG !== "undefined" && CONFIG.off) || []);
+  if (off.has(g)) off.delete(g);
+  else {
+    off.add(g);
+    const empty = sectionGames().find(([, gs]) => gs.includes(g) && gs.every(x => off.has(x)));
+    if (empty) { toast("Keep at least one activity in " + empty[0] + "."); return false; }
+  }
+  S.off = [...off]; save(); applyOff(); return true;
+}
+applyOff();
 
 (function moveProgress() {
   if (!S.st) return;
@@ -2453,11 +4298,11 @@ function skyjump(ids) {
     mark(it, good); JG.busy = true;
     if (good) {
       if (!(n in JG.first)) JG.first[n] = true; JG.ok++; JG.q.shift(); addPts(1, it.topic, "skyjump");
-      msg = '<span style="color:var(--good)">✓ ' + full + "</span>";
+      msg = '<span style="color:var(--good)">✓ ' + full + "</span>" + (it.w ? exLine(it.w) : "");
       move(JG.lv + 1);
     } else {
       if (!(n in JG.first)) JG.first[n] = false; JG.q.push(JG.q.shift());
-      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "");
+      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "") + (it.w ? exLine(it.w) : "");
       jgPlat(JG.lv).broken = true; move(Math.max(0, JG.lv - 1), true);
     }
   };
@@ -2648,7 +4493,7 @@ function alias(ids) {
       <div class="row"><button class="primary" id="alGo">Show the definition</button></div><div id="fb"></div></section>`;
     $("#alGo").onclick = () => {
       $("#alGo").remove();
-      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div></div>
+      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div>${exLine(it.w)}</div>
         <p class="hint">Was your explanation close?</p><div class="opts two"><button class="opt" data-v="1">👍 Close</button><button class="opt" data-v="0">🔁 Not yet</button></div>`;
       document.querySelectorAll("#fb .opt").forEach(b => b.onclick = () => {
         const ok = b.dataset.v === "1"; mark(it, ok); if (ok) { close++; addPts(1, it.topic, "alias"); } else tpMark(it.topic, false);
@@ -2944,13 +4789,13 @@ function tfGame(ids) {
       if ($("#fb").innerHTML) return; const ok = (b.dataset.v === "1") === it.t;
       b.classList.add(ok ? "right" : "wrong"); mark(it, ok); if (ok) { score++; addPts(1, it.topic, "tf"); } else tpMark(it.topic, false);
       const ow = it.ow.replace(/^to /, "");
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}</div>
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}${exLine(it.w)}</div>
         ${true ? `<div class="tf-bonus"><div class="lbl">⭐ Extra point</div><div>Which word means “${esc(it.show)}”?</div>
         <div class="typed"><input id="bw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ow.split(" ").map(x => x[0] + "…").join(" "))}"><button class="ghost" id="bgo">Check</button></div><div id="bfb"></div></div>` : ""}
         <div class="row"><button class="primary" id="nx">Next →</button></div>`;
       const bcheck = () => { if ($("#bfb").innerHTML) return; const good = isRight($("#bw").value, [it.ow, ow]);
         if (good) { addPts(1, it.topic, "tf"); }
-        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b></div>`; };
+        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b>${it.ow === it.w ? "" : exLine(it.ow)}</div>`; };
       if ($("#bgo")) $("#bgo").onclick = bcheck; if ($("#bw")) $("#bw").onkeydown = e => { if (e.key === "Enter") { if ($("#bfb").innerHTML) $("#nx").click(); else bcheck(); } };
       $("#nx").onclick = () => { if (alive) { i++; draw(); } };
     });
@@ -2973,7 +4818,7 @@ function guess(ids) {
     const check = () => {
       if ($("#fb").innerHTML) return; const ok = isRight(inp.value, [w, target]);
       if (ok) { score++; addPts(1, "wd", "guess"); } else tpMark("wd", false);
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b></div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b>${exLine(w)}</div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
       $("#nx").onclick = () => { i++; draw(); };
     };
     $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") { if ($("#nx")) $("#nx").click(); else check(); } };
@@ -2982,7 +4827,7 @@ function guess(ids) {
 }
 
 /* ---------- BOARD GAME "By 26 I have …" ---------- */
-/* What we hoped to hear: grammar from the topic and the question, plus words worth using */
+/* What we hoped to hear: grammar from the topic and the question, plus words you can use */
 function boardExpect(c) {
   const q = c.q, g = [];
   if (/^have you ever|you've ever|have you been/i.test(q)) g.push("Have you ever …? → Yes, I have / No, I haven't. Then the details in the Past Simple: It was … I went …");
@@ -2991,14 +4836,14 @@ function boardExpect(c) {
   if (/^(would you|where would you)/i.test(q)) g.push("would + verb: I'd love to … because … · I wouldn't … because …");
   if (/planning|going to|next year|this winter/i.test(q)) g.push("Plans: I'm going to … · I'm planning to … · I've decided to …");
   (BOARD_EXPECT[c.key || c.topic] || []).forEach(x => { if (!g.includes(x)) g.push(x); });
-  const words = c.key === "life" ? shuffle(BINGO).slice(0, 6) : wordsFor(c.topic, 6);
+  const words = wordsYouCanUse(c.q);
   return { g, words };
 }
 function expectCard(c) {
   const E = boardExpect(c);
   return `<div class="expect"><div class="lbl">What we hoped to hear</div>
     ${E.g.map(x => `<p>🧩 ${esc(x)}</p>`).join("")}
-    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words worth using</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words you can use</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
     <p class="hint">Did you use some of these? If not, try the answer once more with them.</p></div>`;
 }
 function boardPool() {
@@ -3035,31 +4880,6 @@ function board() {
   };
   draw();
 }
-
-/* ---------- BINGO ---------- */
-function bingo() {
-  const cells = shuffle(BINGO).slice(0, 9); const hit = new Set(); let lines = 0;
-  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  const draw = () => {
-    app().innerHTML = header("🎯 Bingo", BACK) + `<section class="card"><p class="hint">Tap a square, write a sentence about your life with that phrase, and the square is yours. Get three in a row!</p>
-    <div class="bingo">${cells.map((c, k) => `<button class="bcell2 ${hit.has(k) ? "hit" : ""}" data-k="${k}">${esc(c)}</button>`).join("")}</div><div id="bw"></div></section>`;
-    document.querySelectorAll(".bcell2").forEach(b => b.onclick = () => {
-      const k = +b.dataset.k; if (hit.has(k)) return;
-      $("#bw").innerHTML = `<div class="lbl">Your sentence with “${esc(cells[k])}”</div><textarea id="bs" rows="2"></textarea><div class="row"><button class="primary" id="bok">Done ✓</button></div>`;
-      $("#bs").focus();
-      $("#bok").onclick = () => {
-        const v = $("#bs").value.trim(); const key = cells[k].toLowerCase().replace(/[…?.]/g, " ").split(/\s+/).filter(x => x.length > 2);
-        if (v.split(/\s+/).length < 4) return toast("Write a full sentence, please.");
-        if (key.length && !key.some(x => v.toLowerCase().includes(x.replace(/['’]/g, "'")))) return toast("Use the phrase in your sentence.");
-        hit.add(k); addPts(1, "tm", "bingo");
-        const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
-        if (nl > lines) { addPts(3 * (nl - lines), null, "bingo"); lines = nl; draw(); $("#bw").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; } else draw();
-      };
-    });
-  };
-  draw();
-}
-go("home");
 
 /* ---------- WORD SEARCH ---------- */
 function wordsearch(ids) {
@@ -3120,4 +4940,127 @@ function wordsearch(ids) {
   draw();
 }
 
-</script></body></html>
+</script>
+<script>
+const EX = {"crayfish": "We caught crayfish in the river.", "to fall asleep": "I usually fall asleep at eleven.", "preparation": "Good preparation helps in exams.", "a Russian language teacher": "She is a Russian language teacher.", "a statement": "The school made a statement.", "it depends (on)": "It depends on the weather.", "ambitious": "Young people are very ambitious.", "a difference": "There is a big difference between them.", "an opportunity": "This is a great opportunity to travel.", "to put effort into sth": "I put a lot of effort into my homework.", "a change": "It's time for a change.", "state schools": "State schools are free.", "choices": "Today we have many choices.", "an influential person": "My granny was an influential person for me.", "a successful person": "Is a successful person always happy?", "icy roads": "Drive carefully, there are icy roads.", "a journalist": "The journalist asked many questions.", "a puddle": "I stepped into a puddle.", "an opinion": "In my opinion, it's a good idea.", "a matter of practice": "Speaking well is a matter of practice.", "international": "Our city has an international festival.", "to show off": "He likes to show off his new phone.", "rude": "It's rude to shout.", "communication": "Good communication is important in a family.", "a house": "They live in a house with a garden.", "a flat / an apartment": "We rent a flat in the centre.", "a studio flat": "She lives in a small studio flat.", "a one-bedroom apartment": "He has a one-bedroom apartment.", "a balcony": "We drink tea on the balcony.", "a terrace / a veranda": "In summer we sit on the terrace.", "a garden / a yard": "The children play in the garden.", "a gazebo": "We had a barbecue in the gazebo.", "a neighbour": "My neighbour has a big dog.", "rent": "The rent is high in this area.", "furniture": "We need new furniture.", "an armchair": "Grandpa sleeps in his armchair.", "a sofa": "The cat is lying on the sofa.", "a blanket": "I sleep under a warm blanket.", "a pillow": "This pillow is very soft.", "a bookcase": "My books are in the bookcase.", "a carpet": "There is a red carpet on the floor.", "a clock": "The clock on the wall is slow.", "curtains": "Close the curtains, please.", "a drawer": "The keys are in the drawer.", "a lamp": "Turn on the lamp.", "a mirror": "She looked in the mirror.", "a cupboard": "The plates are in the cupboard.", "shelves": "I put up two shelves.", "a wardrobe": "My dresses hang in the wardrobe.", "a bowl": "I eat cereal from a big bowl.", "a mug": "He gave me a mug of tea.", "a cooker": "The soup is on the cooker.", "a sink": "The dirty cups are in the sink.", "a tap": "Turn off the tap.", "a fridge": "Put the milk in the fridge.", "a fork": "Where is my fork?", "a knife": "This knife is very sharp.", "a spoon": "I need a spoon for my soup.", "soap": "Wash your hands with soap.", "kitchenware": "The shop sells kitchenware.", "a handle": "The handle of the cup is broken.", "a cover": "The sofa has a new cover.", "spacious": "Our new flat is spacious.", "cosy": "The room is small but cosy.", "tidy": "My desk is tidy today.", "messy": "His bedroom is always messy.", "a laundry basket": "Put your socks in the laundry basket.", "a canvas": "She painted on a canvas.", "do the laundry": "I do the laundry on Sundays.", "iron the clothes": "I hate to iron the clothes.", "dust the furniture": "I dust the furniture once a week.", "wash the dishes": "He washes the dishes after dinner.", "wash the windows": "We wash the windows in spring.", "wash the floors": "She washed the floors yesterday.", "wipe the floor": "Wipe the floor, please.", "tidy up": "I tidy up before guests come.", "make the bed": "I make the bed every morning.", "take out the rubbish": "Can you take out the rubbish?", "rubbish": "Don't drop rubbish in the street.", "do a spring clean": "We do a spring clean in April.", "weed the garden": "I help Grandma weed the garden.", "mow the lawn": "Dad mows the lawn in summer.", "look after": "I look after my little brother.", "take turns": "We take turns to cook.", "share responsibilities": "Husbands and wives should share responsibilities.", "repair / fix": "He can repair the washing machine.", "heating": "The heating is off today.", "turn on": "Turn on the light, please.", "turn off": "Don't forget to turn off the iron.", "an engineer": "An engineer came to check the boiler.", "a washing machine": "Our washing machine is new.", "a brush": "Clean it with a brush.", "look for": "I look for my glasses every day.", "pick up": "Please pick up your toys.", "check": "Check the door before you leave.", "empty": "The fridge is empty.", "care products": "I buy care products for my skin.", "maintain an apartment": "It's not easy to maintain an apartment.", "do the shopping": "We do the shopping on Saturdays.", "cook a meal": "I like to cook a meal for friends.", "go sightseeing": "We went sightseeing in the old town.", "a castle": "There is an old castle on the hill.", "a tour": "We took a tour of the city.", "a trip": "We went on a trip to Pskov.", "the seaside / the coast": "We spent a week at the seaside.", "a camp": "I went to a summer camp.", "the heat": "I can't stand the heat.", "sunbathe": "I like to sunbathe on the beach.", "a light breeze": "There was a light breeze by the lake.", "go boating": "Let's go boating on the river.", "go for a walk": "We go for a walk after dinner.", "the countryside": "My aunt lives in the countryside.", "relaxing": "A warm bath is very relaxing.", "cycling": "I love cycling in the park.", "worried": "Mum is worried about me.", "wonderful": "We had a wonderful day.", "amazing": "The view was amazing.", "awful": "The weather was awful.", "exhausting": "The long journey was exhausting.", "whole": "I read the whole book in a day.", "time off / a day off": "I need a day off.", "have a picnic": "We had a picnic by the river.", "a public holiday": "Monday is a public holiday.", "a necklace": "She is wearing a silver necklace.", "beads": "She makes bracelets from beads.", "jewellery": "I don't wear much jewellery.", "relatives": "Our relatives visit us at Easter.", "grow up": "I want to be a teacher when I grow up.", "a river trip": "We took a river trip at night.", "a B&B": "We stayed at a B&B.", "an audiobook": "I listen to an audiobook on the bus.", "a school graduation": "My school graduation was in June.", "work out": "I work out twice a week.", "a kilo of": "I bought a kilo of apples.", "a litre of": "We need a litre of milk.", "a carton of": "Buy a carton of juice.", "a jar of": "There is a jar of honey on the shelf.", "a bottle of": "He brought a bottle of water.", "a packet of": "I ate a packet of crisps.", "a bunch of": "She gave me a bunch of flowers.", "a slice of": "Would you like a slice of cake?", "a can of": "There is a can of beans in the cupboard.", "a pair of": "I need a new pair of jeans.", "a few": "I have a few questions.", "a little": "Add a little salt.", "a garlic clove": "Chop one garlic clove.", "bell pepper": "I put bell pepper in the salad.", "cream": "I like strawberries with cream.", "lentils": "She cooks soup with lentils.", "stock": "Use chicken stock for the soup.", "a half": "Cut a half of the lemon.", "melon": "The melon is very sweet.", "zucchini": "We fried the zucchini.", "raspberry": "I love raspberry jam.", "a plum": "He ate a plum.", "shrimps / prawns": "I'd like pasta with shrimps.", "greens and herbs": "Add greens and herbs to the salad.", "cereal": "I have cereal for breakfast.", "soup": "The soup is too hot.", "oat porridge": "I make oat porridge in the morning.", "pastry": "This pastry is very light.", "a bun": "I bought a bun with poppy seeds.", "an air fryer": "I cook potatoes in an air fryer.", "mouth-watering": "The smell from the bakery is mouth-watering.", "cottage cheese": "I eat cottage cheese with berries.", "snacks / appetizers": "We made snacks for the party.", "a chicken thigh": "I baked a chicken thigh with rice.", "smell": "I love the smell of fresh bread.", "rich": "This cake is very rich.", "pay the bills": "We pay the bills every month.", "a high bill": "We had a high bill for heating.", "pay in cash": "You can pay in cash.", "pay by card": "Can I pay by card?", "buy something online": "I often buy something online.", "save money": "I'm trying to save money.", "make money / earn money": "She makes money from her photos.", "spend money": "Don't spend money on things you don't need.", "have a sale": "The shop is having a sale.", "low prices / high prices": "This market has low prices.", "complain": "He called to complain about the noise.", "a complaint": "She made a complaint to the manager.", "a discount": "Students get a discount.", "a refund": "I asked for a refund.", "at wholesale prices": "They buy vegetables at wholesale prices.", "at low prices": "We sell these cups at low prices.", "the economy": "The economy is growing slowly.", "daily essentials": "We buy daily essentials once a week.", "a competitor": "Our competitor opened a new shop.", "per cent": "Prices went up by ten per cent.", "a fitting room": "The fitting room is on the left.", "try on": "Can I try on this jacket?", "fashionable": "Her boots are very fashionable.", "a pickup point": "The parcel is at the pickup point.", "polyester": "This shirt is made of polyester.", "a product range": "The shop has a wide product range.", "invest money in": "He wants to invest money in a café.", "contact customer service": "Please contact customer service.", "a gym membership": "I have a gym membership.", "high bills": "High bills are a problem in winter.", "the sales": "I bought this coat in the sales.", "make money": "It's hard to make money from art.", "a shopping centre / a mall": "We met at the shopping centre.", "the main entrance": "Wait for me at the main entrance.", "the lift": "Take the lift to the third floor.", "the stairs": "The stairs are on your right.", "go upstairs / go downstairs": "Go upstairs and turn left.", "at the bottom of the stairs": "The bin is at the bottom of the stairs.", "at the back of the shop": "The shoes are at the back of the shop.", "changing rooms": "The changing rooms are over there.", "batteries": "I need new batteries.", "a charger": "Where is my phone charger?", "the manager": "Can I speak to the manager?", "straight on": "Go straight on for two minutes.", "turn left / turn right": "Turn left at the bank.", "on the left / on the right": "The café is on the left.", "next to": "The chemist is next to the post office.", "opposite": "The bank is opposite the school.", "in front of": "There is a bus in front of the house.", "behind": "The car park is behind the shop.", "between": "The shop is between a bank and a library.", "on the first floor": "My flat is on the first floor.", "the ground floor": "The toilets are on the ground floor.", "the information desk": "Ask at the information desk.", "a food court": "We had lunch at the food court.", "a car park": "The car park is full.", "I'm afraid not.": "Are you open now? I'm afraid not.", "Follow me.": "Follow me, please.", "a pedestrian crossing": "Stop at the pedestrian crossing.", "cross the road": "Look both ways before you cross the road.", "a chemist": "I bought the medicine at the chemist.", "a post office": "I sent a parcel at the post office.", "a library": "I study in the library.", "a bookshop": "I found the novel in a bookshop.", "a sports centre": "He goes to the sports centre on Fridays.", "in the queue": "I spent an hour in the queue.", "a baby buggy": "She pushed the baby buggy through the park.", "take the lift / take the stairs": "Let's take the stairs.", "Public Services Centre": "I got my documents at the Public Services Centre.", "downstairs": "The kitchen is downstairs.", "chemistry": "Chemistry was my worst subject.", "maths": "Maths is easy for her.", "a classmate": "My classmate lives next door.", "a colleague": "A colleague helped me with the report.", "college": "He studies at college.", "a course": "I'm doing a cooking course.", "a degree": "She has a degree in biology.", "a term": "The autumn term starts in September.", "pass an exam": "I hope to pass the exam.", "fail an exam": "I don't want to fail the exam.", "popular": "This song is very popular.", "modern": "The school has modern classrooms.", "a language school": "I study at a language school.", "take an exam": "We take an exam in June.", "a driving test": "My driving test is on Friday.", "at the first attempt": "He passed at the first attempt.", "write a thesis": "She has to write a thesis.", "do an experiment": "We did an experiment in class.", "be curious about": "Children are curious about everything.", "have a degree in": "I have a degree in economics.", "a driving licence": "I got my driving licence last year.", "an online course": "I'm taking an online course.", "a certificate": "She received a certificate.", "an internship": "He did an internship at a bank.", "requirements": "Check the requirements before you apply.", "an exam period": "The exam period is stressful.", "hand in tasks": "We hand in tasks on Mondays.", "nervous": "I feel nervous before exams.", "prepare for": "I need to prepare for the test.", "science / scientific": "I'm not good at science.", "fail": "If you fail, try again.", "a thesis": "His thesis is about city life.", "curious about": "I'm curious about other cultures.", "pupils": "The pupils wear a uniform.", "classmates": "My classmates are friendly.", "try hard": "You have to try hard.", "believe": "I believe you.", "primary school": "My son goes to primary school.", "research": "She does research on sleep.", "feel about": "How do you feel about exams?", "growing up": "Growing up in a village was fun.", "solve a problem": "We need to solve a problem.", "marks": "I got good marks this term.", "explain": "Can you explain this rule?", "at least": "It takes at least an hour.", "population": "The population of the town is small.", "a home language / a first language": "Russian is my home language.", "benefits": "Sport has many benefits.", "clever": "She is a very clever girl.", "sporty": "He is sporty and runs every day.", "patient": "A teacher must be patient.", "organised": "I'm trying to be more organised.", "calm": "Stay calm during the exam.", "lazy": "I feel lazy on Sundays.", "clumsy": "I'm clumsy and often drop things.", "careful": "Be careful with that knife.", "polite / politely": "He asked politely.", "rarely": "I rarely eat fast food.", "be afraid of": "I used to be afraid of dogs.", "expect": "I didn't expect such a present.", "be glad about": "I'm glad about your news.", "be angry at": "Don't be angry at me.", "be satisfied with": "I'm satisfied with my results.", "in general": "In general, I like my job.", "a control freak": "My boss is a control freak.", "advantages and disadvantages": "Every job has advantages and disadvantages.", "be ill": "She was ill last week.", "a sense of security": "A family gives a sense of security.", "mosquitoes": "There are a lot of mosquitoes by the lake.", "it's drizzling": "Take a hood, it's drizzling.", "heavy rain": "We got home in heavy rain.", "be out of town": "I'll be out of town this weekend.", "surprisingly": "The test was surprisingly easy.", "a quote": "This is a quote from my favourite book.", "a bookmark": "I use a ticket as a bookmark.", "useful": "Your advice was very useful.", "a stamp": "I need a stamp for this letter.", "a photo booth": "We took photos in a photo booth.", "by word of mouth": "I found my dentist by word of mouth.", "a job search": "A job search can take months.", "a lake": "We swim in the lake.", "a bathhouse and a sauna": "Our country house has a bathhouse and a sauna.", "equipment": "The gym has new equipment.", "work on something": "I need to work on something new.", "a bruise": "I have a bruise on my knee.", "slim": "She is tall and slim.", "confidently": "He answered confidently.", "driving lessons": "I have driving lessons on Saturdays.", "an instructor": "My instructor is very calm.", "sleeves": "The sleeves are too long.", "allow": "My parents allow me to stay out late.", "genre": "What genre do you like?", "sort through photos": "I like to sort through photos.", "It's 2 degrees above zero.": "It's 2 degrees above zero today.", "change the baby": "She stopped to change the baby.", "huge": "They have a huge garden.", "hot or iced": "Is the coffee hot or iced?", "sweetened with": "The yoghurt is sweetened with honey.", "topped with": "The pancakes are topped with berries.", "whole milk": "I make porridge with whole milk.", "homemade": "Try our homemade lemonade.", "with a foam": "I'd like a latte with a foam.", "comes with": "The soup comes with bread.", "with a side of": "I'll have the fish with a side of rice.", "a double shot": "A double shot of coffee woke me up.", "seasonal": "We have a seasonal menu.", "loose leaf tea": "I prefer loose leaf tea.", "flavoured": "This is a flavoured yoghurt.", "a bucket list": "Seeing Japan is on my bucket list.", "raw": "I don't eat raw fish.", "at the junction": "Turn right at the junction.", "to come back": "I want to come back next year.", "to earn money": "He works to earn money.", "ordinary": "It was just an ordinary day.", "on your own": "Did you cook it on your own?", "to clear my mind": "A walk helps to clear my mind.", "a shopping centre": "There is a new shopping centre here.", "confused": "I'm confused by these rules.", "to support": "Friends are there to support you.", "a big achievement": "Running 10 km was a big achievement.", "to get a Master's degree": "She wants to get a Master's degree.", "aloud": "Please read the text aloud.", "to celebrate New Year": "We celebrate New Year with family.", "to solve a problem": "Maths teaches you to solve a problem.", "to end up in": "We took a wrong turn to end up in a village.", "to drop out of university": "He decided to drop out of university.", "to take an exam": "I have to take an exam in May.", "to pass an exam": "I was happy to pass an exam.", "rain boots": "Put on your rain boots.", "to run through puddles": "Kids love to run through puddles.", "to have common interests": "It's nice to have common interests.", "to hand in tasks": "Don't forget to hand in tasks.", "to be in the queue": "I hate to be in the queue.", "to sort through photos": "I spent the evening sorting through photos.", "filling": "This soup is very filling.", "I can't help myself": "I can't help myself: I love chocolate.", "mashed potatoes": "I made mashed potatoes.", "to complain": "He is going to complain to the manager.", "to ask for a refund": "I want to ask for a refund.", "customer service": "Their customer service is great.", "to doubt": "I doubt it will rain.", "to water the plants": "I have to water the plants.", "a bunch of bananas": "She bought a bunch of bananas.", "boiled eggs": "I had two boiled eggs.", "to be out of town": "She is going to be out of town.", "to cross the road": "Wait for the green light to cross the road.", "to walk through the park": "I like to walk through the park.", "to get tired": "I started to get tired.", "to get sick": "I don't want to get sick.", "to do the laundry": "It's my turn to do the laundry.", "to wipe the floor": "I need to wipe the floor.", "to make the bed": "Remember to make the bed.", "to come round": "Do you want to come round tonight?", "a one-bedroom flat": "He rents a one-bedroom flat.", "a registry office": "They got married at a registry office.", "to be angry with sb": "It's hard to be angry with her.", "to be satisfied with": "I want to be satisfied with my work.", "to take driving lessons": "I'm going to take driving lessons.", "to weigh myself": "I don't like to weigh myself.", "to try on": "I want to try on these boots.", "He annoys me.": "He annoys me when he chews loudly.", "to sunbathe": "We lay on the beach to sunbathe.", "pros and cons": "Let's discuss the pros and cons.", "a plot": "The plot of the film is simple.", "It's up to you.": "Pizza or sushi? It's up to you.", "barely": "I could barely hear him.", "to yell at sb": "Try not to yell at your children.", "to give sb a lift": "Can you give me a lift to the station?", "a hallway": "Leave your shoes in the hallway.", "utility bills": "Utility bills are higher in winter.", "a bedside table": "The book is on the bedside table.", "a jar": "She opened a jar of jam.", "a light bulb": "We need to change the light bulb.", "to assemble a wardrobe": "It took an hour to assemble a wardrobe.", "herbs": "I grow herbs on the windowsill.", "to look forward to": "I look forward to the holidays.", "touching": "It was a very touching story.", "a soulmate": "She has found her soulmate.", "to have a high temperature": "If you have a high temperature, stay in bed.", "shy": "He was shy as a child.", "confident": "She is confident on stage.", "to mow the lawn": "It's my job to mow the lawn.", "drizzle": "It started to drizzle.", "a kindergarten": "My daughter goes to a kindergarten.", "a pedestrian": "A pedestrian was crossing the street.", "to turn left": "You need to turn left here.", "It didn't work out.": "We tried, but it didn't work out.", "to put sth off": "Don't put it off until tomorrow.", "It's relatable.": "The series is so funny because it's relatable.", "to argue with sb": "I don't like to argue with my sister.", "to hire a planner": "They decided to hire a planner.", "an animal shelter": "We volunteer at an animal shelter.", "a main character": "The main character is a doctor.", "to cancel plans": "I had to cancel plans.", "to take a nap": "I like to take a nap after lunch.", "to be upset": "There's no need to be upset.", "to depend on": "The price will depend on the size.", "to overthink": "I tend to overthink things.", "a snowstorm": "A snowstorm closed the roads.", "snowdrifts": "The car was stuck in snowdrifts.", "to get back to routine": "It's hard to get back to routine.", "to treat my teeth": "I need to treat my teeth.", "to catch a cold": "Wear a hat or you'll catch a cold.", "to be glad": "I'm glad to see you.", "to come to support sb": "He came to support his sister.", "to achieve": "She worked hard to achieve her goal.", "food additives": "I try to avoid food additives.", "It takes me 5 minutes.": "It takes me 5 minutes to get there.", "a field": "Cows were standing in a field."};
+const PR_EX = {"listened to": "I listened to a podcast.", "chapter": "Read the first chapter.", "pupils": "The pupils are in class.", "event": "It was a big event.", "the exam": "When is the exam?", "exam": "She passed the exam.", "crepes": "We made crepes for breakfast.", "sky / ski": "There are no clouds in the sky.", "skiing": "I love skiing.", "skating": "Skating is fun.", "early": "I get up early.", "clothes": "I need new clothes.", "cafe": "Let's meet at the cafe.", "warm": "It's warm today.", "St Petersburg": "I was born in St Petersburg.", "task": "This task is easy.", "alcohol": "There is no alcohol in it.", "great": "That's great news!", "tap": "Turn off the tap.", "often": "I often cook.", "correct": "Is this correct?", "clients": "Our clients are happy.", "know VS now": "I know it now.", "results": "Here are your results.", "course": "I'm doing a course.", "soup": "The soup is hot.", "gloves": "I lost my gloves.", "thigh": "I baked a chicken thigh.", "rubbish": "Take out the rubbish.", "chess": "Do you play chess?", "guide": "Our guide was great.", "bouquet": "She held a bouquet.", "whole": "I ate the whole pie.", "floor / door": "The cat sat on the floor by the door.", "journalist": "He is a journalist.", "both": "I like both.", "Thursday": "See you on Thursday.", "through": "We walked through the park.", "purchase": "Keep the receipt for your purchase.", "assistant": "Ask the shop assistant.", "own": "I have my own room.", "charger": "Where is my charger?", "entrance": "This is the main entrance.", "theory": "I know the theory.", "term": "The term ends in May.", "turkey": "We cooked a turkey.", "twelve": "It's twelve o'clock.", "wore": "She wore a red dress.", "per cent": "Ten per cent is not much.", "perfume": "This perfume is nice.", "audio": "I listen to the audio.", "late VS later": "I'm late, see you later.", "gas": "We cook with gas.", "electricity": "Electricity is expensive.", "nail salon": "She works at a nail salon.", "bun": "I ate a bun.", "mountains": "We love the mountains.", "service": "The service was good.", "half": "Cut it in half.", "melon": "The melon is sweet.", "quantity": "A large quantity of food was left.", "guess VS guest": "Guess who our guest is!", "castle": "We visited a castle.", "tour": "The tour was long.", "Korean": "I like Korean food.", "chose": "I chose the red one.", "ate": "We ate at home.", "hotel": "The hotel was lovely.", "broke": "He broke a cup.", "burnt": "I burnt the toast.", "caught": "I caught a cold.", "found": "I found my keys.", "adults": "Adults pay full price.", "nose VS noise": "I heard a noise; I touched my nose.", "pizza": "The pizza was great.", "yogurt": "I eat yogurt daily.", "syrup": "Add some syrup.", "hour": "Wait an hour.", "heating": "The heating is on.", "glass": "A glass of water, please.", "cow": "The cow is in the field.", "cereal": "I eat cereal.", "cover": "The book has a red cover.", "handle": "Turn the handle.", "colour": "What colour is it?", "item": "How much is this item?", "cardigan": "I wear a warm cardigan.", "jumper": "This jumper is soft.", "aunt": "My aunt is kind.", "sofa": "Sit on the sofa.", "exhausted": "I'm exhausted.", "dirt": "Wipe off the dirt.", "Easter": "Happy Easter!", "journey": "The journey was long.", "stadium": "The stadium is full.", "opposite": "The bank is opposite.", "front": "Wait in front of the shop.", "climb": "We climb the hill.", "relatives": "My relatives are coming.", "world": "Children travel round the world.", "novel": "I'm reading a novel.", "sauce": "This sauce is spicy.", "fridge": "The fridge is empty.", "nervous": "I feel nervous.", "Lyceum": "She studies at a Lyceum.", "Arctic": "The Arctic is very cold.", "machine": "The washing machine is new.", "build": "They build houses.", "industry": "He works in the food industry.", "concert": "The concert was great.", "same VS some": "We have the same phone as some friends.", "character": "She is a strong character.", "live VS life": "I live here; it was a live concert.", "quite": "It's quite cold.", "mushrooms": "We picked mushrooms.", "tall": "He is very tall."};
+/* ---------- EXAMPLES with the word (after the answer and on "Your words" cards) ---------- */
+const EX_FORMS = { make: "made", take: "took|taken", break: "broke|broken", get: "got", fall: "fell|fallen", run: "ran", keep: "kept", find: "found", leave: "left", lose: "lost", build: "built", catch: "caught", go: "went|gone|goes", pay: "paid", buy: "bought", wear: "wore", eat: "ate", choose: "chose", grow: "grew", hang: "hung", fly: "flew|flies" };
+function exMark(w, s) {
+  const skip = ["to", "a", "an", "the", "sb", "sth", "do", "be", "of", "your", "my"], all = String(w).replace(/\([^)]*\)/g, "").toLowerCase().split(/[^a-z'-]+/).filter(Boolean);
+  let ks = all.filter(x => !skip.includes(x)); if (!ks.length) ks = all;
+  if (!ks.length) return esc(s);
+  const alt = ks.flatMap(k => [k.length > 4 ? k.slice(0, -1) + "[a-z]*" : k + "(?:s|es|ed|ing)?"].concat(EX_FORMS[k] ? EX_FORMS[k].split("|") : []));
+  return esc(s).replace(new RegExp("(?<![a-z])(" + alt.join("|") + ")(?![a-z])", "gi"), "<b>$1</b>");
+}
+const exLine = w => EX[w] ? `<div class="ex-l">📝 ${exMark(w, EX[w])}</div>` : "";
+const prEx = w => PR_EX[w] ? `<p class="pr-ex">📝 ${exMark(w, PR_EX[w])} <button class="link" aria-label="Listen to the example" data-exsay="${esc(PR_EX[w]).replace(/"/g, "&quot;")}">🔊</button></p>` : "";
+document.addEventListener("click", e => { const b = e.target.closest("[data-exsay]"); if (b) say(b.dataset.exsay, 0.85); });
+/* ---------- BLITZ: look through the answers at the end ---------- */
+const BLOG = [];
+function blitzReview() {
+  const card = document.querySelector("#app section.card"); if (!card || !BLOG.length) return;
+  const put = (q, a) => { const s = "<b>" + esc(a) + "</b>"; return /_{2,}/.test(q) ? esc(q).replace(/_{2,}/, s) : esc(q) + " " + s; };
+  const bad = BLOG.filter(x => !x.ok), good = BLOG.filter(x => x.ok);
+  const box = document.createElement("div"); box.className = "brev";
+  box.innerHTML = (bad.length ? `<div class="lbl">✗ Mistakes: ${bad.length}</div>` + bad.map(x => `<div class="br-r br-bad">${put(x.q, x.right)}<div>Your answer: <s>${esc(x.a)}</s> · Right: <b>${esc(x.right)}</b></div></div>`).join("") : `<p>No mistakes! 🎉</p>`)
+    + (good.length ? `<div class="lbl">✔ Right: ${good.length}</div>` + good.map(x => `<div class="br-r br-ok">${put(x.q, x.a)}</div>`).join("") : "");
+  card.insertBefore(box, card.querySelector(".row"));
+}
+const ASKQ = {"sa": [["Yes, I do. I like cooking.", "Do you like cooking?"], ["No, she doesn't. She doesn't drive.", "Does she drive?"], ["Yes, he is. He is at school now.", "Is he at school now?;Is he at school?"], ["Yes, they did. They moved last year.", "Did they move last year?"], ["No, I can't. I can't swim.", "Can you swim?"], ["Yes, we are. We're going to the sea.", "Are you going to the sea?"], ["No, it wasn't. The exam wasn't difficult.", "Was the exam difficult?"], ["Yes, I have. I have a driving licence.", "Do you have a driving licence?;Have you got a driving licence?"], ["No, there isn't. There isn't a lift.", "Is there a lift?"], ["Yes, she is. She is making soup.", "Is she making soup?"]], "past": [["We went to **St Petersburg**.", "Where did you go?"], ["I got up **at seven**.", "What time did you get up?;When did you get up?"], ["She bought **a new coat**.", "What did she buy?"], ["They arrived **on Friday**.", "When did they arrive?"], ["He was late **because of the snow**.", "Why was he late?"], ["I met **my classmate** in the mall.", "Who did you meet in the mall?"], ["The tickets cost **500 roubles**.", "How much did the tickets cost?"], ["Yes, I did. I passed the exam.", "Did you pass the exam?"], ["No, he didn't. He didn't call.", "Did he call?"], ["We stayed there **for a week**.", "How long did you stay there?"]], "can": [["Sure, here you are. (You want the salt.)", "Can you pass me the salt, please?;Could you pass me the salt, please?;Can you pass the salt, please?;Could you pass the salt, please?;Can I have the salt, please?"], ["Of course, I'll open it. (You want your friend to open the window.)", "Can you open the window, please?;Could you open the window, please?"], ["No problem. (You want your brother to help you.)", "Can you help me, please?;Could you help me, please?"], ["Yes, of course. (You want to use her phone.)", "Can I use your phone, please?;Could I use your phone, please?"], ["Sure, I'll wait. (You want someone to wait.)", "Can you wait, please?;Could you wait, please?;Can you wait a minute, please?;Could you wait a minute, please?"], ["Yes, you can. (You want to sit here.)", "Can I sit here?;Could I sit here?;Can I sit here, please?"], ["Of course. (You want the waiter to bring the bill.)", "Can you bring the bill, please?;Could you bring the bill, please?;Can I have the bill, please?;Could we have the bill, please?;Can we have the bill, please?"], ["Sure. (You want someone to repeat.)", "Can you repeat that, please?;Could you repeat that, please?"]]};
+/* ---------- ASK THE QUESTION: see the answer, type the question ---------- */
+const askNorm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\bwhat's\b/g, "what is").replace(/\bwhere's\b/g, "where is").replace(/\bwho's\b/g, "who is").replace(/\bhow's\b/g, "how is").replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+function askHint(input, q) {
+  const a = askNorm(input).split(" "), r = askNorm(q).split(" "), has = w => a.includes(w), aux = ["do", "does", "did", "am", "is", "are", "was", "were", "can", "could", "have", "has", "will", "would", "might", "may"];
+  const need = r.find(w => aux.includes(w));
+  const wh = ["what", "where", "when", "why", "who", "whose", "how"];
+  if (wh.includes(r[0]) && a[0] !== r[0]) return "Check the question word at the start. What is the bold part about: a place, a time, a reason, a person, a thing?";
+  if (r[0] === "how" && ["much", "many", "old", "often", "long"].includes(r[1]) && a[1] !== r[1]) return "How …? Choose: how much, how many, how old, how often, how long.";
+  if (need && !has(need)) {
+    if ((need === "do" && has("does")) || (need === "does" && has("do"))) return "do or does? Look at the person: he / she / it → does.";
+    if ((need === "is" && has("are")) || (need === "are" && has("is")) || (need === "am" && (has("is") || has("are")))) return "am, is or are? Look at the person.";
+    if ((need === "have" && has("has")) || (need === "has" && has("have"))) return "have or has? he / she / it → has.";
+    if (["do", "does", "did"].includes(need) && (has("is") || has("are") || has("am"))) return "This question has an action verb: use do / does / did, not am / is / are.";
+    return "One helping word is missing or different. Which tense is the answer in?";
+  }
+  if (need && a.indexOf(need) !== r.indexOf(need)) return "Check the word order: (question word) + helping verb + who + verb?";
+  if (has("i") && r.includes("you")) return "You are asking another person: I → you, my → your.";
+  if (has("my") && r.includes("your")) return "You are asking another person: my → your.";
+  if (has("does") && a.some(w => w.length > 3 && /s$/.test(w) && !r.includes(w))) return "After does the verb has no -s.";
+  return "Almost. Check every word of the question against the answer.";
+}
+function askGame(ids) {
+  const all = ids.filter(id => ASKQ[id]).flatMap(id => ASKQ[id].map(x => ({ id, a: x[0], q: x[1].split(";") })));
+  if (!all.length) return toast("No questions here yet.");
+  const pool = shuffle(all).slice(0, 10), done = []; let i = 0, score = 0;
+  const show = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b class=\"askb\">$1</b>");
+  const draw = () => {
+    if (i >= pool.length) {
+      if (score >= 14) addPts(3, null, "ask");
+      return endScreen("Ask the question", `<h2>${done.filter(d => d.st !== "bad").length} / ${pool.length} questions</h2><p>${score >= 14 ? "+3 bonus!" : "Get 14 points or more for a bonus."}</p><div class="brev">${done.map(d => `<div class="br-r ${d.st === "ok" ? "br-ok" : d.st === "mid" ? "br-mid" : "br-bad"}">${show(d.it.a)}<div>→ <b>${esc(d.it.q[0])}</b></div>${d.st === "mid" ? `<div>First try: <s>${esc(d.first)}</s></div>` : ""}</div>`).join("")}</div>`, "ask", ids);
+    }
+    const it = pool[i]; let tries = 0, first = "", over = false;
+    const part = /\*\*/.test(it.a);
+    app().innerHTML = header("❓ Ask the question", BACK) + `<section class="card"><div class="lbl">${i + 1} of ${pool.length} · ${T(it.id).icon} ${esc(T(it.id).name)}</div>
+      <p class="hint">${part ? "Ask about the bold part." : "Ask the question for this answer."}</p><div class="q">${show(it.a)}</div>
+      <div class="typed"><input id="ans" autocomplete="off" spellcheck="false" placeholder="Write the question"><button class="primary" id="go">Check</button></div><div id="fb"></div></section>`;
+    const inp = $("#ans"); inp.focus();
+    const end = st => { over = true; done.push({ it, st, first }); $("#fb").innerHTML += `<div class="row center"><button class="primary" id="nx">Next →</button></div>`; $("#nx").onclick = () => { i++; draw(); }; };
+    const check = () => {
+      if (over) return; const v = inp.value.trim(); if (!v) return;
+      const ok = it.q.some(q => askNorm(q) === askNorm(v));
+      tries++; if (tries === 1) first = v;
+      mark({ q: it.a, topic: it.id }, ok);
+      if (ok) {
+        const p = tries === 1 ? 2 : 1; score += p; addPts(p, it.id, "ask");
+        const tip = !/\?$/.test(v) ? " Don't forget the question mark ?" : v[0] !== v[0].toUpperCase() ? " Start with a capital letter." : "";
+        $("#fb").innerHTML = `<div class="good">✓ Yes! +${p}${tip}</div>`; end(tries === 1 ? "ok" : "mid");
+      } else if (tries >= 4) { $("#fb").innerHTML = `<div class="bad">The question is: <b>${esc(it.q[0])}</b></div>`; end("bad"); }
+      else $("#fb").innerHTML = `<div class="bad">${esc(askHint(v, it.q[0]))}</div>`;
+    };
+    $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+  };
+  draw();
+}
+GAMES.push({ id: "ask", name: "Ask the question", icon: "❓", desc: "You see the answer. Write the question." });
+Object.keys(ASKQ).forEach(id => { if (!T(id)) return; [TOPIC_GAMES, typeof TG_ALL !== "undefined" ? TG_ALL : null].forEach(m => { if (m) m[id] = ["ask"].concat((m[id] || []).filter(g => g !== "ask")); }); });
+if (typeof applyOff === "function") applyOff();
+/* ---------- MY ANSWERS (typed only) ---------- */
+let LASTQ = "";
+function logTyped(e) {
+  const el = e.target;
+  if (e.type === "keydown" ? !(e.key === "Enter" && !e.shiftKey && /^(INPUT|TEXTAREA)$/.test(el.tagName)) : !el.closest("button")) return;
+  const fields = [...document.querySelectorAll("#app input:not([type=checkbox]):not([type=radio]), #app textarea")]
+    .filter(f => !["fn", "why", "fbT", "jgIn"].includes(f.id) && !f.disabled && f.value.trim() && f.value !== f.defaultValue);
+  if (!fields.length) return;
+  const bar = document.querySelector("#app .bar");
+  const g = bar ? (bar.querySelector("h1,h2,.bar-t") || bar).textContent.trim() : "Sounds";
+  const got = fields.map(f => {
+    const card = f.closest(".card, .fcard, .step") || document.querySelector("#app");
+    const qEl = card.querySelector(".q, .tfw, .wrongline") || card.querySelector("h2, p, .lbl");
+    const q = qEl ? [...qEl.childNodes].filter(n => n.nodeName !== "BUTTON").map(n => n.textContent).join("").trim().slice(0, 160) : "";
+    const fb = card.querySelector("#fb, .fb");
+    return { f, card, q, a: f.value.trim().slice(0, 300), before: fb ? fb.innerText : "" };
+  });
+  setTimeout(() => {
+    S.ans = S.ans || [];
+    got.forEach(x => {
+      const fb = x.card.querySelector("#fb, .fb");
+      let r = fb && fb.isConnected && fb.innerText !== x.before ? fb.innerText : "";
+      r = r.replace(/My version is also right ✓|Next →/g, "").replace(/\s+/g, " ").trim().slice(0, 200);
+      const same = S.ans.find(o => o.d === today() && o.g === g && o.q === x.q && o.a === x.a);
+      if (same) { if (r) same.r = r; } else S.ans.push({ d: today(), g, q: x.q, a: x.a, r });
+    });
+    S.ans = S.ans.slice(-400); save();
+  }, 80);
+}
+document.addEventListener("click", logTyped, true);
+document.addEventListener("keydown", logTyped, true);
+function weekAnswers(ws, we) {
+  const list = (S.ans || []).filter(x => x.d >= dkey(ws) && x.d <= dkey(we));
+  if (!list.length) return "";
+  return "\n\nMy answers this week:" + [...new Set(list.map(x => x.g))].map(g => "\n\n" + g + "\n" +
+    list.filter(x => x.g === g).map(x => `- ${x.q}\n  me: ${x.a}${x.r ? "\n  game: " + x.r : ""}`).join("\n")).join("");
+}
+
+</script><script>go("home");</script></body></html>
