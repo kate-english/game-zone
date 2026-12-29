@@ -2052,14 +2052,8 @@ html.winter .house .sky::after{content:"❄ ❅ ❆ ❄ ❅ ❆";position:absolu
 <div class="tab-panel" id="tab-algo">
   <div class="section-header"><div class="section-icon">🧠</div><div class="section-title"><h2>Think it through</h2><p>Do not guess. Go step by step.</p></div></div>
   <div class="task-card">
-    <div class="task-label">The algorithm</div>
-    <ol class="algo-list">
-      <li>Is there an <b>action verb</b> (play, cook, walk…)?</li>
-      <li>No? What do we describe: feelings, state, appearance, character, place? → <b>to be</b> (am / is / are).</li>
-      <li>Yes? What is the aim: a <b>routine, habit, fact</b> (Present Simple) or an action <b>now</b> (am / is / are + -ing)?</li>
-      <li><b>Who</b> is the subject? I / you / we / they or <b>he / she / it</b> (-s, doesn't, is)?</li>
-      <li>Now choose the sentence.</li>
-    </ol>
+    <div class="task-label">How it works</div>
+    <p style="margin:4px 0">Find the key word, then write the sentence correctly.</p>
   </div>
   <div class="task-card"><div class="task-label">👆 Find the mistake by steps</div><div id="algoBox"></div></div>
 </div>
@@ -3017,41 +3011,70 @@ const AL=[
 ['She go to school by bus every day.',true,'routine','3',['She goes to school by bus every day.','She go to school by bus every day.','She is go to school by bus every day.']],
 ['He enjoy play computer games.',true,'routine','3',['He enjoys playing computer games.','He enjoys play computer games.','He is enjoying playing computer games.']]
 ];
+/* key word for each sentence: [kind, words that count] (Kate 29.12) */
+const AL_KEY={
+'She drive her patients to the clinic.':['verb',['drive']],
+'My mother cooking dinner now.':['verb',['cooking','cook']],
+'We are walk twice a week.':['verb',['walk']],
+"He don't like cold weather.":['verb',['like']],
+'They are take a lot of time.':['verb',['take']],
+'My friend kind and funny.':['adjective',['kind','funny','kind and funny']],
+'I tired today.':['adjective',['tired']],
+'Anna and Tom in the garden now.':['place',['in the garden','the garden','garden']],
+'My father working in the garden at the moment.':['verb',['working','work']],
+"I don't like go to the cinema.":['verb',['like','go']],
+'The weather very cold today.':['adjective',['cold','very cold']],
+'She go to school by bus every day.':['verb',['go']],
+'He enjoy play computer games.':['verb',['enjoy','play']]};
+const AL_ALSO={"I don't like go to the cinema.":["I don't like to go to the cinema."],'My friend kind and funny.':["My friend's kind and funny."]};
+const AL_KINDS=[['an adjective','adjective'],['a noun','noun'],['a place','place']];
 let al={list:[],i:0,ok:0,step:1,chain:[],locked:false};
 function alStart(){al={list:gzPick('algo',AL,8,function(x){return x[0];}),i:0,ok:0,step:1,chain:[],locked:false};alRender();}
+function alIn(ph){return '<input class="gap-input" style="width:100%" id="alIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+ph+'" onkeydown="if(event.key===\'Enter\')alType()"><div class="btn-row"><button type="button" class="check-btn" id="alGo" onclick="alType()">Check</button></div>';}
 function alRender(){
   const box=$('algoBox');
   if(al.i>=al.list.length){box.innerHTML='<div class="feedback show ok">'+al.ok+' of '+al.list.length+' sentences fixed</div><div class="btn-row"><button type="button" class="check-btn" onclick="alStart()">New round</button></div>';return;}
-  const x=al.list[al.i];
+  const x=al.list[al.i],K=AL_KEY[x[0]];
   let h='<div class="q-count">'+(al.i+1)+' / '+al.list.length+'</div><div class="bl-q" style="font-size:1.25rem;margin:10px 0"><span class="wrong-s">'+esc(x[0])+'</span></div>';
   if(al.chain.length)h+='<div class="chain">'+al.chain.map(function(c){return '<span class="chain-i">'+esc(c)+'</span>';}).join(' → ')+'</div>';
-  let q='',opts=[];
-  if(al.step===1){q='Step 1. Is there an action verb (play, cook, walk…) in the sentence you want to say?';opts=[['Yes',true],['No',false]];}
-  else if(al.step===2){
-    if(x[1]){q='Step 2. What is the aim?';opts=[['routine, habit, fact','routine'],['an action now','now']];}
-    else{q='Step 2. What do we describe?';opts=[['feelings, state, appearance, character, place','be'],['a routine or a habit','routine']];}
-  }
-  else if(al.step===3){q='Step 3. Who is the subject?';opts=[['I','1'],['he / she / it','3'],['you / we / they','pl']];}
-  else{q='Step 4. Choose the correct sentence.';opts=shuf(x[4]).map(function(s){return [s,s];});}
-  h+='<div class="bl-q" style="margin:8px 0;font-size:1.1rem">'+esc(q)+'</div><div class="opts">'+opts.map(function(o,k){return '<button type="button" class="option-btn" onclick="alPick('+k+')">'+esc(o[0])+'</button>';}).join('')+'</div><div id="alFb"></div>';
-  al.opts=opts;box.innerHTML=h;
+  let q='',body='';al.opts=null;
+  if(al.step===1){q='Is there an action verb (play, cook, walk…)?';al.opts=[['Yes',true],['No',false]];}
+  else if(al.step===2&&x[1]){q='Type the action verb from the sentence.';body=alIn('the action verb');}
+  else if(al.step===2){q='No action verb. What is there?';al.opts=AL_KINDS;}
+  else if(al.step===3){q='Type the '+K[0]+' from the sentence.';body=alIn('the '+K[0]);}
+  else{q='Now write the correct sentence.';body=alIn('Type the whole sentence');}
+  if(al.opts)body='<div class="opts">'+al.opts.map(function(o,k){return '<button type="button" class="option-btn" onclick="alPick('+k+')">'+esc(o[0])+'</button>';}).join('')+'</div>';
+  box.innerHTML=h+'<div class="bl-q" style="margin:8px 0;font-size:1.1rem">'+esc(q)+'</div>'+body+'<div id="alFb"></div>';
+  const inp=$('alIn');if(inp)inp.focus();
 }
+function alNextBtn(t){return '<div class="btn-row"><button type="button" class="check-btn" onclick="alNext()">'+(t||'Next step →')+'</button></div>';}
 function alPick(k){
-  if(al.locked)return;const x=al.list[al.i];const o=al.opts[k];let good=false,label=o[0],fb='';
-  if(al.step===1){good=o[1]===x[1];fb=x[1]?'Yes: there is an action verb.':'No action verb: look at what follows the subject (an adjective, a noun, a place).';label=o[1]?'action verb':'no action verb';}
-  else if(al.step===2){good=o[1]===x[2];fb={routine:'Routine, habit, fact: Present Simple.',now:'An action now: am / is / are + -ing.',be:'Description: to be (am / is / are).'}[x[2]];label=x[2]==='now'?'now':(x[2]==='be'?'to be':'Present Simple');}
-  else if(al.step===3){good=o[1]===x[3];fb={'1':'I → am; I play.','3':'he / she / it → is; -s; doesn\'t.','pl':'you / we / they → are; play; don\'t.'}[x[3]];label={'1':'I','3':'he / she / it','pl':'you / we / they'}[x[3]];}
-  else{good=o[1]===x[4][0];fb=good?'':'Correct: '+x[4][0];label='';}
-  al.locked=true;
-  document.querySelectorAll('#algoBox .option-btn')[k].classList.add(good?'correct':'wrong');
-  if(al.step===4){
-    gzItem('algo',x[0],good);gzAns('algo',x[0],o[0],good,x[4][0]);if(good){al.ok++;addScore();}else{addMiss(x[0],x[4][0]);}
-    $('alFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes! ':'Not quite. ')+esc(fb)+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="al.i++;al.step=1;al.chain=[];al.locked=false;alRender()">Next sentence →</button></div>';return;
-  }
-  $('alFb').innerHTML='<div class="feedback show '+(good?'ok':'bad')+'">'+(good?'Yes. ':'Not quite. ')+esc(fb)+'</div><div class="btn-row"><button type="button" class="check-btn" onclick="alNext()">Next step →</button></div>';
-  al.pendLabel=label;
+  if(al.locked)return;const x=al.list[al.i],K=AL_KEY[x[0]],o=al.opts[k];let good,fb;
+  if(al.step===1){good=o[1]===x[1];fb=x[1]?'Yes: there is an action verb.':'No action verb here.';al.pend=x[1]?'action verb':'no action verb';}
+  else{good=o[1]===K[0];fb='It is '+(K[0]==='adjective'?'an adjective':'a '+K[0])+'. No action verb → to be (am / is / are).';al.pend=K[0];}
+  al.locked=true;document.querySelectorAll('#algoBox .option-btn')[k].classList.add(good?'correct':'wrong');
+  $('alFb').innerHTML='<div class="feedback show '+(good?'ok':'err')+'">'+(good?'Yes. ':'Not quite. ')+esc(fb)+'</div>'+alNextBtn();
 }
-function alNext(){al.chain.push(al.pendLabel);al.step++;al.locked=false;alRender();}
+function alType(){
+  if(al.locked)return;const x=al.list[al.i],K=AL_KEY[x[0]],v=$('alIn').value;if(!v.trim())return;
+  al.locked=true;$('alIn').disabled=true;const g=$('alGo');if(g)g.remove();
+  if(al.step<4){
+    const n=mmNorm(v,0),good=K[1].some(function(w){return mmNorm(w,0)===n;});
+    al.pend=K[1][0];
+    $('alFb').innerHTML='<div class="feedback show '+(good?'ok':'err')+'">'+(good?'Yes: ':'It is ')+'<b>'+esc(K[1][0])+'</b>. '+(x[1]?'An action verb: Present Simple, or am / is / are + -ing for now.':'No action verb → to be (am / is / are).')+'</div>'+alNextBtn();
+    return;
+  }
+  const n=mmNorm(v,0),ok=[x[4][0]].concat(AL_ALSO[x[0]]||[]).some(function(a){return mmNorm(a,0)===n;});
+  gzItem('algo',x[0],ok);gzAns('algo',x[0],v,ok,x[4][0]);if(ok){al.ok++;addScore();}else{addMiss(x[0],x[4][0]);}
+  $('alFb').innerHTML='<div class="feedback show '+(ok?'ok':'err')+'">'+(ok?'Yes! ':'Not quite. Correct: ')+'<b>'+esc(x[4][0])+'</b></div>'+alNextBtn('Next sentence →');
+  al.pend=null;
+}
+function alNext(){
+  if(al.step>=4||(al.pend===null)){al.i++;al.step=1;al.chain=[];al.locked=false;alRender();return;}
+  al.chain.push(al.pend);al.step=(al.step===1&&!AL_KEY[al.list[al.i][0]]?4:al.step+1);
+  if(al.step===3&&al.list[al.i][1])al.step=4;
+  al.locked=false;alRender();
+}
 
 
 /* ═══ Rules ═══ */
