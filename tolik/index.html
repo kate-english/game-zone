@@ -239,6 +239,9 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .bcell.here{box-shadow:0 0 0 3px var(--gold)}
 .token{position:absolute;top:-10px;right:-4px;font-style:normal;font-size:1.3rem}
 .dice{font-size:2.6rem;line-height:1}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.bcell2{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:80px;padding:8px;font-weight:600;font-size:.92rem}
+.bcell2.hit{background:#FFF2CC;border-color:var(--gold)}
 /* home like Tolik's: two big choices */
 .center-t{text-align:center;margin-top:26px}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -631,6 +634,8 @@ textarea.bigbox{width:100%;font:inherit;border-radius:14px;border:1px solid rgba
 @media (max-width:480px){.bar .fbk{padding:4px 7px;font-size:.95rem;margin-right:4px}}
 .pv-hop{animation:pvHop 2.4s ease-in-out infinite}
 @keyframes pvHop{0%{transform:translate(0,0)}25%{transform:translate(18px,-8px)}50%{transform:translate(36px,0)}75%{transform:translate(54px,-8px)}100%{transform:translate(72px,0)}}
+.bingo-check{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.6)}
+.bingo.free{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .wchips span.wchip{cursor:default}
 .expect{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(160,140,220,.35);backdrop-filter:blur(8px)}
 .expect p{margin:6px 0;line-height:1.45}
@@ -812,11 +817,6 @@ body::before{background:
 body.legacy-on{overflow:hidden}
 .legacy-pv{display:block}.legacy-pv svg{width:100%;height:auto;display:block;border-radius:12px}
 .card.lvl{cursor:pointer}
-.predone a.save,.predone a.save-a{display:none}[hidden]{display:none!important}mark{background:#E9F9A8;border-radius:5px;padding:0 3px}.model{line-height:1.6;text-align:left}
-.gm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:8px 0 18px}.gm-r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.6);color:#161620;font:inherit;text-align:left;opacity:.6}.gm-r.on{opacity:1}.gm-r i{flex:none;position:relative;width:40px;height:24px;border-radius:12px;background:#C9C9D6}.gm-r i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.gm-r.on i{background:#6952EB}.gm-r.on i::after{transform:translateX(16px)}
-.ex-l{margin-top:6px;font-weight:400;font-size:.95rem;color:#4A4A5E}.clock-list .ex-l{margin:2px 0 6px}.pr-ex{margin:8px auto;max-width:420px;line-height:1.5;color:#2c2c3a}
-.brev{max-height:46vh;overflow-y:auto;text-align:left;margin:10px 0}.br-r{padding:7px 10px;margin:6px 0;border-radius:10px;border-left:4px solid;line-height:1.45}.br-bad{background:#FFEDEE;border-color:#D9485F}.br-ok{background:#ECF8EC;border-color:#3E9B55}.br-mid{background:#FFF7DC;border-color:#D9A514}.askb{background:#E9F9A8;border-radius:5px;padding:0 4px}
-.rev-note{margin:18px 10px 4px;font-size:.98rem;line-height:1.45;text-align:center}.rev-note a{display:inline-block;padding:4px 2px;font-weight:700;color:inherit;text-underline-offset:3px}
 </style></head><body><div id="app"></div>
 <script>
 /* =====================================================================
@@ -902,30 +902,38 @@ const VOC_TOPICS = [
       ["to make snowballs","лепить снежки"],["an elder brother","старший брат"],["an early bird","жаворонок"],["a night owl","сова"],["to turn on","включить"],
       ["a separate room","отдельная комната"],["a shared room","общая комната"],["to congratulate","поздравлять"],["to imagine","представить"],["to introduce yourself","представиться"],
       ["a mood","настроение"],["to be in a good mood","быть в хорошем настроении"],["to get some rest","отдохнуть"],["grandparents","бабушка и дедушка"],["to put","ставить, класть"],
-      ["unforgettable","незабываемый"],["knowledge","знания"],["attitude","отношение"],["awful","ужасный"],["the rest","остальное"],["extra","лишний, дополнительный"],
+      ["unforgettable","незабываемый"],["knowledge","знания"],["awful","ужасный"],["the rest","остальное"],["extra","лишний, дополнительный"],
       ["classmates","одноклассники"],["to stay","оставаться"],["to stand","стоять"],["in the hallway","в прихожей"],["to go skating","пойти кататься на коньках"],["a way","путь, способ"],
       ["salt / salty","соль / солёный"],["Don't get me wrong.","Не пойми меня неправильно."],["I got it.","Я понял."],["Did you get it?","Ты понял?"],["I got it wrong.","Я понял это неправильно."],
-      ["brackets","скобки"],["a sauna","сауна"],
+      ["a sauna","сауна"],
+      ["to be interested in","интересоваться чем-то"],["still","до сих пор, всё ещё"],["to mix up","путать, перепутать"],["a tent","палатка"],["a mark","оценка; отметина, след"],
+      ["to open the brackets","раскрыть скобки"],["unfair","несправедливый"],["attitude to sth / sb","отношение к чему-то / кому-то"],["a singular noun","существительное в единственном числе"],
+      ["instead","вместо"],["to solve maths problems","решать задачи по математике"],["a source of protein","источник белка"],["a watermelon","арбуз"],["a tangerine","мандарин"],
+      ["to hear","слышать"],["though","хотя"],["a conversation","разговор"],["to take a break","сделать перерыв"],["a.m.","до полудня"],
       ["outside","на улице"],["rarely","редко"]] }
 ];
 const DEF_IDS = ["places", "jobs", "routine", "food", "school"];
 
 /* Main file: Last lessons = the two newest entries of the main file */
 const LAST = { dates: ["Last 2 lessons"], words: [
-  ["unforgettable","so good that you remember it all your life",1],["knowledge","what you know",1],["attitude","what you think and feel about something",1],
-  ["a.m.","in the morning, before 12 o'clock",1],["awful","very, very bad",1],["the rest","everything that is left",1],["extra","one more than usual, or more than you need",1],
+  ["to be interested in","to like something and want to know more about it",1],["a tent","a small house of cloth that you sleep in when you go camping",1],
+  ["awful","very, very bad",1],["the rest","everything that is left",1],["extra","one more than usual, or more than you need",1],
   ["classmates","the children who study in the same class with you",1],
+  ["still","до сих пор, всё ещё",0],["to mix up","путать, перепутать",0],["a mark","оценка; отметина, след",0],
   ["to stay","оставаться",0],["to stand","стоять",0],["in the hallway","в прихожей",0],["to go skating","пойти кататься на коньках",0],["a way","путь, способ",0],
   ["salt / salty","соль / солёный",0],["to avoid","избегать",0],["Don't get me wrong.","Не пойми меня неправильно.",0],["I got it.","Я понял.",0],
-  ["Did you get it?","Ты понял?",0],["I got it wrong.","Я понял это неправильно.",0],["brackets","скобки",0],["a sauna","сауна",0]],
-  speak: ["Do you prefer watching films at home or at the cinema? Why?","What do you need to do to prepare for the ОГЭ?","Which relatives would you like to visit this winter?",
-    "What do you and your classmates usually do after school?","What would you like to do the rest of the day?","Is there anything you try to avoid at school?",
-    "What was an unforgettable day for you this year?","When did you last get something wrong? What happened?"] };
+  ["Did you get it?","Ты понял?",0],["I got it wrong.","Я понял это неправильно.",0],["to open the brackets","раскрыть скобки",0],["a sauna","сауна",0]],
+  speak: ["What are you interested in?","Do you still play the games you played as a child?","Have you ever slept in a tent? Would you like to?",
+    "Do you ever mix up English words? Which ones?","Do you prefer watching films at home or at the cinema? Why?","What do you need to do to prepare for the ОГЭ?",
+    "What do you and your classmates usually do after school?","Is there anything you try to avoid at school?"] };
 
 /* pronunciation from the main file: [word, IPA, note, date]. Dates as in the main file. */
 const MY_PR = [
-  ["sauna","ˈsɔːnə","au = /ɔː/; not /au/","Last 2 lessons"],["castle","ˈkɑːsl","silent t; a = /ɑː/","Last 2 lessons"],["suggest","səˈdʒest","gg = /dʒ/","Last 2 lessons"],["cinema","ˈsɪnəmə","c = /s/; stress on SIN","Last 2 lessons"],  ["guide","ɡaɪd","u is silent; noted again","Last 2 lessons"],  ["hotel","həʊˈtel","stress on TEL; noted again","Last 2 lessons"],  ["relatives","ˈrelətɪvz","stress on REL; noted again","Last 2 lessons"],  ["a.m.","ˌeɪ ˈem","two letters: A + M","Last 2 lessons"],["math","mæθ","/æ/ + th; not like much","Last 2 lessons"],["much","mʌtʃ","/ʌ/ like cup","Last 2 lessons"],
-  ["attitude","ˈætɪtjuːd","stress on AT","Last 2 lessons"],["knowledge","ˈnɒlɪdʒ","silent k; -edge = /ɪdʒ/","Last 2 lessons"],["unforgettable","ˌʌnfəˈɡetəbl","stress on GET","Last 2 lessons"],
+  ["minus","ˈmaɪnəs","i = /aɪ/; noted twice","Last 2 lessons"],["scientific","ˌsaɪənˈtɪfɪk","stress on TIF; sc = /s/","Last 2 lessons"],["twelve","twelv","e = /e/; ve = /v/","Last 2 lessons"],
+  ["thoughts","θɔːts","th = /θ/; ough = /ɔː/","Last 2 lessons"],
+  ["cup","kʌp","u = /ʌ/","Dec 2026"],["money","ˈmʌni","o = /ʌ/; not like many","Dec 2026"],["many","ˈmeni","a = /e/; not like money","Dec 2026"],
+  ["though","ðəʊ","th = /ð/; ough = /əʊ/","Dec 2026"],["conversation","ˌkɒnvəˈseɪʃn","stress on SA; -tion = /ʃn/","Dec 2026"],["pronunciation","prəˌnʌnsiˈeɪʃn","nun, not noun","Dec 2026"],  ["sauna","ˈsɔːnə","au = /ɔː/; not /au/","Last 2 lessons"],["castle","ˈkɑːsl","silent t; a = /ɑː/","Last 2 lessons"],["suggest","səˈdʒest","gg = /dʒ/","Last 2 lessons"],["cinema","ˈsɪnəmə","c = /s/; stress on SIN","Last 2 lessons"],  ["guide","ɡaɪd","u is silent; noted again","Last 2 lessons"],  ["hotel","həʊˈtel","stress on TEL; noted again","Last 2 lessons"],  ["relatives","ˈrelətɪvz","stress on REL; noted again","Last 2 lessons"],  ["a.m.","ˌeɪ ˈem","two letters: A + M","Dec 2026"],["math","mæθ","/æ/ + th; not like much","Dec 2026"],["much","mʌtʃ","/ʌ/ like cup","Dec 2026"],
+  ["attitude","ˈætɪtjuːd","stress on AT","Dec 2026"],["knowledge","ˈnɒlɪdʒ","silent k; -edge = /ɪdʒ/","Dec 2026"],["unforgettable","ˌʌnfəˈɡetəbl","stress on GET","Dec 2026"],
   ["sausages","ˈsɒsɪdʒɪz","au = /ɒ/ here","Dec 2026"],["croissant","ˈkwæsɒ̃","French word: no r, silent t","Dec 2026"],["grandparents","ˈɡrænpeərənts","d is almost silent","Dec 2026"],
   ["pancakes","ˈpænkeɪks","pan + cakes","Dec 2026"],["perfume","ˈpɜːfjuːm","er = /ɜː/","Dec 2026"],["scarf","skɑːf","ar = /ɑː/, r is silent","Dec 2026"],
   ["warm","wɔːm","ar after w = /ɔː/","Dec 2026"],["write","raɪt","silent w","Dec 2026"],["wrong","rɒŋ","silent w","17.12.26"],
@@ -1027,11 +1035,11 @@ const SOUND_WORDS = [["sun","sʌn"],["bus","bʌs"],["sea","siː"],["sit","sɪt"]
 const TRICKY = [];
 
 const TOPICS = [{"id": "be", "name": "to be", "icon": "🙂", "from": "Our lessons", "rule": "<p>Use it with no action verb: feelings, state, appearance, character, place.</p><p>I <b>am</b> tired. She <b>is</b> kind. They <b>are</b> at home.<br>Negative: I am <b>not</b> · is<b>n't</b> · are<b>n't</b>. Question: <b>Is</b> she tired? No helper (no do / does).</p>", "mc": [{"q": "She ___ at home now.", "o": ["is", "are", "am"], "e": "she → is"}, {"q": "My parents ___ from Kazan.", "o": ["are", "is", "am"], "e": "my parents (they) → are"}, {"q": "I ___ not tired today.", "o": ["am", "is", "are"], "e": "I → am"}, {"q": "___ your brother a student?", "o": ["Is", "Are", "Does"], "e": "to be goes to the front, no does"}, {"q": "They ___ in the kitchen.", "o": ["aren't", "isn't", "don't"], "e": "they → aren't (not don't: no action verb)"}, {"q": "My brother ___ twelve.", "o": ["is", "are"], "e": "One person → is."}, {"q": "We ___ in the same class.", "o": ["are", "is"], "e": "we → are."}, {"q": "I ___ hungry now.", "o": ["am", "is"], "e": "I → am."}, {"q": "Your shoes ___ new.", "o": ["are", "is"], "e": "shoes (many) → are."}, {"q": "___ she your teacher?", "o": ["Is", "Are"], "e": "she → Is."}, {"q": "My parents ___ at work.", "o": ["are", "is"], "e": "parents (many) → are."}, {"q": "___ free on Monday.", "o": ["I'm not", "I don't", "I not"], "e": "free = an adjective → am not"}], "type": [{"q": "She ___ (be) at home now.", "a": ["is"], "h": ""}, {"q": "They ___ (be) in the kitchen.", "a": ["are"], "h": ""}, {"q": "I ___ (be) tired today.", "a": ["am"], "h": ""}, {"q": "It ___ (be) cold today.", "a": ["is"], "h": ""}, {"q": "We ___ (be) friends.", "a": ["are"], "h": ""}, {"q": "My best friend ___ (be) very funny.", "a": ["is"], "h": ""}, {"q": "You ___ (not / be) late.", "a": ["aren't", "are not"], "h": ""}, {"q": "___ (your parents / be) at home now?", "a": ["are your parents"], "h": ""}, {"q": "Correct the sentence: My friend kind and funny.", "a": ["My friend is kind and funny"], "h": "no action verb → to be"}, {"q": "Correct the sentence: Anna and Tom in the garden now.", "a": ["Anna and Tom are in the garden now"], "h": "to be: they → are"}, {"q": "Correct the sentence: My sister tired today.", "a": ["My sister is tired today", "My sister's tired today"], "h": "no action verb → is"}, {"q": "Correct the sentence: We at home now.", "a": ["We are at home now", "We're at home now"], "h": "we → are"}, {"q": "Correct the sentence: I very happy.", "a": ["I am very happy", "I'm very happy"], "h": "I → am"}, {"q": "Correct the sentence: They is my friends.", "a": ["They are my friends", "They're my friends"], "h": "they → are"}], "speak": ["What is your best friend like?", "Are you tired after school?", "Where is your favourite place in your town?"]}, {"id": "thereis", "name": "there is / are", "icon": "🏠", "from": "Our lessons", "rule": "<p>One thing → <b>is</b>; many things → <b>are</b>; uncountable (milk, rice) → <b>is</b>.</p><p>There <b>is</b> a park. There <b>are</b> two parks. There <b>isn't</b> any milk. <b>Are there</b> any shops?</p>", "mc": [{"q": "There ___ a park near my house.", "o": ["is", "are", "has"], "e": "one park → is"}, {"q": "There ___ three chairs in the room.", "o": ["are", "is", "has"], "e": "three chairs → are"}, {"q": "___ there any shops in your street?", "o": ["Are", "Is", "Do"], "e": "shops (many) → Are there"}, {"q": "There ___ any milk in the fridge.", "o": ["isn't", "aren't", "doesn't"], "e": "milk is uncountable → isn't"}, {"q": "___ there a cinema in your town?", "o": ["Is", "Are", "Does"], "e": "a cinema → Is there"}, {"q": "There ___ two cats in the garden.", "o": ["are", "is"], "e": "Two → are."}, {"q": "There ___ a bank near here.", "o": ["is", "are"], "e": "One → is."}, {"q": "___ there a lift in your building?", "o": ["Is", "Are"], "e": "One lift → Is there."}, {"q": "There ___ many people in the park.", "o": ["are", "is"], "e": "Many → are."}, {"q": "There ___ a big table in the kitchen.", "o": ["is", "are"], "e": "One → is."}], "type": [{"q": "Correct the sentence: There is three chairs in the room.", "a": ["There are three chairs in the room"], "h": "three chairs → are"}, {"q": "Correct the sentence: There is two beds in the room.", "a": ["There are two beds in the room"], "h": "two → are"}, {"q": "Correct the sentence: Is there any shops near here?", "a": ["Are there any shops near here"], "h": "shops (many) → Are there"}, {"q": "Correct the sentence: There are a cat on the sofa.", "a": ["There is a cat on the sofa"], "h": "one cat → is"}, {"q": "Correct the sentence: There isn't some milk.", "a": ["There isn't any milk", "There is not any milk"], "h": "negative → any"}], "speak": ["What is there in your town?", "Is there a park near your house?", "What is there in your room?"]}, {"id": "ps", "name": "Present Simple", "icon": "⏰", "from": "Our lessons", "rule": "<p>Routine, habit, fact. he / she / it → <b>-s</b>.</p><p>I play · she play<b>s</b>. Negative: I <b>don't</b> play · she <b>doesn't</b> play (no -s). Question: <b>Does</b> she play? (no -s)</p>", "mc": [{"q": "My brother ___ football on Saturdays.", "o": ["plays", "play", "is play"], "e": "he → -s"}, {"q": "We ___ six lessons every day.", "o": ["have", "has", "are have"], "e": "we → have"}, {"q": "She ___ like cold weather.", "o": ["doesn't", "don't", "isn't"], "e": "she → doesn't"}, {"q": "He ___ to school by bus.", "o": ["goes", "go", "is go"], "e": "he → goes"}, {"q": "My parents ___ work at weekends.", "o": ["don't", "doesn't", "aren't"], "e": "my parents (they) → don't"}, {"q": "He ___ to school by bike.", "o": ["goes", "go"], "e": "he → goes."}, {"q": "My parents ___ in Kazan.", "o": ["live", "lives"], "e": "parents = they → live."}, {"q": "She ___ TV every evening.", "o": ["watches", "watch"], "e": "she → watches."}, {"q": "We ___ English on Mondays.", "o": ["study", "studies"], "e": "we → study."}, {"q": "My sister ___ French.", "o": ["speaks", "speak"], "e": "she → speaks."}, {"q": "I ___ up at seven.", "o": ["get", "gets"], "e": "I → get."}], "type": [{"q": "She ___ (work) in a hospital.", "a": ["works"], "h": ""}, {"q": "I ___ (go) to work by bus.", "a": ["go"], "h": ""}, {"q": "My brother ___ (watch) TV every evening.", "a": ["watches"], "h": ""}, {"q": "They ___ (study) English on Mondays.", "a": ["study"], "h": ""}, {"q": "He ___ (have) a big family.", "a": ["has"], "h": ""}, {"q": "My mother ___ (teach) French.", "a": ["teaches"], "h": ""}, {"q": "Jana ___ (love) her job.", "a": ["loves"], "h": ""}, {"q": "My dad ___ (drive) to work.", "a": ["drives"], "h": ""}, {"q": "She ___ (fly) to Moscow twice a year.", "a": ["flies"], "h": ""}, {"q": "He ___ (do) his homework after dinner.", "a": ["does"], "h": ""}, {"q": "My sister ___ (go) to the gym on Fridays.", "a": ["goes"], "h": ""}, {"q": "We ___ (live) near the river.", "a": ["live"], "h": ""}, {"q": "The film ___ (start) at seven.", "a": ["starts"], "h": ""}, {"q": "She ___ (not / like) cold weather.", "a": ["doesn't like", "does not like"], "h": ""}, {"q": "I ___ (not / play) computer games on Mondays.", "a": ["don't play", "do not play"], "h": ""}, {"q": "My parents ___ (not / watch) TV in the morning.", "a": ["don't watch", "do not watch"], "h": ""}, {"q": "He ___ (not / eat) meat.", "a": ["doesn't eat", "does not eat"], "h": ""}, {"q": "Correct the sentence: I usually meet with my friends at the weekend.", "a": ["I usually meet my friends at the weekend"], "h": "meet: no with"}, {"q": "Correct the sentence: Usually sitting at home.", "a": ["I usually sit at home", "She usually sits at home", "He usually sits at home", "We usually sit at home", "They usually sit at home"], "h": "a subject and a verb; routine → Present Simple"}, {"q": "Correct the sentence: They are take a lot of time.", "a": ["They take a lot of time"], "h": "no am / is / are before a simple verb"}, {"q": "Correct the sentence: She drive her patients to the hospital.", "a": ["She drives her patients to the hospital"], "h": "she → -s"}, {"q": "Correct the sentence: He don't like cold weather.", "a": ["He doesn't like cold weather"], "h": "he → doesn't"}, {"q": "Correct the sentence: We are walk twice a week.", "a": ["We walk twice a week"], "h": "no am / is / are before a simple verb"}, {"q": "Correct the sentence: I am like pizza.", "a": ["I like pizza"], "h": "like is an action verb: no am"}], "speak": ["What time do you usually go to bed in the evening?", "Who usually does the shopping in your family?", "What do you usually do after lessons?", "How often do you go to the cinema?"]}, {"id": "q", "name": "Questions", "icon": "❓", "from": "Our lessons", "rule": "<p>Question word → do / does → subject → main verb. With to be: to be goes to the front.</p><p><b>Where does</b> your mother <b>work</b>? <b>What time do</b> you <b>get up</b>? <b>Where is</b> she?</p>", "mc": [{"q": "Where ___ your mother work?", "o": ["does", "do", "is"], "e": "your mother (she) → does"}, {"q": "What time ___ you get up?", "o": ["do", "does", "are"], "e": "you → do"}, {"q": "___ she live in Moscow?", "o": ["Does", "Do", "Is"], "e": "she → Does (live, no -s)"}, {"q": "Where ___ your friends live?", "o": ["do", "does", "are"], "e": "your friends (they) → do"}, {"q": "What ___ he do on Sundays?", "o": ["does", "do", "is"], "e": "he → does"}, {"q": "___ does your mother work?", "o": ["Where", "Does"], "e": "Question word first."}, {"q": "___ you like pizza?", "o": ["Do", "Does"], "e": "you → Do."}, {"q": "___ he play football?", "o": ["Does", "Do"], "e": "he → Does."}, {"q": "What time ___ the film start?", "o": ["does", "do"], "e": "the film = it → does."}, {"q": "___ is your birthday?", "o": ["When", "Where"], "e": "Asking about time → When."}], "type": [{"q": "___ (your mum / work) at the weekend?", "a": ["does your mum work"], "h": ""}, {"q": "___ (you / like) rap music?", "a": ["do you like"], "h": ""}, {"q": "Where ___ (your brother / study)?", "a": ["does your brother study"], "h": ""}, {"q": "How often ___ (they / go) to the cinema?", "a": ["do they go"], "h": ""}, {"q": "Correct the sentence: Does she works in a school?", "a": ["Does she work in a school"], "h": "Does + verb (no -s)"}, {"q": "Correct the sentence: Where you live?", "a": ["Where do you live"], "h": "question word + do / does + subject + verb"}, {"q": "Correct the sentence: What time she gets up?", "a": ["What time does she get up"], "h": "do / does + verb"}, {"q": "Correct the sentence: Where she works?", "a": ["Where does she work"], "h": "question word + does + subject + verb"}, {"q": "Correct the sentence: Do he like pizza?", "a": ["Does he like pizza"], "h": "he → Does"}, {"q": "Correct the sentence: What time you get up?", "a": ["What time do you get up"], "h": "do + subject + verb"}, {"q": "Correct the sentence: Does your parents live here?", "a": ["Do your parents live here"], "h": "parents → Do"}], "speak": ["Ask me three questions about my weekend.", "Ask your friend about his family."]}, {"id": "short", "name": "Short answers", "icon": "💬", "from": "Our lessons", "rule": "<p>The answer repeats the helper (do / does) or to be of the question.</p><p>Do you like pizza? – Yes, I <b>do</b>. Does she work? – No, she <b>doesn't</b>. Are they at school? – Yes, they <b>are</b>.</p>", "mc": [{"q": "Do you like pizza? – Yes, I ___.", "o": ["do", "like", "am"], "e": "the answer repeats the helper: Yes, I do."}, {"q": "Does she work here? – No, she ___.", "o": ["doesn't", "isn't", "don't"], "e": "Does → she doesn't"}, {"q": "Are they at school? – Yes, they ___.", "o": ["are", "do", "is"], "e": "Are → they are"}, {"q": "Is he tired? – No, he ___.", "o": ["isn't", "doesn't", "aren't"], "e": "Is → he isn't"}, {"q": "Do your parents work? – Yes, they ___.", "o": ["do", "does", "are"], "e": "Do → they do"}, {"q": "Does she like tea? – No, she ___.", "o": ["doesn't", "don't"], "e": "Does → doesn't."}, {"q": "Do they live here? – Yes, they ___.", "o": ["do", "does"], "e": "Do → do."}, {"q": "Are you tired? – Yes, I ___.", "o": ["am", "do"], "e": "Are → am."}, {"q": "Is it cold? – No, it ___.", "o": ["isn't", "doesn't"], "e": "Is → isn't."}, {"q": "Does he work? – Yes, he ___.", "o": ["does", "is"], "e": "Does → does."}, {"q": "Are they friends? – No, they ___.", "o": ["aren't", "don't"], "e": "Are → aren't."}], "type": [{"q": "Correct the sentence: Does he play chess? – Yes, he plays.", "a": ["Does he play chess? – Yes, he does", "Does he play chess? Yes, he does"], "h": "the short answer repeats does"}, {"q": "Correct the sentence: Does she like tea? – Yes, she likes.", "a": ["Yes, she does"], "h": "short answer: does"}, {"q": "Correct the sentence: Are you tired? – Yes, I do.", "a": ["Yes, I am", "Yes, I'm"], "h": "Are → am"}, {"q": "Correct the sentence: Do they live here? – No, they aren't.", "a": ["No, they don't", "No, they do not"], "h": "Do → don't"}, {"q": "Correct the sentence: Is he a doctor? – No, he doesn't.", "a": ["No, he isn't", "No, he is not"], "h": "Is → isn't"}], "speak": ["Do you like sport? Answer and say why.", "Does your mum work? Tell me about it."]}, {"id": "psc", "name": "Simple or Continuous", "icon": "🎬", "from": "Our lessons", "rule": "<p>Routine, habit → Present Simple. Action now → <b>am / is / are + -ing</b>.</p><p>I usually walk to school. My mother <b>is cooking</b> now. After am / is / are: <b>-ing</b> or an adjective, never a simple verb.</p>", "mc": [{"q": "Look! The dog ___ in the garden.", "o": ["is running", "runs", "run"], "e": "Look! = now → is running"}, {"q": "My mother usually ___ at home on Saturdays.", "o": ["sits", "is sitting", "sit"], "e": "usually = routine → sits"}, {"q": "What ___ you doing now?", "o": ["are", "do", "does"], "e": "now → are you doing"}, {"q": "I ___ my homework every evening.", "o": ["do", "am doing", "does"], "e": "every evening = routine → do"}, {"q": "My father ___ now. Do not call him.", "o": ["is working", "works", "work"], "e": "now → is working"}, {"q": "Look! It ___ raining.", "o": ["is", "does"], "e": "Now → is + -ing."}, {"q": "She usually ___ at home.", "o": ["sits", "is sitting"], "e": "Usually → Present Simple."}, {"q": "They ___ football now.", "o": ["are playing", "play"], "e": "Now → are playing."}, {"q": "He often ___ his friends.", "o": ["calls", "is calling"], "e": "Often → Present Simple."}, {"q": "I ___ a book at the moment.", "o": ["am reading", "read"], "e": "At the moment → am reading."}, {"q": "We never ___ meat.", "o": ["eat", "are eating"], "e": "Never → Present Simple."}], "type": [{"q": "Look! The dog ___ (run) in the garden.", "a": ["is running"], "h": ""}, {"q": "My mother usually ___ (sit) at home.", "a": ["sits"], "h": ""}, {"q": "They ___ (play) football at the moment.", "a": ["are playing"], "h": ""}, {"q": "My father ___ (work) now.", "a": ["is working"], "h": ""}, {"q": "I usually ___ (walk) to school.", "a": ["walk"], "h": ""}, {"q": "She ___ (cook) dinner now.", "a": ["is cooking"], "h": ""}, {"q": "Listen! He ___ (sing).", "a": ["is singing"], "h": ""}, {"q": "We often ___ (visit) our grandma.", "a": ["visit"], "h": ""}, {"q": "My brother ___ (sleep) at the moment.", "a": ["is sleeping"], "h": ""}, {"q": "Look! The dog ___ (run) after the cat.", "a": ["is running"], "h": ""}, {"q": "I ___ (do) my homework now.", "a": ["am doing"], "h": ""}, {"q": "My friends ___ (play) football at the moment.", "a": ["are playing"], "h": ""}, {"q": "Be quiet! The baby ___ (sleep).", "a": ["is sleeping"], "h": ""}, {"q": "Correct the sentence: My mother cooking dinner now.", "a": ["My mother is cooking dinner now", "My mother's cooking dinner now"], "h": "am / is / are + -ing"}, {"q": "Correct the sentence: My father working now.", "a": ["My father is working now", "My father's working now"], "h": "am / is / are + -ing"}, {"q": "Correct the sentence: She usually is sitting at home.", "a": ["She usually sits at home"], "h": "usually → Present Simple"}, {"q": "Correct the sentence: Look! He plays football now.", "a": ["Look! He is playing football now", "He is playing football now"], "h": "now → is + -ing"}, {"q": "Correct the sentence: I am going to school every day.", "a": ["I go to school every day"], "h": "every day → Present Simple"}, {"q": "Correct the sentence: They are play now.", "a": ["They are playing now"], "h": "am / is / are + -ing"}], "speak": ["What do you usually do on Saturdays? What are you doing now?", "What is your family doing at the moment?"]}, {"id": "freq", "name": "Frequency words", "icon": "📅", "from": "Our lessons", "rule": "<p>always · usually · often · sometimes · rarely · never. Before the main verb, after am / is / are.</p><p>I <b>usually</b> have six lessons. She <b>is often</b> at home. Twice a week, at the weekend.</p>", "mc": [{"q": "I ___ eat breakfast at school. (0 %)", "o": ["never", "always", "sometimes"], "e": "never = 0 %"}, {"q": "He is ___ late for lessons. (100 %)", "o": ["always", "never", "hardly ever"], "e": "always = 100 %"}, {"q": "We ___ meet at the weekend, but not every weekend.", "o": ["sometimes", "always", "never"], "e": "sometimes"}, {"q": "She ___ gets up early.", "o": ["usually", "is usually", "does usually"], "e": "usually goes before the main verb"}, {"q": "She ___ at home on Sundays.", "o": ["is often", "often is", "often are"], "e": "after am / is / are: is often"}, {"q": "I ___ do homework after school. (every day)", "o": ["always", "never"], "e": "Every day = always."}, {"q": "She ___ eats breakfast. (0 %)", "o": ["never", "always"], "e": "0 % = never."}, {"q": "He is ___ late. (most days)", "o": ["usually", "never"], "e": "Most days = usually."}, {"q": "We ___ go to the cinema, about once a month.", "o": ["sometimes", "always"], "e": "Once a month = sometimes."}, {"q": "They are ___ at home on Sundays. (100 %)", "o": ["always", "never"], "e": "100 % = always."}, {"q": "My dad ___ drives to work. (0 %)", "o": ["never", "always"], "e": "0 % = never."}], "type": [{"q": "She is ___ late for lessons. (100 %)", "a": ["always"], "h": ""}, {"q": "I ___ brush my teeth in the morning. (100 %)", "a": ["always"], "h": ""}, {"q": "He ___ drinks coffee. (0 %)", "a": ["never"], "h": ""}, {"q": "She is ___ happy. (most days)", "a": ["usually"], "h": ""}, {"q": "They ___ go to school on Sunday. (0 %)", "a": ["never"], "h": ""}, {"q": "Correct the sentence: She often is at home on Sundays.", "a": ["She is often at home on Sundays"], "h": "after to be: is often"}, {"q": "Correct the sentence: I go always to school by bus.", "a": ["I always go to school by bus"], "h": "always before the verb"}, {"q": "Correct the sentence: He usually is late.", "a": ["He is usually late"], "h": "after to be"}, {"q": "Correct the sentence: We sometimes are tired.", "a": ["We are sometimes tired"], "h": "after to be"}, {"q": "Correct the sentence: They go never to the cinema.", "a": ["They never go to the cinema"], "h": "never before the verb"}], "speak": ["How often do you play computer games?", "What do you always do in the morning?"]}, {"id": "ing", "name": "to or -ing", "icon": "❤️", "from": "Our lessons", "rule": "<p><b>want / need / would like / plan / learn / try + to</b>: I want <b>to go</b>. <b>enjoy / don't mind + -ing</b>: I enjoy <b>playing</b>. <b>like / love / hate + -ing or to</b>: I like <b>swimming</b> / <b>to swim</b>. help sb <b>(to) do</b>.</p>", "mc": [{"q": "I enjoy ___ computer games.", "o": ["playing", "play", "to play"], "e": "enjoy + -ing"}, {"q": "He enjoys ___ to music.", "o": ["listening", "listen", "to listen"], "e": "enjoy + -ing"}, {"q": "Do you like ___ to the cinema?", "o": ["going", "goes", "are going"], "e": "like + -ing"}, {"q": "My sister loves ___.", "o": ["swimming", "swim", "swims"], "e": "love + -ing"}, {"q": "I do not enjoy ___ homework.", "o": ["doing", "do", "to do"], "e": "enjoy + -ing"}, {"q": "I enjoy ___ music.", "o": ["listening", "listen"], "e": "enjoy + -ing."}, {"q": "She hates ___ up early.", "o": ["getting", "get"], "e": "hate + -ing."}, {"q": "He loves ___ football.", "o": ["playing", "play"], "e": "love + -ing."}, {"q": "Do you like ___ films?", "o": ["watching", "watch"], "e": "like + -ing."}, {"q": "They like ___ to parties.", "o": ["going", "go"], "e": "like + -ing."}, {"q": "My mum enjoys ___.", "o": ["cooking", "cook"], "e": "enjoy + -ing."}, {"q": "I want ___ a new phone.", "o": ["to buy", "buying", "buy"], "e": "want + to"}, {"q": "We need ___ harder.", "o": ["to work", "working", "works"], "e": "need + to"}, {"q": "She is learning ___ the guitar.", "o": ["to play", "playing", "plays"], "e": "learn + to"}, {"q": "I always try ___ my best.", "o": ["to do", "doing", "does"], "e": "try + to"}, {"q": "I would like ___ Paris.", "o": ["to visit", "visiting", "visit"], "e": "would like + to"}, {"q": "He doesn't mind ___ the dishes.", "o": ["washing", "to wash", "wash"], "e": "mind + -ing"}, {"q": "Do you mind ___ the window?", "o": ["opening", "to open", "open"], "e": "mind + -ing"}, {"q": "They enjoy ___ films.", "o": ["watching", "to watch", "watch"], "e": "enjoy + -ing"}, {"q": "My mum helps me ___ my room.", "o": ["clean", "cleans", "cleaning"], "e": "help sb do (or help sb to do)"}, {"q": "Can you help me ___ this box?", "o": ["to carry", "carrying", "carries"], "e": "help sb to do (or help sb do)"}, {"q": "We are planning ___ to the sea.", "o": ["to go", "going", "go"], "e": "be planning + to"}, {"q": "I prefer ___ at home.", "o": ["staying", "stays", "stayed"], "e": "prefer + -ing (or to)"}, {"q": "I don't mind ___ here.", "o": ["waiting", "to wait", "waits"], "e": "mind + -ing"}, {"q": "She doesn't mind ___ early.", "o": ["getting up", "to get up", "gets up"], "e": "mind + -ing"}], "type": [{"q": "I ___ (enjoy / play) computer games.", "a": ["enjoy playing"], "h": ""}, {"q": "She ___ (hate / get) up early.", "a": ["hates getting", "hates to get"], "h": ""}, {"q": "He ___ (like / swim).", "a": ["likes swimming", "likes to swim"], "h": ""}, {"q": "Do you ___ (like / go) to the cinema?", "a": ["like going", "like to go"], "h": ""}, {"q": "She ___ (love / dance).", "a": ["loves dancing", "loves to dance"], "h": ""}, {"q": "I ___ (hate / wait).", "a": ["hate waiting", "hate to wait"], "h": ""}, {"q": "He ___ (enjoy / read).", "a": ["enjoys reading"], "h": ""}, {"q": "We ___ (like / travel).", "a": ["like travelling", "like traveling", "like to travel"], "h": ""}, {"q": "Do you ___ (enjoy / cook)?", "a": ["enjoy cooking"], "h": ""}, {"q": "I ___ (enjoy / listen) to music.", "a": ["enjoy listening"], "h": ""}, {"q": "My brother ___ (not mind / play) with our little sister.", "a": ["doesn't mind playing", "does not mind playing"], "h": ""}, {"q": "They ___ (hate / get) up early.", "a": ["hate getting", "hate to get"], "h": ""}, {"q": "My mum ___ (love / read).", "a": ["loves reading", "loves to read"], "h": ""}, {"q": "My sister ___ (want / visit) Italy.", "a": ["wants to visit"], "h": ""}, {"q": "She ___ (need / buy) a new phone.", "a": ["needs to buy"], "h": ""}, {"q": "We ___ (learn / cook) at school on Fridays.", "a": ["learn to cook"], "h": ""}, {"q": "I always ___ (try / speak) slowly in English.", "a": ["try to speak"], "h": ""}, {"q": "I ___ (would like / visit) London.", "a": ["would like to visit"], "h": ""}, {"q": "He doesn't mind ___ (wash) the dishes.", "a": ["washing"], "h": ""}, {"q": "My mum ___ (help / me / do) my homework.", "a": ["helps me do", "helps me to do"], "h": ""}, {"q": "We ___ (be planning / go) to the sea.", "a": ["are planning to go"], "h": ""}, {"q": "I ___ (prefer / watch) films at home.", "a": ["prefer watching", "prefer to watch"], "h": ""}, {"q": "She ___ (like / dance).", "a": ["likes dancing", "likes to dance"], "h": ""}, {"q": "Would you ___ (like / try) this cake?", "a": ["like to try"], "h": ""}, {"q": "They ___ (need / finish) the project.", "a": ["need to finish"], "h": ""}, {"q": "He ___ (enjoy / ride) his bike.", "a": ["enjoys riding"], "h": ""}, {"q": "I don't mind ___ (wait).", "a": ["waiting"], "h": ""}, {"q": "My dad always ___ (help / me / carry) the heavy bags.", "a": ["helps me carry", "helps me to carry"], "h": ""}, {"q": "I ___ (want / learn) Spanish.", "a": ["want to learn"], "h": ""}, {"q": "I ___ (not mind / help) you.", "a": ["don't mind helping", "do not mind helping"], "h": ""}, {"q": "She ___ (not mind / walk) to school.", "a": ["doesn't mind walking", "does not mind walking"], "h": ""}, {"q": "Correct the sentence: I don't like go to the cinema.", "a": ["I don't like going to the cinema", "I don't like to go to the cinema"], "h": "like + -ing (or to)"}, {"q": "Correct the sentence: He enjoy to play computer games.", "a": ["He enjoys playing computer games"], "h": "he → enjoys; enjoy + -ing"}, {"q": "Correct the sentence: She enjoys to dance.", "a": ["She enjoys dancing"], "h": "enjoy + -ing"}, {"q": "Correct the sentence: I hate get up early.", "a": ["I hate getting up early", "I hate to get up early"], "h": "hate + -ing (or to)"}, {"q": "Correct the sentence: He likes swim.", "a": ["He likes swimming", "He likes to swim"], "h": "like + -ing (or to)"}, {"q": "Correct the sentence: We love play games.", "a": ["We love playing games", "We love to play games"], "h": "love + -ing (or to)"}, {"q": "Correct the sentence: I want learning English.", "a": ["I want to learn English"], "h": "want + to"}, {"q": "Correct the sentence: He would like going to Italy.", "a": ["He would like to go to Italy", "He'd like to go to Italy"], "h": "would like + to"}, {"q": "Correct the sentence: She doesn't mind to cook.", "a": ["She doesn't mind cooking"], "h": "mind + -ing"}, {"q": "Correct the sentence: We need buying a new laptop.", "a": ["We need to buy a new laptop"], "h": "need + to"}, {"q": "Correct the sentence: My dad helps me fixing my bike.", "a": ["My dad helps me fix my bike", "My dad helps me to fix my bike"], "h": "help sb do / help sb to do"}, {"q": "Correct the sentence: I am planning visit my grandma.", "a": ["I am planning to visit my grandma", "I'm planning to visit my grandma"], "h": "be planning + to"}, {"q": "Correct the sentence: They enjoy to swim in the sea.", "a": ["They enjoy swimming in the sea"], "h": "enjoy + -ing"}, {"q": "Correct the sentence: Would you like playing chess?", "a": ["Would you like to play chess"], "h": "would like + to"}, {"q": "Correct the sentence: I don't mind to wait.", "a": ["I don't mind waiting"], "h": "mind + -ing"}], "speak": ["What do you enjoy doing at the weekend?", "What would you like to learn?", "What do you need to do this week?"]}, {"id": "rec", "name": "would recommend", "icon": "👍", "from": "Our lessons", "rule": "<p><b>I would recommend + -ing</b>: I would recommend <b>visiting</b> the museum. Or <b>recommend + a thing</b>: I would recommend this book. Not <s>recommend to visit</s>.</p>", "mc": [{"q": "I would recommend ___ this film.", "o": ["watching", "to watch", "watch"], "e": "recommend + -ing"}, {"q": "I would recommend you ___ this book.", "o": ["to read", "reading", "reads"], "e": "recommend sb + to do (or do)"}, {"q": "We recommend ___ the museum.", "o": ["visiting", "to visit", "visits"], "e": "recommend + -ing"}, {"q": "I would recommend ___ by train.", "o": ["travelling", "to travel", "travels"], "e": "recommend + -ing"}, {"q": "I would recommend him ___ a doctor.", "o": ["to see", "seeing", "sees"], "e": "recommend sb + to do (or do)"}, {"q": "Would you recommend ___ this café?", "o": ["trying", "to try", "tries"], "e": "recommend + -ing"}, {"q": "My dad recommends me ___ early.", "o": ["to get up", "getting up", "gets up"], "e": "recommend sb + to do (or do)"}, {"q": "I would recommend ___ a jacket.", "o": ["taking", "to take", "takes"], "e": "recommend + -ing"}, {"q": "She would recommend us ___ the park.", "o": ["to visit", "visiting", "visits"], "e": "recommend sb + to do (or do)"}, {"q": "Doctors recommend ___ more water.", "o": ["drinking", "to drink", "drinks"], "e": "recommend + -ing"}], "type": [{"q": "I ___ (would recommend / watch) this film.", "a": ["would recommend watching"], "h": ""}, {"q": "My teacher ___ (recommend / me / read) this book.", "a": ["recommends me to read", "recommends me read"], "h": ""}, {"q": "We ___ (would recommend / visit) this museum.", "a": ["would recommend visiting"], "h": ""}, {"q": "I ___ (would recommend / my friend / try) this café.", "a": ["would recommend my friend to try", "would recommend my friend try"], "h": ""}, {"q": "Doctors ___ (recommend / drink) a lot of water.", "a": ["recommend drinking"], "h": ""}, {"q": "I ___ (would recommend / take) a warm jacket.", "a": ["would recommend taking"], "h": ""}, {"q": "My friend ___ (recommend / me / watch) this series.", "a": ["recommends me to watch", "recommends me watch"], "h": ""}, {"q": "They ___ (would recommend / us / visit) Kazan.", "a": ["would recommend us to visit", "would recommend us visit"], "h": ""}, {"q": "My mum ___ (recommend / eat) more fruit.", "a": ["recommends eating"], "h": ""}, {"q": "I ___ (would recommend / go) there in summer.", "a": ["would recommend going"], "h": ""}, {"q": "Correct the sentence: I would recommend to watch this film.", "a": ["I would recommend watching this film", "I'd recommend watching this film"], "h": "recommend + -ing"}, {"q": "Correct the sentence: I would recommend my friend watching this film.", "a": ["I would recommend my friend to watch this film", "I would recommend my friend watch this film", "I'd recommend my friend to watch this film", "I'd recommend my friend watch this film"], "h": "recommend sb + to do (or do)"}, {"q": "Correct the sentence: We recommend to visit this park.", "a": ["We recommend visiting this park"], "h": "recommend + -ing"}, {"q": "Correct the sentence: My teacher recommends me reading more.", "a": ["My teacher recommends me to read more", "My teacher recommends me read more"], "h": "recommend sb + to do (or do)"}, {"q": "Correct the sentence: I would recommend you visiting Kazan.", "a": ["I would recommend you to visit Kazan", "I would recommend you visit Kazan", "I'd recommend you to visit Kazan", "I'd recommend you visit Kazan"], "h": "recommend sb + to do (or do)"}, {"q": "Correct the sentence: Would you recommend to buy this phone?", "a": ["Would you recommend buying this phone"], "h": "recommend + -ing"}, {"q": "Correct the sentence: She would recommend go to the cinema.", "a": ["She would recommend going to the cinema", "She'd recommend going to the cinema"], "h": "recommend + -ing"}, {"q": "Correct the sentence: He recommends to drink water.", "a": ["He recommends drinking water"], "h": "recommend + -ing"}, {"q": "Correct the sentence: What do you would recommend?", "a": ["What would you recommend"], "h": "questions with would: no do"}, {"q": "Correct the sentence: Would he recommends this film?", "a": ["Would he recommend this film"], "h": "would + verb: no -s"}, {"q": "Correct the sentence: She would recommends visiting Paris.", "a": ["She would recommend visiting Paris", "She'd recommend visiting Paris"], "h": "would + verb: no -s"}], "speak": ["What place in your town would you recommend to a tourist?", "What film would you recommend? Why?", "What would you recommend to a student who wants to spend less time on homework?"]}, {"id": "pcf", "name": "Present Continuous: plans", "icon": "📅", "from": "Our lessons", "rule": "<p>A plan with a time or a date → <b>am / is / are + -ing</b>: I'm <b>visiting</b> my grandma on Sunday. What <b>are</b> you <b>doing</b> on Saturday? Never drop am / is / are.</p>", "mc": [{"q": "I ___ my grandma on Sunday.", "o": ["am visiting", "visit", "visiting"], "e": "a plan with a time → am + -ing"}, {"q": "We ___ football tomorrow.", "o": ["are playing", "playing", "play"], "e": "are + -ing: never drop are"}, {"q": "___ you doing on Saturday?", "o": ["What are", "What do", "What"], "e": "What are you doing…?"}, {"q": "She ___ to Moscow next week.", "o": ["is flying", "flying", "fly"], "e": "a plan → is + -ing"}, {"q": "Are you ___ Tom tonight?", "o": ["meeting", "meet", "meets"], "e": "Are you + -ing?"}, {"q": "He ___ a party on Friday.", "o": ["is having", "having", "have"], "e": "a plan → is + -ing"}, {"q": "Would you like ___ to the cinema?", "o": ["to come", "coming", "come"], "e": "would like + to"}, {"q": "She would ___ to come.", "o": ["like", "likes", "liking"], "e": "would + verb, no -s"}, {"q": "Sorry, I ___ my homework tonight.", "o": ["am doing", "doing", "do"], "e": "a plan → am + -ing"}, {"q": "Look! It ___ now.", "o": ["is snowing", "snowing", "snow"], "e": "now → is + -ing"}, {"q": "My parents ___ home late tonight.", "o": ["are coming", "coming", "comes"], "e": "are + -ing"}, {"q": "My mom ___ at 7 am tomorrow.", "o": ["is arriving", "arriving", "arrive"], "e": "a plan with a time → is + -ing"}, {"q": "Look! It ___ .", "o": ["is raining", "raining", "rains"], "e": "now → is + -ing"}], "type": [{"q": "I ___ (visit) my grandma on Sunday.", "a": ["am visiting"], "h": ""}, {"q": "We ___ (play) football tomorrow afternoon.", "a": ["are playing"], "h": ""}, {"q": "What ___ (you / do) on Saturday?", "a": ["are you doing"], "h": ""}, {"q": "___ (you / meet) Tom tonight?", "a": ["are you meeting"], "h": ""}, {"q": "She ___ (fly) to Moscow next week.", "a": ["is flying"], "h": ""}, {"q": "My parents ___ (come) home late tonight.", "a": ["are coming"], "h": ""}, {"q": "He ___ (not / go) to school tomorrow.", "a": ["isn't going", "is not going"], "h": ""}, {"q": "I ___ (do) my homework now.", "a": ["am doing"], "h": ""}, {"q": "Look! It ___ (snow).", "a": ["is snowing"], "h": ""}, {"q": "___ (your sister / come) to the party on Friday?", "a": ["is your sister coming"], "h": ""}, {"q": "Would you like ___ (come) to my party?", "a": ["to come"], "h": ""}, {"q": "She ___ (would like / go) skating.", "a": ["would like to go"], "h": ""}, {"q": "My mom ___ (arrive) at 7 am tomorrow.", "a": ["is arriving"], "h": ""}, {"q": "This year my sister ___ (graduate) from the university.", "a": ["is graduating"], "h": ""}, {"q": "Look! They ___ (celebrate) his birthday.", "a": ["are celebrating"], "h": ""}, {"q": "Take an umbrella! It ___ (rain).", "a": ["is raining"], "h": ""}, {"q": "Correct the sentence: I visiting my grandma on Sunday.", "a": ["I am visiting my grandma on Sunday", "I'm visiting my grandma on Sunday"], "h": "never drop am"}, {"q": "Correct the sentence: We are play tennis tomorrow.", "a": ["We are playing tennis tomorrow", "We're playing tennis tomorrow"], "h": "are + -ing"}, {"q": "Correct the sentence: She meeting her friends tonight.", "a": ["She is meeting her friends tonight", "She's meeting her friends tonight"], "h": "never drop is"}, {"q": "Correct the sentence: Are you go to the party on Friday?", "a": ["Are you going to the party on Friday"], "h": "Are you + -ing?"}, {"q": "Correct the sentence: What you are doing tomorrow?", "a": ["What are you doing tomorrow"], "h": "question: What + are + you + -ing"}, {"q": "Correct the sentence: He would likes to come.", "a": ["He would like to come", "He'd like to come"], "h": "would + verb, no -s"}, {"q": "Correct the sentence: Do you would like to come to my party?", "a": ["Would you like to come to my party"], "h": "questions with would: no do"}, {"q": "Correct the sentence: Would you like come with us?", "a": ["Would you like to come with us"], "h": "would like + to"}, {"q": "Correct the sentence: I don’t free on Monday.", "a": ["I'm not free on Monday", "I am not free on Monday"], "h": "free = an adjective → am not"}, {"q": "Correct the sentence: My mom arriving at 7 am.", "a": ["My mom is arriving at 7 am", "My mom's arriving at 7 am"], "h": "never drop is"}, {"q": "Correct the sentence: This year my sister graduates from the university.", "a": ["This year my sister is graduating from the university"], "h": "this year = this period → is + -ing"}, {"q": "Correct the sentence: They celebrating his birthday now.", "a": ["They are celebrating his birthday now", "They're celebrating his birthday now"], "h": "never drop are"}], "speak": ["What are you doing this weekend?", "What are you doing for New Year?", "Are you meeting your friends tomorrow?"]}, {"id": "obj", "name": "Object pronouns", "icon": "👉", "from": "Our lessons", "rule": "<p>After a verb or a preposition: <b>me, you, him, her, it, us, them</b>. I like <b>him</b>. Call <b>me</b>! This is for <b>them</b>.</p>", "mc": [{"q": "This is Tom. I like ___ .", "o": ["him", "he", "his"], "e": "after a verb: he → him"}, {"q": "Where is Anna? I can’t see ___ .", "o": ["her", "she", "hers"], "e": "after a verb: she → her"}, {"q": "Please help ___ ! (I)", "o": ["me", "I", "my"], "e": "I → me"}, {"q": "My parents are great. I love ___ .", "o": ["them", "they", "their"], "e": "they → them"}, {"q": "We are at home. Call ___ !", "o": ["us", "we", "our"], "e": "we → us"}, {"q": "I have a new phone. I like ___ .", "o": ["it", "its", "him"], "e": "a thing → it"}, {"q": "Can you give ___ the book? (he)", "o": ["him", "he", "his"], "e": "give him"}, {"q": "This present is for ___ . (you)", "o": ["you", "your", "yours"], "e": "for you"}, {"q": "Listen to ___ ! (I)", "o": ["me", "I", "mine"], "e": "listen to me"}, {"q": "The children are in the park. Look at ___ .", "o": ["them", "they", "their"], "e": "look at them"}, {"q": "Kate is my teacher. I often ask ___ questions.", "o": ["her", "she", "hers"], "e": "ask her"}], "type": [{"q": "This is my brother. I like ___ (he).", "a": ["him"], "h": ""}, {"q": "Where is your mum? I can’t see ___ (she).", "a": ["her"], "h": ""}, {"q": "Can you help ___ (I)?", "a": ["me"], "h": ""}, {"q": "My friends are funny. I like ___ (they).", "a": ["them"], "h": ""}, {"q": "Come with ___ (we)!", "a": ["us"], "h": ""}, {"q": "I have a cat. I love ___ (it).", "a": ["it"], "h": ""}, {"q": "Kate gives ___ (we) a lot of homework.", "a": ["us"], "h": ""}, {"q": "Tom is in the park. Let’s call ___ (he).", "a": ["him"], "h": ""}, {"q": "These flowers are for ___ (you).", "a": ["you"], "h": ""}, {"q": "Please tell ___ (I) about your weekend.", "a": ["me"], "h": ""}, {"q": "Correct the sentence: I like he.", "a": ["I like him"], "h": "after a verb: him"}, {"q": "Correct the sentence: Can you help I?", "a": ["Can you help me"], "h": "I → me"}, {"q": "Correct the sentence: Call we tomorrow!", "a": ["Call us tomorrow"], "h": "we → us"}, {"q": "Correct the sentence: Where is Anna? I can’t see she.", "a": ["Where is Anna? I can’t see her", "Where is Anna? I can't see her"], "h": "she → her"}, {"q": "Correct the sentence: I love my parents. I often help they.", "a": ["I love my parents. I often help them"], "h": "they → them"}], "speak": ["Who do you call most often? Why do you call them?", "What do you buy for your mum and dad? Why do you buy it for them?"]}, {"id": "det", "name": "some · any · much · many", "icon": "🍎", "from": "Our lessons", "rule": "<p>Countable (pens, apples): <b>many</b>, a / an. Uncountable (money, time, homework, news, paper): <b>much</b>, no -s, <b>is</b>. <b>some</b> in positive sentences, <b>any</b> in questions and negatives. <b>a lot of</b> for both.</p><p><b>too much / too many</b> = more than is good (a problem): <i>too much salt, too many people</i>. <b>so much / so many</b> = a lot, often happy: <i>so much to see, so many friends</i>. much and many + things you can / can't count.</p>", "mc": [{"q": "I don’t have ___ money.", "o": ["much", "many", "a"], "e": "money = uncountable → much"}, {"q": "How ___ pens have you got?", "o": ["many", "much", "any"], "e": "pens = countable → many"}, {"q": "How ___ homework do you have?", "o": ["much", "many", "a"], "e": "homework = uncountable → much"}, {"q": "There are ___ books on the table.", "o": ["some", "any", "much"], "e": "+ plural → some"}, {"q": "Is there ___ milk in the fridge?", "o": ["any", "some", "many"], "e": "question → any"}, {"q": "I haven’t got ___ brothers.", "o": ["any", "some", "much"], "e": "negative → any"}, {"q": "I have ___ dictionary.", "o": ["a", "some", "much"], "e": "one thing → a"}, {"q": "She has ___ friends.", "o": ["a lot of", "much", "a"], "e": "a lot of + plural or uncountable"}, {"q": "We have ___ homework today.", "o": ["a lot of", "many", "a"], "e": "homework = uncountable → a lot of / much (not many)"}, {"q": "Can I have ___ water, please?", "o": ["some", "many", "a"], "e": "requests: some"}, {"q": "There isn’t ___ time.", "o": ["much", "many", "a"], "e": "time = uncountable → much"}, {"q": "I need ___ paper.", "o": ["some", "a", "many"], "e": "paper = uncountable → some"}, {"q": "The news ___ good.", "o": ["is", "are", "am"], "e": "news = uncountable → is"}, {"q": "There is ___ salt in my soup. I can't eat it.", "o": ["too much", "too many", "any"], "e": "salt can't be counted, and it is a problem: too much."}, {"q": "There are ___ people in the museum. I can't see the pictures.", "o": ["too many", "too much", "any"], "e": "people can be counted, and it is a problem: too many."}, {"q": "I love this city. There is ___ to see here!", "o": ["so much", "so many", "too many"], "e": "a lot, and it's great: so much (can't be counted)."}, {"q": "He has ___ friends. He is never bored.", "o": ["so many", "so much", "any"], "e": "friends can be counted, and it's good: so many."}, {"q": "I drink ___ coffee. I can't sleep at night.", "o": ["too much", "too many", "so many"], "e": "coffee can't be counted, and it is a problem: too much."}, {"q": "Thank you ___ for the present!", "o": ["so much", "so many", "too much"], "e": "Thank you so much! = a set phrase."}], "type": [{"q": "How ___ (much / many) pens have you got?", "a": ["many"], "h": ""}, {"q": "How ___ (much / many) money do you need?", "a": ["much"], "h": ""}, {"q": "I don’t have ___ (some / any) brothers.", "a": ["any"], "h": ""}, {"q": "There are ___ (some / any) apples in the bag.", "a": ["some"], "h": ""}, {"q": "Is there ___ (some / any) milk?", "a": ["any"], "h": ""}, {"q": "I haven’t got ___ (much / many) time.", "a": ["much"], "h": ""}, {"q": "She has ___ (a lot of / much) friends.", "a": ["a lot of"], "h": ""}, {"q": "The homework ___ (be) easy today.", "a": ["is"], "h": ""}, {"q": "There ___ (be) some paper on the desk.", "a": ["is"], "h": ""}, {"q": "There ___ (be) some pens on the desk.", "a": ["are"], "h": ""}, {"q": "Correct the sentence: How much pens have you got?", "a": ["How many pens have you got"], "h": "pens = countable → many"}, {"q": "Correct the sentence: How many homework do you have?", "a": ["How much homework do you have"], "h": "homework = uncountable → much"}, {"q": "Correct the sentence: I have many homework today.", "a": ["I have a lot of homework today", "I have much homework today"], "h": "homework = uncountable → a lot of"}, {"q": "Correct the sentence: I don’t have some money.", "a": ["I don't have any money", "I do not have any money"], "h": "negative → any"}, {"q": "Correct the sentence: Have you got some brothers?", "a": ["Have you got any brothers"], "h": "question → any"}, {"q": "Correct the sentence: The homeworks are easy.", "a": ["The homework is easy"], "h": "homework: no -s, is"}, {"q": "Correct the sentence: The news are good.", "a": ["The news is good"], "h": "news = uncountable → is"}, {"q": "I have ___ homework today. I can't go out. (too + much / many)", "a": ["too much"], "h": "homework can't be counted"}, {"q": "There are ___ tourists in summer. It's very noisy. (too + much / many)", "a": ["too many"], "h": "tourists can be counted"}, {"q": "I'm so happy! I got ___ presents for New Year! (so + much / many)", "a": ["so many"], "h": "presents can be counted"}], "speak": ["How much homework do you usually have?", "How many lessons do you have on Monday?", "Is there any milk in your fridge now?"]}, {"id": "t2", "name": "Task 2 questions", "icon": "📞", "from": "Our lessons", "rule": "<p>Three questions that look alike.</p><p>What <b>is</b> he <b>like</b>? → character: He is kind. · What does he <b>look like</b>? → appearance: He is tall. · What does he <b>like</b>? → interests: He likes football.</p>", "mc": [{"q": "What ___ your best friend like? – He is kind.", "o": ["is", "does", "do"], "e": "What is he like? = character"}, {"q": "What ___ your friend like? – He likes football.", "o": ["does", "is", "do"], "e": "What does he like? = interests"}, {"q": "What does she look like? – She ___ tall and has dark hair.", "o": ["is", "likes", "looks"], "e": "appearance: she is tall"}, {"q": "What is your teacher like? – She ___ strict but fair.", "o": ["is", "looks", "likes"], "e": "character: she is strict"}, {"q": "What does he like doing? – He ___ playing chess.", "o": ["likes", "is", "looks"], "e": "interests: he likes playing"}, {"q": "What ___ your sister like? She is friendly.", "o": ["is", "does"], "e": "Character → What is she like?"}, {"q": "What does he look ___? He is tall.", "o": ["like", "at"], "e": "Appearance → look like."}, {"q": "What ___ he like? He likes music.", "o": ["does", "is"], "e": "Interests → What does he like?"}, {"q": "What is she ___? She is funny.", "o": ["like", "likes"], "e": "What is she like? (no -s)"}, {"q": "What does your friend look ___?", "o": ["like", "likes"], "e": "look like (no -s)."}, {"q": "What ___ they like? They like cats.", "o": ["do", "are"], "e": "Interests → What do they like?"}], "type": [{"q": "Correct the sentence: What is your friend like? He likes football.", "a": ["What is your friend like? He is kind", "What is your friend like? He is friendly", "What is your friend like? He is funny"], "h": "What is he like? = character"}, {"q": "Correct the sentence: What does she like? She is funny.", "a": ["What is she like? She is funny"], "h": "character → What is she like?"}, {"q": "Correct the sentence: What is he look like? He is tall.", "a": ["What does he look like? He is tall"], "h": "look like → does"}, {"q": "Correct the sentence: What is he like? He likes football.", "a": ["What does he like? He likes football"], "h": "interests → What does he like?"}], "speak": ["What is your best friend like?", "What does your mum look like?", "What does your dad like?"]}].concat(VOC_TOPICS);
-const MISTAKES = [{"s": "I interesting in Maths.", "a": ["I am interested in Maths"], "h": "I am interested = my feeling. The film is interesting = the film makes me interested.", "L": "L7", "t": ""}, {"s": "The film is interested.", "a": ["The film is interesting"], "h": "… I am interested.", "L": "L7", "t": ""}, {"s": "I work like a programmer.", "a": ["I work as a programmer"], "h": "work as = your job.", "L": "L7", "t": ""}, {"s": "This is don't dirty.", "a": ["This isn't dirty", "This is not dirty"], "h": "is / are + not = isn't / aren't. Don't goes with action verbs.", "L": "L14", "t": ""}, {"s": "They are can steal money.", "a": ["They can steal money"], "h": "can is already a helping verb: no are.", "L": "L14", "t": ""}, {"s": "We have is long winters.", "a": ["We have long winters"], "h": "One verb in a statement: have. No is.", "L": "L14", "t": ""}, {"s": "I interesting in Maths.", "a": ["I am interested in Maths", "I'm interested in Maths"], "h": "I am + interested (-ed: how I feel).", "L": "L14", "t": ""}, {"s": "My headphones is broken.", "a": ["My headphones are broken"], "h": "Headphones are plural: are.", "L": "L14", "t": ""}, {"s": "Where he works?", "a": ["Where does he work?"], "h": "Where + does + he + verb. No -s after does.", "L": "L14", "t": ""}, {"s": "In Thailand lives my coach.", "a": ["My coach lives in Thailand"], "h": "English order: subject + verb + other information.", "L": "L14", "t": ""}, {"s": "I very like city trips.", "a": ["I like city trips very much", "I really like city trips"], "h": "very goes with adjectives; very much goes after the object.", "L": "L14", "t": ""}, {"s": "I'm drive to the city and walk with my friends.", "a": ["I drive to the city and walk with my friends", "I drive to the city and I walk with my friends", "I am driving to the city and walking with my friends", "I'm driving to the city and walking with my friends", "I am driving to the city and I am walking with my friends"], "h": "", "L": "L18", "t": ""}, {"s": "I didn't ready to look after the kids.", "a": ["I wasn't ready to look after the kids", "I was not ready to look after the kids"], "h": "", "L": "L18", "t": ""}, {"s": "Ben is say hello.", "a": ["Ben says hello", "Ben is saying hello"], "h": "", "L": "L18", "t": ""}, {"s": "They aren't go home together.", "a": ["They don't go home together", "They do not go home together", "They aren't going home together", "They are not going home together"], "h": "", "L": "L18", "t": ""}, {"s": "Does she works here?", "a": ["Does she work here"], "h": "", "L": "L18", "t": ""}, {"s": "A nurse look after patients.", "a": ["A nurse looks after patients"], "h": "", "L": "L18", "t": ""}, {"s": "I like cook in the evening.", "a": ["I like cooking in the evening"], "h": "", "L": "L19", "t": ""}, {"s": "I'm like swimming.", "a": ["I like swimming"], "h": "", "L": "L19", "t": ""}, {"s": "He likes play football.", "a": ["He likes playing football"], "h": "", "L": "L19", "t": ""}, {"s": "My mother is like reading.", "a": ["My mother likes reading"], "h": "", "L": "L19", "t": ""}, {"s": "She is read a book now.", "a": ["She is reading a book now", "She's reading a book now"], "h": "", "L": "L19", "t": ""}, {"s": "They plays computer games every day.", "a": ["They play computer games every day"], "h": "", "L": "L19", "t": ""}, {"s": "Does your father likes driving?", "a": ["Does your father like driving"], "h": "", "L": "L19", "t": ""}, {"s": "My sister always is late.", "a": ["My sister is always late"], "h": "", "L": "L19", "t": ""}, {"s": "I enjoy to play computer games.", "a": ["I enjoy playing computer games"], "h": "", "L": "L20", "t": ""}, {"s": "I listen music every day.", "a": ["I listen to music every day"], "h": "", "L": "L20", "t": ""}, {"s": "We go in the cinema at the weekend.", "a": ["We go to the cinema at the weekend", "We go to the cinema on the weekend"], "h": "", "L": "L20", "t": ""}, {"s": "I usually am tired in the morning.", "a": ["I am usually tired in the morning", "I'm usually tired in the morning"], "h": "", "L": "L20", "t": ""}, {"s": "He plays usually football on Sundays.", "a": ["He usually plays football on Sundays"], "h": "", "L": "L20", "t": ""}, {"s": "My mother like cooking dinner.", "a": ["My mother likes cooking dinner"], "h": "", "L": "L20", "t": ""}, {"s": "I love talk with my friends.", "a": ["I love talking to my friends"], "h": "", "L": "L20", "t": ""}, {"s": "How often you play computer games?", "a": ["How often do you play computer games"], "h": "", "L": "L20", "t": ""}, {"s": "My brother play computer games every day.", "a": ["My brother plays computer games every day"], "h": "", "L": "L21", "t": ""}, {"s": "I am play football on Sundays.", "a": ["I play football on Sundays"], "h": "", "L": "L21", "t": ""}, {"s": "My sister don't like cooking.", "a": ["My sister doesn't like cooking", "My sister does not like cooking"], "h": "", "L": "L21", "t": ""}, {"s": "I enjoy to listen to music.", "a": ["I enjoy listening to music"], "h": "", "L": "L21", "t": ""}, {"s": "At the moment my mother cooks dinner.", "a": ["At the moment my mother is cooking dinner", "At the moment my mother's cooking dinner"], "h": "", "L": "L21", "t": ""}, {"s": "Yes. I like go to the cinema.", "a": ["I like going to the cinema", "Yes, I like going to the cinema", "Yes. I like going to the cinema"], "h": "", "L": "L21", "t": ""}, {"s": "Films on English helps students learn new words.", "a": ["Films in English help students learn new words", "Films in English help students to learn new words"], "h": "a film in English (на английском); films = they → help (no -s).", "L": "L24", "t": ""}, {"s": "I watch videos in YouTube.", "a": ["I watch videos on YouTube"], "h": "on YouTube, on TV, on the Internet.", "L": "L24", "t": ""}, {"s": "i speak english with my teacher.", "a": ["I speak English with my teacher"], "h": "I and English: always a capital letter.", "L": "L24", "t": ""}, {"s": "Tom is studying in the evening on Thursday.", "a": ["Tom studies in the evening on Thursday"], "h": "What does … do? = every week → Present Simple", "L": "L24", "t": ""}, {"s": "Maria driving a bus on Wednesday.", "a": ["Maria drives a bus on Wednesday"], "h": "Every week → Present Simple: she → drives", "L": "L24", "t": ""}, {"s": "Tom playing football on Tuesday afternoon.", "a": ["Tom plays football on Tuesday afternoon", "Tom plays football in the afternoon on Tuesday"], "h": "Every week → Present Simple: he → plays", "L": "L24", "t": ""}, {"s": "We never are eating meat.", "a": ["We never eat meat"], "h": "never = a habit → Present Simple, no are", "L": "L24", "t": ""}, {"s": "Oleg go shopping on Friday.", "a": ["Oleg goes shopping on Friday"], "h": "he → goes", "L": "L24", "t": ""}, {"s": "Tom study in the evening.", "a": ["Tom studies in the evening"], "h": "he → study → studies (y → ies)", "L": "L24", "t": ""}, {"s": "What do your friend like?", "a": ["What does your friend like"], "h": "your friend = he / she → does", "L": "L24", "t": ""}, {"s": "My parents is at work.", "a": ["My parents are at work"], "h": "parents = they → are", "L": "L24", "t": ""}, {"s": "She likes strict but fair.", "a": ["She is strict but fair", "She's strict but fair"], "h": "What is she like? = character → is + adjective", "L": "L24", "t": ""}, {"s": "Oleg plays on guitar.", "a": ["Oleg plays the guitar", "Oleg plays guitar"], "h": "play the guitar (no on)", "L": "L24", "t": ""}, {"s": "My sister loves swim.", "a": ["My sister loves swimming", "My sister loves to swim"], "h": "love + -ing (or to)", "L": "L24", "t": ""}, {"s": "Oleg goes shopping on sunday.", "a": ["Oleg goes shopping on Sunday"], "h": "Days of the week: capital letter", "L": "L24", "t": ""}, {"s": "i watch films in english.", "a": ["I watch films in English"], "h": "I and English: always capital letters", "L": "L24", "t": ""}, {"s": "I don't mind to help you.", "a": ["I don't mind helping you"], "h": "mind + -ing", "L": "L24", "t": ""}, {"s": "I get up at 7 at morning.", "a": ["I get up at 7 in the morning", "I get up at seven in the morning"], "h": "in the morning", "L": "L25", "t": ""}, {"s": "I study english and french.", "a": ["I study English and French"], "h": "", "L": "L25", "t": ""}, {"s": "I don’t free on Monday.", "a": ["I'm not free on Monday", "I am not free on Monday"], "h": "free = an adjective → am not", "L": "L27", "t": ""}, {"s": "She doesn’t free today.", "a": ["She isn't free today", "She is not free today", "She's not free today"], "h": "free = an adjective → is not", "L": "L27", "t": ""}];
+const MISTAKES = [{"s": "I am go to my grandparents on Sundays.", "a": ["I go to my grandparents on Sundays"], "h": "go = action verb: no am / is / are", "L": "Main file 29.12", "t": ""}, {"s": "I need to preparing for the exam.", "a": ["I need to prepare for the exam"], "h": "need to + the first form of the verb", "L": "Main file 27.12", "t": ""}, {"s": "I like my school for her kindly atmosphere.", "a": ["I like my school for its kind atmosphere", "I like my school for its friendly atmosphere"], "h": "a school = it → its; atmosphere is a noun, so we need an adjective", "L": "Main file Dec", "t": ""}, {"s": "Juice are sweet.", "a": ["Juice is sweet"], "h": "juice can't be counted → is", "L": "Main file Dec", "t": ""}, {"s": "I drink coffe every morning.", "a": ["I drink coffee every morning"], "h": "spelling: double f, double e", "L": "Murphy Unit 3", "t": ""}, {"s": "The cat is liing on the sofa.", "a": ["The cat is lying on the sofa"], "h": "lie → lying (ie → y)", "L": "Murphy Unit 3", "t": ""}, {"s": "I interesting in Maths.", "a": ["I am interested in Maths"], "h": "I am interested = my feeling. The film is interesting = the film makes me interested.", "L": "L7", "t": ""}, {"s": "The film is interested.", "a": ["The film is interesting"], "h": "… I am interested.", "L": "L7", "t": ""}, {"s": "I work like a programmer.", "a": ["I work as a programmer"], "h": "work as = your job.", "L": "L7", "t": ""}, {"s": "This is don't dirty.", "a": ["This isn't dirty", "This is not dirty"], "h": "is / are + not = isn't / aren't. Don't goes with action verbs.", "L": "L14", "t": ""}, {"s": "They are can steal money.", "a": ["They can steal money"], "h": "can is already a helping verb: no are.", "L": "L14", "t": ""}, {"s": "We have is long winters.", "a": ["We have long winters"], "h": "One verb in a statement: have. No is.", "L": "L14", "t": ""}, {"s": "I interesting in Maths.", "a": ["I am interested in Maths", "I'm interested in Maths"], "h": "I am + interested (-ed: how I feel).", "L": "L14", "t": ""}, {"s": "My headphones is broken.", "a": ["My headphones are broken"], "h": "Headphones are plural: are.", "L": "L14", "t": ""}, {"s": "Where he works?", "a": ["Where does he work?"], "h": "Where + does + he + verb. No -s after does.", "L": "L14", "t": ""}, {"s": "In Thailand lives my coach.", "a": ["My coach lives in Thailand"], "h": "English order: subject + verb + other information.", "L": "L14", "t": ""}, {"s": "I very like city trips.", "a": ["I like city trips very much", "I really like city trips"], "h": "very goes with adjectives; very much goes after the object.", "L": "L14", "t": ""}, {"s": "I'm drive to the city and walk with my friends.", "a": ["I drive to the city and walk with my friends", "I drive to the city and I walk with my friends", "I am driving to the city and walking with my friends", "I'm driving to the city and walking with my friends", "I am driving to the city and I am walking with my friends"], "h": "", "L": "L18", "t": ""}, {"s": "I didn't ready to look after the kids.", "a": ["I wasn't ready to look after the kids", "I was not ready to look after the kids"], "h": "", "L": "L18", "t": ""}, {"s": "Ben is say hello.", "a": ["Ben says hello", "Ben is saying hello"], "h": "", "L": "L18", "t": ""}, {"s": "They aren't go home together.", "a": ["They don't go home together", "They do not go home together", "They aren't going home together", "They are not going home together"], "h": "", "L": "L18", "t": ""}, {"s": "Does she works here?", "a": ["Does she work here"], "h": "", "L": "L18", "t": ""}, {"s": "A nurse look after patients.", "a": ["A nurse looks after patients"], "h": "", "L": "L18", "t": ""}, {"s": "I like cook in the evening.", "a": ["I like cooking in the evening"], "h": "", "L": "L19", "t": ""}, {"s": "I'm like swimming.", "a": ["I like swimming"], "h": "", "L": "L19", "t": ""}, {"s": "He likes play football.", "a": ["He likes playing football"], "h": "", "L": "L19", "t": ""}, {"s": "My mother is like reading.", "a": ["My mother likes reading"], "h": "", "L": "L19", "t": ""}, {"s": "She is read a book now.", "a": ["She is reading a book now", "She's reading a book now"], "h": "", "L": "L19", "t": ""}, {"s": "They plays computer games every day.", "a": ["They play computer games every day"], "h": "", "L": "L19", "t": ""}, {"s": "Does your father likes driving?", "a": ["Does your father like driving"], "h": "", "L": "L19", "t": ""}, {"s": "My sister always is late.", "a": ["My sister is always late"], "h": "", "L": "L19", "t": ""}, {"s": "I enjoy to play computer games.", "a": ["I enjoy playing computer games"], "h": "", "L": "L20", "t": ""}, {"s": "I listen music every day.", "a": ["I listen to music every day"], "h": "", "L": "L20", "t": ""}, {"s": "We go in the cinema at the weekend.", "a": ["We go to the cinema at the weekend", "We go to the cinema on the weekend"], "h": "", "L": "L20", "t": ""}, {"s": "I usually am tired in the morning.", "a": ["I am usually tired in the morning", "I'm usually tired in the morning"], "h": "", "L": "L20", "t": ""}, {"s": "He plays usually football on Sundays.", "a": ["He usually plays football on Sundays"], "h": "", "L": "L20", "t": ""}, {"s": "My mother like cooking dinner.", "a": ["My mother likes cooking dinner"], "h": "", "L": "L20", "t": ""}, {"s": "I love talk with my friends.", "a": ["I love talking to my friends"], "h": "", "L": "L20", "t": ""}, {"s": "How often you play computer games?", "a": ["How often do you play computer games"], "h": "", "L": "L20", "t": ""}, {"s": "My brother play computer games every day.", "a": ["My brother plays computer games every day"], "h": "", "L": "L21", "t": ""}, {"s": "I am play football on Sundays.", "a": ["I play football on Sundays"], "h": "", "L": "L21", "t": ""}, {"s": "My sister don't like cooking.", "a": ["My sister doesn't like cooking", "My sister does not like cooking"], "h": "", "L": "L21", "t": ""}, {"s": "I enjoy to listen to music.", "a": ["I enjoy listening to music"], "h": "", "L": "L21", "t": ""}, {"s": "At the moment my mother cooks dinner.", "a": ["At the moment my mother is cooking dinner", "At the moment my mother's cooking dinner"], "h": "", "L": "L21", "t": ""}, {"s": "Yes. I like go to the cinema.", "a": ["I like going to the cinema", "Yes, I like going to the cinema", "Yes. I like going to the cinema"], "h": "", "L": "L21", "t": ""}, {"s": "Films on English helps students learn new words.", "a": ["Films in English help students learn new words", "Films in English help students to learn new words"], "h": "a film in English (на английском); films = they → help (no -s).", "L": "L24", "t": ""}, {"s": "I watch videos in YouTube.", "a": ["I watch videos on YouTube"], "h": "on YouTube, on TV, on the Internet.", "L": "L24", "t": ""}, {"s": "i speak english with my teacher.", "a": ["I speak English with my teacher"], "h": "I and English: always a capital letter.", "L": "L24", "t": ""}, {"s": "Tom is studying in the evening on Thursday.", "a": ["Tom studies in the evening on Thursday"], "h": "What does … do? = every week → Present Simple", "L": "L24", "t": ""}, {"s": "Maria driving a bus on Wednesday.", "a": ["Maria drives a bus on Wednesday"], "h": "Every week → Present Simple: she → drives", "L": "L24", "t": ""}, {"s": "Tom playing football on Tuesday afternoon.", "a": ["Tom plays football on Tuesday afternoon", "Tom plays football in the afternoon on Tuesday"], "h": "Every week → Present Simple: he → plays", "L": "L24", "t": ""}, {"s": "We never are eating meat.", "a": ["We never eat meat"], "h": "never = a habit → Present Simple, no are", "L": "L24", "t": ""}, {"s": "Oleg go shopping on Friday.", "a": ["Oleg goes shopping on Friday"], "h": "he → goes", "L": "L24", "t": ""}, {"s": "Tom study in the evening.", "a": ["Tom studies in the evening"], "h": "he → study → studies (y → ies)", "L": "L24", "t": ""}, {"s": "What do your friend like?", "a": ["What does your friend like"], "h": "your friend = he / she → does", "L": "L24", "t": ""}, {"s": "My parents is at work.", "a": ["My parents are at work"], "h": "parents = they → are", "L": "L24", "t": ""}, {"s": "She likes strict but fair.", "a": ["She is strict but fair", "She's strict but fair"], "h": "What is she like? = character → is + adjective", "L": "L24", "t": ""}, {"s": "Oleg plays on guitar.", "a": ["Oleg plays the guitar", "Oleg plays guitar"], "h": "play the guitar (no on)", "L": "L24", "t": ""}, {"s": "My sister loves swim.", "a": ["My sister loves swimming", "My sister loves to swim"], "h": "love + -ing (or to)", "L": "L24", "t": ""}, {"s": "Oleg goes shopping on sunday.", "a": ["Oleg goes shopping on Sunday"], "h": "Days of the week: capital letter", "L": "L24", "t": ""}, {"s": "i watch films in english.", "a": ["I watch films in English"], "h": "I and English: always capital letters", "L": "L24", "t": ""}, {"s": "I don't mind to help you.", "a": ["I don't mind helping you"], "h": "mind + -ing", "L": "L24", "t": ""}, {"s": "I get up at 7 at morning.", "a": ["I get up at 7 in the morning", "I get up at seven in the morning"], "h": "in the morning", "L": "L25", "t": ""}, {"s": "I study english and french.", "a": ["I study English and French"], "h": "", "L": "L25", "t": ""}, {"s": "I don’t free on Monday.", "a": ["I'm not free on Monday", "I am not free on Monday"], "h": "free = an adjective → am not", "L": "L27", "t": ""}, {"s": "She doesn’t free today.", "a": ["She isn't free today", "She is not free today", "She's not free today"], "h": "free = an adjective → is not", "L": "L27", "t": ""}];
 const MISTAKES_2 = [];
 const SPELL_IPA = {}, PHRASES = [], MINIMAL = [];
 const DEFTOPICS = DEF_IDS.slice();
-
+const BINGO = ["because","for example","to be honest","usually","I think","in my opinion","first of all","also","sometimes"];
 const TOPIC_GAMES = {}, HUNT = {}, SORTS = {}, MEMO = {}, WSEARCH = {}, DIALOGS = {}, DIALOG_TASKS = {}, BOARD_EXPECT = {};
 const LETTER_PARTS = [], BUILD = [], JUDGE = [], BOARD = [], DIALOG_MIX = [], REACTS = [], RX_WORDS = [], SCENES = [], ARR = [], ROUNDS = [];
 function sceneSVG() { return ""; }
@@ -1331,7 +1339,6 @@ function go(screen, arg) {
 }
 
 /* ---------- HOME ---------- */
-const REVIEW_NOTE = true;   // reminder to leave a review: set to false once it is left
 function home() {
   ADAPT = false; LASTGAME = null; HUB = null;
   const ws = weekStart(), wp = weekPts(ws);
@@ -1354,10 +1361,9 @@ function home() {
     <div class="days">${days}</div>
     <p class="hint">${wp >= WEEK_GOAL ? "Goal reached this week. Brilliant! Show your report at the lesson." : "Play a little before the lesson. 30 points a week is the goal."}</p>
   </section>
-  ${REVIEW_NOTE ? `<p class="rev-note" id="rev-note" lang="ru">🎁 Ты уже порадовал своего учителя новогодним подарком? Получилось ли у тебя оставить отзыв? <a href="https://kate-english.github.io/game-zone/otzyv/#trainer" target="_blank" rel="noopener">Оставить отзыв</a></p>` : ""}
   ${lvlCard()}
   ${lastWords().length ? `<section class="card center"><b>📒 ${esc(LAST.dates[0])}: ${lastWords().length} new words</b>
-    <div class="row center"><button class="primary" onclick="rules('last')">Words</button>${(LAST.speak || []).length && !isOff("spin") ? `<button class="ghost" onclick="HUB=null;startGame('spin',['last'])">Speak</button>` : ""}${lastPr().length ? `<button class="ghost" onclick="go('sounds')">Say it</button>` : ""}</div></section>` : ""}
+    <div class="row center"><button class="primary" onclick="rules('last')">Words</button>${(LAST.speak || []).length ? `<button class="ghost" onclick="HUB=null;startGame('spin',['last'])">Speak</button>` : ""}${lastPr().length ? `<button class="ghost" onclick="go('sounds')">Say it</button>` : ""}</div></section>` : ""}
   <h2 class="sec center-t">What do you want to do?</h2>
   <div class="big6">
     <button class="bigtile alt" onclick="go('games')"><span class="ic">🎮</span><b>Activities</b><small>All your games</small></button>
@@ -1383,8 +1389,7 @@ const GEN = { id: "gen", icon: "📝", name: "Everyday English", from: "All less
 const TI = id => id === "gen" ? GEN : T(id);
 let HUB = null;
 const HUBI = { mix: { icon: "🌈", name: "Mix of all", sub: "All topics together" }, random: { icon: "🎲", name: "Random topic", sub: "A new surprise every time" } };
-function kindIdsAll(kind) {
-function kindIds(kind) { const all = kindIdsAll(kind); if (kind !== "gram" && kind !== "voc") return all; return all.filter(id => (TOPIC_GAMES[id] || []).length); }
+function kindIds(kind) {
   if (kind === "spk") return TOPICS.filter(t => (t.speak || []).length).map(t => t.id);
   if (kind === "mis") { const n = {}; live().forEach(m => n[m.t] = (n[m.t] || 0) + 1); return Object.keys(n).sort((a, b) => n[b] - n[a]); }
   return KINDS[kind].ids;
@@ -1400,7 +1405,7 @@ function hubPick(kind) {
   return p;
 }
 function hubGames(kind, topic) {
-  if (KINDS[kind].games) return KINDS[kind].games.filter(g => !isOff(g));
+  if (KINDS[kind].games) return KINDS[kind].games.slice();
   const ids = Array.isArray(topic) ? topic : HUBI[topic] ? kindIds(kind) : [topic];
   const out = [];
   ids.forEach(id => (TOPIC_GAMES[id] || []).forEach(g => { if (!out.includes(g)) out.push(g); }));
@@ -1410,8 +1415,6 @@ function topicsList(kind) {
   VIA = null; ADAPT = false; LASTGAME = null; HUB = null; KIND = kind || KIND;
   const p = hubPick(KIND), sel = selOf(p), one = sel && sel.length === 1;
   const t = !sel ? HUBI[p.topic] : one ? TI(sel[0]) : { icon: "🧩", name: sel.length + " topics", from: sel.map(id => TI(id).name).join(" · ") };
-  if (Array.isArray(p.topic) && !hubGames(KIND, p.topic).length) { p.topic = "mix"; return topicsList(KIND); }
-  if (p.game !== "any" && isOff(p.game)) p.game = "any";
   const games = hubGames(KIND, p.topic), single = games.length === 1;
   const g = single ? G(games[0]) : p.game === "any" ? { icon: "✨", name: "Any game" } : G(p.game);
   const kids = kindIds(KIND);
@@ -1427,7 +1430,7 @@ function topicsList(kind) {
       <p class="hint">Real sentences from our lessons. Type the correct version: every fix adds a block to your tower. New ones come first.</p></section>`;
   else if (one && TI(sel[0]).rule) side = `<section class="card hubrule"><div class="lbl">📌 The rule in short · ${esc(t.from)}</div><div class="rule">${TI(sel[0]).rule}</div></section>
     ${mine && KIND !== "spk" ? `<button class="ghost hubmis" onclick="hubMine('${sel[0]}')">🧱 My mistakes on this topic <small>${mine}</small></button>` : ""}`;
-  else if (KIND === "spk") side = `<section class="card hubstats"><div class="lbl">How it works</div><p class="hint">Say your answers out loud. Spin & speak uses the questions of the topics you choose. Talk it through, the board game mix all our topics.</p></section>`;
+  else if (KIND === "spk") side = `<section class="card hubstats"><div class="lbl">How it works</div><p class="hint">Say your answers out loud. Spin & speak uses the questions of the topics you choose. Talk it through, the board game and bingo mix all our topics.</p></section>`;
   else side = `<section class="card hubstats"><div class="lbl">Your progress in ${secName}</div>
       <div class="hs-row"><div><b>${learnt}</b><small>answers you know</small></div><div><b>${again}</b><small>to practise again</small></div><div><b>${played}/${kids.length}</b><small>topics played</small></div></div>
       <p class="hint">${p.topic === "mix" ? "Mix of all gives you more of what you got wrong and of the topics you haven't played yet." : p.topic === "random" ? "Random topic picks one topic for you each time." : "Tip: tick the topics of your next lesson."}</p></section>`;
@@ -1528,7 +1531,7 @@ function preview(id) {
 }
 function gamesList() {
   VIA = null; HUB = null;
-  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && !isOff(id) && (topicsOf(id).length || SPEAK.includes(id)));
+  const ids = GAMES.map(g => g.id).filter(id => !ACT_OUT.includes(id) && (topicsOf(id).length || SPEAK.includes(id)));
   app().innerHTML = header("🎮 Activities") + `<p class="hint">Choose an activity and play.</p>
   <h2 class="sec">Your games</h2>
   <div class="acts">${LEGACY.map(g => `<button class="act" onclick="legacyOpen('${g.id}')"><span class="pv legacy-pv">${g.svg || `<svg viewBox="0 0 160 90"><text x="80" y="54" font-size="30" text-anchor="middle">${g.icon}</text></svg>`}</span><span class="act-t"><b>${g.icon} ${esc(g.name)}</b><small>${esc(g.desc)}</small><em class="tag">${esc(g.tr)}</em></span></button>`).join("")}</div>
@@ -1570,7 +1573,7 @@ function rules(id) {
 function speakHub() {
   HUB = null;
   app().innerHTML = header("🗣️ Speaking") + `<p class="hint">Say your answers out loud. You can record a voice message and send it to Kate.</p>
-  <div class="grid">${SPEAK.filter(g => !isOff(g)).map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
+  <div class="grid">${SPEAK.map(g => `<button class="tile" onclick="startGame('${g}',['__speak'])"><span class="ic">${G(g).icon}</span><b>${G(g).name}</b><small>${G(g).desc}</small></button>`).join("")}</div>`;
 }
 
 /* ---------- TOWER SETUP ---------- */
@@ -1611,9 +1614,9 @@ function startGame(gid, ids) {
   if (ADAPT && SPECIAL.includes(gid) && !BACKLIST) { const all = topicsOf(gid).map(t => t.id); if (all.length > 1) ids = [pickTopic(all)]; }
   BACKLIST = false;
   if (ids[0] === "__speak") ids = gid === "spin" ? TOPICS.map(t => t.id) : ids;
-  ({ ask: askGame, house: house, whose: whose, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
+  ({ house: house, whose: whose, blitz: blitz, battle: battle, catch: catchGame, tower: tower, clock: clock, memory: memory, spin: spin,
      skyjump: skyjump, hunt: hunt, sort: sortGame, letter: letter, door: door, build: build, judge: judge, tf: tfGame, guess: guess,
-    board: board, need: need, beordo: beordo, wordsearch: wordsearch, scene: scene, react: react, alias: alias })[gid](ids);
+     board: board, need: need, beordo: beordo, bingo: bingo, wordsearch: wordsearch, scene: scene, react: react, alias: alias })[gid](ids);
 }
 function endScreen(title, lines, gid, ids) {
   app().innerHTML = header(title, BACK) + `<section class="card center"><div class="end-ic">🎉</div>${lines}
@@ -1846,7 +1849,6 @@ function tower(ids) {
 
 /* ---------- BLITZ (Grammar only) ---------- */
 function blitz(ids) {
-  BLOG.length = 0;
   let pool = smartPick(itemsFor(ids, "mc"), 30);
   if (!pool.length) return toast("No questions here yet.");
   let t = 60, right = 0, wrong = 0, qi = 0, timer, lock = false;
@@ -1861,7 +1863,7 @@ function blitz(ids) {
       <div class="opts">${shuffle(it.o).map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
     document.querySelectorAll("#bq .opt").forEach(b => b.onclick = () => {
       if (lock) return; lock = true; const ok = b.dataset.v === it.o[0] || (it.ok && it.ok.includes(b.dataset.v));
-      mark(it, ok); BLOG.push({ q: it.q, a: b.dataset.v, right: it.o[0], ok });
+      mark(it, ok);
       if (ok) { right++; addPts(1, it.topic, "blitz"); b.classList.add("right"); setTimeout(next, 250); }
       else { wrong++; b.classList.add("wrong"); document.querySelectorAll("#bq .opt").forEach(x => { if (x.dataset.v === it.o[0]) x.classList.add("right"); }); setTimeout(next, 1100); }
       $("#br").textContent = right; $("#bw").textContent = wrong;
@@ -1872,7 +1874,7 @@ function blitz(ids) {
     clearInterval(timer); const key = ids.slice().sort().join("+"); const best = S.best[key] || 0;
     if (right > best) { S.best[key] = right; save(); }
     if (right >= 10) addPts(3, null, "blitz");
-    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids); blitzReview();
+    endScreen("Blitz", `<h2>${right} right in 60 seconds ⚡</h2><p>${right >= 10 ? "+3 bonus!" : "Get 10 or more for a bonus."}</p><p class="hint">${right > best ? "New best score!" : "Your best here: " + best}</p>`, "blitz", ids);
   };
   CLEANUP = () => clearInterval(timer);
   next();
@@ -2057,7 +2059,7 @@ function clock(ids) {
   timer = setInterval(() => { time--; const t = $("#t"); if (t) t.textContent = time; if (time <= 0) finish(false); }, 1000);
   const finish = ok => { clearInterval(timer); if (ok) addPts(3, null, "clock");
     endScreen("Beat the clock", `<h2>${ok ? "All matched with " + time + "s left!" : "Time's up!"}</h2><p>${matched} of ${pairs.length} pairs${ok ? " · +3 bonus" : ""}</p>
-      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span>${exLine(x.p[0])}</div>`).join("")}</div>`, "clock", ids); };
+      <div class="lbl">${esc(set.task)}</div><div class="clock-list">${pairs.map(x => `<div><b>${esc(x.p[0])}</b> <span>${esc(x.p[1])}</span></div>`).join("")}</div>`, "clock", ids); };
   CLEANUP = () => clearInterval(timer);
 }
 
@@ -2084,607 +2086,16 @@ function memory(ids) {
 }
 
 /* ---------- SPIN & SPEAK ---------- */
-/* Every speaking question: words to use (taken from its answer) and one possible answer. */
-const SPEAK_WORDS = {
-"Do you prefer watching films at home or at the cinema? Why?": [
-"prefer watching",
-"at home",
-"At the cinema",
-"with my friends",
-"because"
-],
-"What do you need to do to prepare for the ОГЭ?": [
-"need to",
-"to prepare for the exam",
-"knowledge",
-"to memorise",
-"the rest",
-"the term"
-],
-"Which relatives would you like to visit this winter?": [
-"I'd like to visit",
-"grandparents",
-"in the countryside",
-"to stay",
-"because",
-"relatives"
-],
-"What do you and your classmates usually do after school?": [
-"classmates",
-"usually",
-"Sometimes",
-"go out",
-"go skating",
-"to get home"
-],
-"What would you like to do the rest of the day?": [
-"I'd like to",
-"the rest of the day",
-"to stay in bed",
-"to get some rest",
-"to go skating",
-"because"
-],
-"Is there anything you try to avoid at school?": [
-"I try to avoid",
-"to avoid",
-"extra homework",
-"Don't get me wrong.",
-"awful",
-"because"
-],
-"What was an unforgettable day for you this year?": [
-"unforgettable",
-"It was",
-"I went",
-"with my family",
-"awful",
-"because"
-],
-"When did you last get something wrong? What happened?": [
-"I got it wrong.",
-"last week",
-"Did you get it?",
-"I got it.",
-"Then",
-"It was"
-],
-"What is your best friend like?": [
-"friendly",
-"kind",
-"clever",
-"funny",
-"To be honest",
-"because"
-],
-"Are you tired after school?": [
-"usually",
-"tired",
-"because",
-"a lot of homework",
-"busy",
-"to get some rest"
-],
-"Where is your favourite place in your town?": [
-"a park",
-"near my house",
-"quiet",
-"lovely",
-"a shopping mall",
-"because"
-],
-"What is there in your town?": [
-"There is",
-"a river",
-"a bridge",
-"There are",
-"a shopping mall",
-"a forest"
-],
-"Is there a park near your house?": [
-"Yes, there is.",
-"near",
-"far from",
-"quiet",
-"lovely",
-"No, there isn't."
-],
-"What is there in your room?": [
-"There is",
-"a bed",
-"a desk",
-"a computer",
-"There are",
-"tidy"
-],
-"What time do you usually go to bed in the evening?": [
-"usually",
-"at … o'clock",
-"on weekdays",
-"At the weekend",
-"because",
-"a night owl"
-],
-"Who usually does the shopping in your family?": [
-"My mum",
-"usually",
-"to go shopping",
-"once a week",
-"Sometimes",
-"at the weekend"
-],
-"What do you usually do after lessons?": [
-"usually",
-"get home",
-"have lunch",
-"do my homework",
-"to go out",
-"to listen to music"
-],
-"How often do you go to the cinema?": [
-"once a month",
-"twice a month",
-"with my friends",
-"to watch a film",
-"rarely",
-"Sometimes"
-],
-"Ask me three questions about my weekend.": [
-"What did you do",
-"Where did you go",
-"Who did you",
-"Did you",
-"at the weekend"
-],
-"Ask your friend about his family.": [
-"Do you have",
-"an elder brother",
-"How old is",
-"What does your",
-"do?",
-"Where does"
-],
-"Do you like sport? Answer and say why.": [
-"Yes, I do.",
-"because",
-"healthy",
-"to play football",
-"to go skating",
-"No, I don't."
-],
-"Does your mum work? Tell me about it.": [
-"Yes, she does.",
-"a responsible job",
-"to work long hours",
-"busy",
-"days off",
-"No, she doesn't."
-],
-"What do you usually do on Saturdays? What are you doing now?": [
-"usually",
-"at the weekend",
-"go out",
-"Right now",
-"I'm",
-"At the moment"
-],
-"What is your family doing at the moment?": [
-"At the moment",
-"is",
-"are",
-"at home",
-"to watch TV",
-"right now"
-],
-"How often do you play computer games?": [
-"every day",
-"twice a week",
-"To be honest",
-"a waste of time",
-"rarely",
-"sometimes"
-],
-"What do you always do in the morning?": [
-"always",
-"get up",
-"brush my teeth",
-"have breakfast",
-"After that"
-],
-"What do you enjoy doing at the weekend?": [
-"I enjoy",
-"I like",
-"to lie in bed",
-"At the weekend",
-"to go skating",
-"to meet my friends"
-],
-"What would you like to learn?": [
-"I'd like to learn",
-"a foreign language",
-"to play the guitar",
-"to drive",
-"one day",
-"because"
-],
-"What do you need to do this week?": [
-"I need to",
-"this week",
-"to do my homework",
-"to prepare for the exam",
-"to buy presents",
-"because"
-],
-"What place in your town would you recommend to a tourist?": [
-"I'd recommend",
-"bridge",
-"I'd recommend visiting",
-"because",
-"lovely",
-"famous for"
-],
-"What film would you recommend? Why?": [
-"I'd recommend",
-"I'd recommend watching",
-"because",
-"funny",
-"interesting",
-"the meaning"
-],
-"What would you recommend to a student who wants to spend less time on homework?": [
-"I'd recommend",
-"to do it at the same time every day",
-"to turn off the phone",
-"to avoid",
-"without",
-"because"
-],
-"What are you doing this weekend?": [
-"On Saturday",
-"I'm",
-"go skating",
-"with my friends",
-"On Sunday",
-"I'm not sure yet"
-],
-"What are you doing for New Year?": [
-"I'm",
-"at my place",
-"with my family",
-"grandparents",
-"to celebrate",
-"presents"
-],
-"Are you meeting your friends tomorrow?": [
-"Yes, I am.",
-"I'm",
-"tomorrow",
-"in the evening",
-"to go out",
-"a skating rink"
-],
-"Who do you call most often? Why do you call them?": [
-"my mum",
-"most often",
-"her",
-"to ask",
-"my friend",
-"because"
-],
-"What do you buy for your mum and dad? Why do you buy it for them?": [
-"For New Year",
-"I buy",
-"perfume",
-"a scarf",
-"because",
-"a mug"
-],
-"How much homework do you usually have?": [
-"usually",
-"a lot of",
-"not much",
-"some",
-"too much",
-"every day"
-],
-"How many lessons do you have on Monday?": [
-"lessons",
-"on Monday",
-"too many",
-"my favourite",
-"school subject"
-],
-"Is there any milk in your fridge now?": [
-"Yes, there is some.",
-"fresh",
-"There is a lot of",
-"sausages",
-"honey",
-"No, there isn't any."
-],
-"What does your mum look like?": [
-"tall",
-"slim",
-"She has",
-"hair",
-"pretty",
-"appearance"
-],
-"What does your dad like?": [
-"likes",
-"watching football",
-"to read",
-"in his free time",
-"usually",
-"because"
-],
-"Describe your hometown. What is there?": [
-"hometown",
-"in the north",
-"There is",
-"a river",
-"there are",
-"the countryside"
-],
-"Is your town noisy or quiet? Why?": [
-"noisy",
-"because",
-"a lot of cars",
-"quiet",
-"rubbish",
-"dirty"
-],
-"What would you recommend to a tourist in your town?": [
-"I'd recommend",
-"lovely",
-"famous for",
-"A tourist",
-"a shopping mall",
-"modern"
-],
-"Which country would you like to visit? Why?": [
-"I'd like to visit",
-"in the south",
-"famous for",
-"mountains",
-"island",
-"because"
-],
-"What is your town famous for?": [
-"famous for",
-"bridge",
-"a capital",
-"modern",
-"similar to",
-"to be called"
-],
-"What do your parents do?": [
-"My mum is a",
-"my dad works as a",
-"a responsible job",
-"to work long hours",
-"to earn money",
-"customers"
-],
-"Which job would you like to do? Why?": [
-"I'd like to be a",
-"a programmer",
-"earn money",
-"dangerous",
-"a responsible job",
-"because"
-],
-"Which jobs are dangerous?": [
-"A firefighter",
-"a police officer",
-"dangerous",
-"A pilot",
-"a builder",
-"because"
-],
-"Would you like a job with long hours and a lot of money? Why?": [
-"I'd rather",
-"to work long hours",
-"to earn money",
-"days off",
-"because",
-"busy"
-],
-"What does a nurse do?": [
-"A nurse",
-"a hospital",
-"to look after",
-"patients",
-"a responsible job",
-"to work long hours"
-],
-"What time do you usually get up?": [
-"usually",
-"get up",
-"at … o'clock",
-"on weekdays",
-"a.m.",
-"an early bird"
-],
-"What do you do at the weekend?": [
-"At the weekend",
-"to lie in bed",
-"to sleep well",
-"go out",
-"to meet my friends",
-"go shopping"
-],
-"How often do you go shopping?": [
-"go shopping",
-"once a week",
-"twice a week",
-"with my mum",
-"a shopping mall",
-"rarely"
-],
-"Are you an early bird or a night owl?": [
-"a night owl",
-"an early bird",
-"to go to bed",
-"to get up",
-"to sleep well",
-"because"
-],
-"What do you usually do after school?": [
-"get home",
-"have lunch",
-"usually",
-"do my homework",
-"Most of the time",
-"go out"
-],
-"What would you like for breakfast at a hotel?": [
-"I'd like",
-"an omelette",
-"porridge",
-"honey",
-"pancakes",
-"a croissant"
-],
-"What gifts are you buying for your family this year?": [
-"I'm buying",
-"perfume",
-"a scarf",
-"a mug",
-"warm socks",
-"a board game"
-],
-"What is in your fridge now?": [
-"There is",
-"There are",
-"sausages",
-"some",
-"fresh",
-"any"
-],
-"What would you like to get for New Year?": [
-"I'd like to get",
-"a hoodie",
-"warm socks",
-"A board game",
-"because",
-"presents"
-],
-"What is your favourite school subject? Why?": [
-"My favourite subject is",
-"interesting",
-"the teacher explains",
-"mark",
-"an elective",
-"because"
-],
-"Is your teacher strict?": [
-"strict",
-"fair",
-"explain",
-"allowed",
-"because",
-"homework"
-],
-"How much time do you spend on homework?": [
-"I spend",
-"an hour",
-"on homework",
-"every day",
-"too much",
-"not much"
-],
-"Do you take part in competitions?": [
-"Sometimes",
-"take part in a competition",
-"Last year",
-"our team",
-"win",
-"because"
-],
-"How do you prepare for the ОГЭ?": [
-"I need to",
-"every week",
-"to prepare for the exam",
-"memorise",
-"a dictionary",
-"an online course"
-]
-};
-const SPEAK_MODELS = {
-"Do you prefer watching films at home or at the cinema? Why?": "I prefer watching films at home. It is comfortable and I can stop the film to eat. At the cinema the screen is big, but tickets are expensive. Sometimes I go there with my friends because it is fun.",
-"What do you need to do to prepare for the ОГЭ?": "I need to study every day to prepare for the exam. My knowledge of grammar is not bad, but I have to memorise a lot of words. I also do the rest of the tasks at home before the end of the term.",
-"Which relatives would you like to visit this winter?": "I'd like to visit my grandparents. They live in the countryside. I want to stay there for a week because it is quiet and the food is great. My other relatives live near them too.",
-"What do you and your classmates usually do after school?": "My classmates and I usually talk after school. Sometimes we go out for a walk. In winter we often go skating. Then I have to get home and do my homework.",
-"What would you like to do the rest of the day?": "I'd like to rest the rest of the day. I want to stay in bed and watch something to get some rest. Or maybe to go skating, because the weather is good today.",
-"Is there anything you try to avoid at school?": "I try to avoid talking in class. I also want to avoid extra homework. Don't get me wrong. I like school, but tests are awful because I get nervous.",
-"What was an unforgettable day for you this year?": "The most unforgettable day was in summer. It was the first day of our trip. I went to the sea with my family. The water was warm, not awful at all, because the sun was strong.",
-"When did you last get something wrong? What happened?": "I got it wrong. It was last week. The teacher asked, \"Did you get it?\" and I said, \"I got it.\" Then I did the wrong exercise. It was a little funny.",
-"What is your best friend like?": "My best friend is very friendly and kind. She is clever and funny too. To be honest, I like talking to her because she listens.",
-"Are you tired after school?": "Yes, I am usually tired after school because I have a lot of homework. I am busy all day, so I need to get some rest before dinner.",
-"Where is your favourite place in your town?": "My favourite place is a park near my house. It is quiet and lovely. Sometimes I go to a shopping mall, but I like the park more because there are few people.",
-"What is there in your town?": "There is a river in my town and there is a bridge over it. There are two parks and a shopping mall. Outside the town there is a forest.",
-"Is there a park near your house?": "Yes, there is. It is near my house, not far from the school. It is quiet and lovely. (No, there isn't. is another answer if you have no park.)",
-"What is there in your room?": "There is a bed, a desk and a computer in my room. There are two shelves with books. My room is not always tidy.",
-"What time do you usually go to bed in the evening?": "I usually go to bed at … o'clock on weekdays. At the weekend I go later because I am a night owl. My mum is an early bird.",
-"Who usually does the shopping in your family?": "My mum usually does it. She likes to go shopping once a week. Sometimes my dad or I help her at the weekend.",
-"What do you usually do after lessons?": "I usually get home at three. First I have lunch and then I do my homework. After that I like to go out or to listen to music.",
-"How often do you go to the cinema?": "I go once a month or sometimes twice a month. I go with my friends to watch a film. In summer I rarely go. Sometimes my parents come too.",
-"Ask me three questions about my weekend.": "What did you do at the weekend? Where did you go on Saturday? Who did you meet? Did you sleep well? Did you do anything interesting at the weekend?",
-"Ask your friend about his family.": "Do you have a brother or an elder brother? How old is he? What does your dad do? Where does he work? Do you see your relatives often?",
-"Do you like sport? Answer and say why.": "Yes, I do. I like sport because it is healthy. I like to play football in summer and to go skating in winter. (No, I don't. is the other answer.)",
-"Does your mum work? Tell me about it.": "Yes, she does. She has a responsible job and she has to work long hours. She is very busy, but she has two days off. (No, she doesn't. is the other answer.)",
-"What do you usually do on Saturdays? What are you doing now?": "I usually sleep late at the weekend, and later I go out. Right now I'm doing my English task. At the moment I am not tired.",
-"What is your family doing at the moment?": "At the moment my mum is cooking. My dad and my brother are at home too. They want to watch TV right now, and I am studying.",
-"How often do you play computer games?": "I play every day or twice a week when I am busy. To be honest, sometimes it is a waste of time. In exam weeks I play rarely, only sometimes.",
-"What do you always do in the morning?": "I always get up early. Then I brush my teeth and have breakfast. After that I take my bag and go to school.",
-"What do you enjoy doing at the weekend?": "I enjoy resting. I like reading and I love to lie in bed in the morning. At the weekend I also like to go skating and to meet my friends.",
-"What would you like to learn?": "I'd like to learn something new, for example a foreign language. I also want to play the guitar and to drive one day because it is useful.",
-"What do you need to do this week?": "I need to do a lot this week. I need to do my homework and to prepare for the exam. I also need to buy presents because New Year is soon.",
-"What place in your town would you recommend to a tourist?": "I'd recommend the old bridge. I'd recommend visiting it in the evening because it is lovely. Our town is famous for this place.",
-"What film would you recommend? Why?": "I'd recommend a comedy. I'd recommend watching it with friends because it is funny and interesting. You will understand the meaning easily.",
-"What would you recommend to a student who wants to spend less time on homework?": "I'd recommend making a plan. Try to do it at the same time every day and to turn off the phone. It helps to avoid breaks without a reason, because you work faster.",
-"What are you doing this weekend?": "On Saturday I'm going to go skating with my friends. On Sunday I'm staying at home. In the evening I'm not sure yet.",
-"What are you doing for New Year?": "I'm staying at my place with my family. My grandparents are coming. We are going to celebrate together and give each other presents.",
-"Are you meeting your friends tomorrow?": "Yes, I am. I'm meeting them tomorrow in the evening. We want to go out to a skating rink. (No, I'm not. is the other answer.)",
-"Who do you call most often? Why do you call them?": "I call my mum most often. I call her to ask about food or just to talk. I also call my friend because we have the same homework.",
-"What do you buy for your mum and dad? Why do you buy it for them?": "For New Year I buy my mum perfume or a scarf because she likes nice things. I buy my dad a mug. I buy him tea too.",
-"How much homework do you usually have?": "I usually have a lot of homework. On Fridays it is not much, only some exercises. Before exams it is too much. I do it every day.",
-"How many lessons do you have on Monday?": "I have six lessons on Monday. That is too many for me. But English is my favourite school subject, so the day is OK.",
-"Is there any milk in your fridge now?": "Yes, there is some. It is fresh. There is a lot of food in the fridge: sausages, cheese and honey. (No, there isn't any. is the other answer.)",
-"What does your mum look like?": "My mum is tall and slim. She has long dark hair. She is very pretty. I think I have her eyes, but my appearance is more like my dad's.",
-"What does your dad like?": "My dad likes watching football. He also likes to read in his free time. He usually does it in the evening because he works in the day.",
-"Describe your hometown. What is there?": "My hometown is in the north. There is a river in the centre and there are two parks. Outside the town you can see the countryside.",
-"Is your town noisy or quiet? Why?": "My town is noisy in the centre because there are a lot of cars. Near my house it is quiet. Sometimes there is rubbish and the streets are dirty.",
-"What would you recommend to a tourist in your town?": "I'd recommend a walk in the old centre. It is lovely. Our town is famous for its churches. A tourist can also visit a shopping mall with modern shops.",
-"Which country would you like to visit? Why?": "I'd like to visit Italy. It is in the south of Europe and it is famous for food. There are mountains and beautiful island beaches, so I want to go there because of that.",
-"What is your town famous for?": "My town is famous for an old bridge. It is not a capital, and it is not very modern. It is similar to many small towns. I don't want it to be called boring.",
-"What do your parents do?": "My mum is a nurse and my dad works as a driver. My mum has a responsible job. My dad has to work long hours to earn money. He talks to many customers.",
-"Which job would you like to do? Why?": "I'd like to be a doctor or a programmer. A programmer can earn money at home, and it is not dangerous. Being a doctor is a responsible job, and I like that because you help people.",
-"Which jobs are dangerous?": "A firefighter and a police officer have dangerous jobs. A pilot and a builder can also be in danger because they work high up.",
-"Would you like a job with long hours and a lot of money? Why?": "I'd rather have free time. A job with money is nice, but to work long hours is hard. I want to earn money and have days off too because I don't like being busy all the time.",
-"What does a nurse do?": "A nurse works in a hospital. She has to look after patients and help the doctor. It is a responsible job and she often has to work long hours.",
-"What time do you usually get up?": "I usually get up at … o'clock on weekdays, about seven a.m. I am not an early bird, so it is hard for me.",
-"What do you do at the weekend?": "At the weekend I like to lie in bed and to sleep well. Then I go out to meet my friends. Sometimes I go shopping with my family.",
-"How often do you go shopping?": "I go shopping once a week, sometimes twice a week. I usually go with my mum to a shopping mall. In winter I go rarely.",
-"Are you an early bird or a night owl?": "I am a night owl, not an early bird. I like to go to bed late, so it is hard to get up in the morning. I want to sleep well because I have school.",
-"What do you usually do after school?": "First I get home and have lunch. Then I usually do my homework. Most of the time I go out with friends after that.",
-"What would you like for breakfast at a hotel?": "I'd like an omelette or porridge with honey. On Sunday I'd like pancakes. And a croissant with tea, please.",
-"What gifts are you buying for your family this year?": "I'm buying perfume or a scarf for my mum. For my dad I want a mug or warm socks. My brother will get a board game.",
-"What is in your fridge now?": "There is milk and cheese. There are eggs and sausages. There is some fresh bread too, but there aren't any sweets.",
-"What would you like to get for New Year?": "I'd like to get a hoodie or warm socks. A board game is also a great idea because we can play together. I love presents.",
-"What is your favourite school subject? Why?": "My favourite subject is English. It is interesting and the teacher explains everything well. I want to get a good mark. Next year I want an elective in it because I like it.",
-"Is your teacher strict?": "My teacher is strict but fair. She can explain things well. In her lesson we are not allowed to use phones, because she wants us to listen. She gives a lot of homework.",
-"How much time do you spend on homework?": "I spend about an hour on homework every day. Sometimes it is too much, and on Friday it is not much. I don't like homework very much.",
-"Do you take part in competitions?": "Sometimes I take part in a competition. Last year our team played volleyball. We did not win, but I liked it because we played together.",
-"How do you prepare for the ОГЭ?": "I need to study every week to prepare for the exam. I memorise new words and use a dictionary. I also do an online course."
-};
-const LINK3 = ["because", "for example", "to be honest"];
-const wordsYouCanUse = q => { const w = SPEAK_WORDS[q]; return w && w.length ? w.slice(0, 6) : LINK3; };
-const chips = ws => `<div class="lbl" style="margin-top:10px">Words you can use</div><div class="wchips">${ws.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>`;
-function marked(text, words) {
-  const re = new RegExp("(" + words.slice().sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
-  return text.split(re).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+function wordsFor(id, n = 9, q) {
+  if (q && typeof SPEAK_WORDS !== "undefined" && SPEAK_WORDS[q]) return SPEAK_WORDS[q].slice(0, n);
+  const t = T(id); if (!t) return [];
+  let c = [];
+  if (id === "iv") c = VERBS.map(v => v[1].split(" / ")[0]);
+  (t.pairs || []).forEach(p => c.push(DEFTOPICS.includes(id) || id === "tr" || id === "ru" || id === "last" ? p[0] : (p[0] + " " + p[1]).replace(/ …|… /g, " ").trim()));
+  if (SORTS[id]) SORTS[id].items.forEach(x => c.push(x[0]));
+  if (HUNT[id]) c = c.concat(HUNT[id].yes);
+  c = [...new Set(c)].filter(w => w.length <= 32);
+  return shuffle(c).slice(0, n);
 }
 function spin(ids) {
   const prompts = shuffle(itemsFor(ids, "speak").length ? ids.flatMap(id => (T(id).speak || []).map(s => ({ s, topic: id }))) : []);
@@ -2701,26 +2112,37 @@ function spin(ids) {
     $("#wh").style.transform = `rotate(${rot}deg)`; $("#pr").innerHTML = "";
     setTimeout(() => {
       const p = prompts[idx]; let t = 60;
-      const words = wordsYouCanUse(p.s), model = SPEAK_MODELS[p.s], rk = "spin" + Date.now();
+      const words = wordsFor(p.topic, 9, p.s), rk = "spin" + Date.now();
+      if (words.length) {
+        const LINK = shuffle(["because","for example","to be honest","actually","I think","in my opinion","first of all","anyway","also"]);
+        while (words.length < 9 && LINK.length) words.push(LINK.shift()); }
       $("#pr").innerHTML = `<div class="prompt">${esc(p.s)}</div><div class="hint">${T(p.topic).icon} ${T(p.topic).name} · Talk for one minute and record yourself.</div>
-      ${chips(words)}
+      ${words.length ? `<div class="lbl" style="margin-top:10px">Words worth using</div><div class="wchips">${words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
       <div class="big" id="tt">1:00</div>
       <div class="row center"><button class="primary" id="go1">Start 1:00 ▶</button></div>
-      <div class="row center predone" id="recrow"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled hidden>▶ Listen to me</button></div>
-      <div class="row center"><button class="primary" id="dn">I've done it ✓</button></div><div id="after"></div>`;
+      <div class="row center"><button class="ghost rec" id="rb${rk}" onclick="toggleRec('${rk}','spin')">🎙️ Record</button><button class="ghost" id="pb${rk}" onclick="playMine('${rk}')" disabled>▶ Listen to me</button></div>
+      <div class="row center"><button class="primary" id="dn">${words.length ? "Check my answer: Bingo 🎯" : "I've done it ✓"}</button></div><div id="bgo"></div>`;
       $("#go1").onclick = () => { $("#go1").remove(); clearInterval(timer);
         timer = setInterval(() => { t--; const el = $("#tt"); if (!el) return clearInterval(timer); el.textContent = "0:" + pad(Math.max(0, t)); if (t <= 0) { clearInterval(timer); el.textContent = "Time!"; } }, 1000); };
       $("#dn").onclick = () => {
         clearInterval(timer); if (REC.rec && REC.rec.state === "recording") REC.rec.stop();
         addPts(2, p.topic, "spin");
-        $("#dn").remove(); $("#go1") && $("#go1").remove(); $("#tt").remove();
-        $("#recrow").classList.remove("predone"); $("#pb" + rk).hidden = false;
-        $("#after").innerHTML = `<div class="row center">${model ? `<button class="ghost" id="mdl">💡 One possible answer</button>` : ""}<button class="primary" id="nx">Spin again ↻</button></div><div id="mbox"></div>`;
-        if (model) $("#mdl").onclick = () => {
-          $("#mdl").remove();
-          $("#mbox").innerHTML = `<div class="expect"><div class="lbl">One possible answer</div><p class="model">${marked(model, words)}</p><div class="row center"><button class="ghost" id="saym">🔊 Listen</button></div></div>`;
-          $("#saym").onclick = () => say(model);
-        };
+        if (!words.length) { $("#pr").innerHTML = `<div class="good">Well done! Spin again for another question.</div>`; return; }
+        $("#dn").remove(); $("#go1") && $("#go1").remove();
+        const oldRec = $("#rb" + rk); if (oldRec) { oldRec.id = ""; oldRec.disabled = true; }
+        document.querySelectorAll("#pr .wchips, #pr .wchips + .lbl").forEach(e => e.remove()); [...document.querySelectorAll("#pr .lbl")].filter(e => e.textContent === "Words worth using").forEach(e => e.remove());
+        const hit = new Set(); let lines = 0;
+        const LINES = words.length === 9 ? [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]] : [];
+        $("#bgo").innerHTML = `<div class="bingo-check"><div class="lbl">🎯 Bingo: listen to your answer and tick the words you used (+1 each${LINES.length ? ", +3 for a line" : ""})</div>
+          <div class="row center"><button class="ghost" onclick="playMine('${rk}')">▶ Listen to my answer</button></div>
+          <div class="bingo ${words.length === 9 ? "" : "free"}">${words.map((w, k) => `<button class="bcell2" data-k="${k}">${esc(w)}</button>`).join("")}</div>
+          <p class="hint">Didn't use some? That's fine. Want to try? Record again and tick more.</p>
+          <div class="row center"><button class="ghost rec" onclick="toggleRec('${rk}','spin')" id="rb${rk}">🎙️ Record again</button><button class="primary" id="nx">Spin again ↻</button></div><div id="bmsg"></div></div>`;
+        document.querySelectorAll("#bgo .bcell2").forEach(b => b.onclick = () => {
+          const k = +b.dataset.k; if (hit.has(k)) return; hit.add(k); b.classList.add("hit"); addPts(1, p.topic, "spin");
+          const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
+          if (nl > lines) { addPts(3 * (nl - lines), null, "spin"); lines = nl; $("#bmsg").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; }
+        });
         $("#nx").onclick = () => { $("#pr").innerHTML = ""; $("#sp").click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
       };
     }, 3100);
@@ -2773,14 +2195,13 @@ function soundsHub() {
     <div class="bar-t">🔊 Sounds <small class="hint">${done}/${list.length}</small></div>
     <div class="bar-pts">⭐ <span id="hudPts">${weekPts()}</span>/${WEEK_GOAL}</div></div>
   <div class="feed" id="feed">
-    ${myWordsCard(0, 4)}
     <section class="fcard intro"><div class="fin">
       <div class="big-ic">👋</div><h2>Your sounds</h2>
       <p>Scroll <b>down</b> for the next sound.<br>Swipe <b>left</b> to practise the sound on the screen.</p>
       <div class="mini-chart">${list.map((s, k) => `<button onclick="feedTo(${k + 1 + (lastPr().length ? 1 : 0)})" class="${S.sDone[s.sym] ? "ok" : ""}">/${s.sym}/${fresh.includes(s) ? "<i>new</i>" : ""}</button>`).join("")}</div>
       <div class="hint">↓</div></div></section>
     ${lastPr().length ? lastCard() : ""}
-    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2 + 1, 4) : "")).join("")}
+    ${list.map((s, k) => soundCard(s, k) + (k % 2 === 1 && k < list.length - 1 ? myWordsCard((k - 1) / 2, 4) : "")).join("")}
     ${myWordsCard("all", 0)}
   </div>`;
   document.querySelectorAll(".steps").forEach(el => el.addEventListener("scroll", () => stepDots(el), { passive: true }));
@@ -2969,7 +2390,7 @@ function prOrder() {
 function prWordStep(x, id) {
   const say1 = x.w.replace(/^(to|a|an) /, "").replace(/ \/ /g, ". ");
   return [x.w, `<div class="sym-big small">${esc(x.w)}</div><div class="ipa ipa2">/${esc(x.i)}/</div>
-    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}${prEx(x.w)}
+    ${x.n ? `<p class="tip">${esc(x.n)}</p>` : ""}
     <div class="row center"><button class="ghost" onclick="say(${ATT(say1)},0.8)">🔊</button><button class="ghost" onclick="say(${ATT(say1)},0.5)">🐢</button>
     <button class="ghost rec" id="rb${id}" onclick="toggleRec('${id}')">🎙️ Record</button><button class="ghost" id="pb${id}" onclick="playMine('${id}')" disabled>▶ Me</button></div>
     <div class="row center pr-mark" data-w="${esc(x.w)}"><button class="ghost" onclick="prMark(this,1)">✓ Got it</button><button class="ghost" onclick="prMark(this,0)">😬 Still hard</button></div>
@@ -2993,7 +2414,7 @@ function myWordsCard(part, n) {
   const words = n ? all.slice(part * n, part * n + n).concat(all.slice(0, Math.max(0, n - all.slice(part * n, part * n + n).length))) : all;
   const id = "stpr" + part;
   const intro = n
-    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←${part === 0 ? "<br>Scroll down for more ↓" : ""}</p>`
+    ? `<div class="big-ic">🎯</div><h2>Break: your words</h2><p>${n} words from your <b>main file</b> (our lesson notes) that were hard to say. Listen, record yourself, compare.</p><p class="hint">Swipe left ←</p>`
     : `<div class="big-ic">🎯</div><h2>All your words</h2><p>${all.length} words from your <b>main file</b> (our lesson notes) that were hard to say. The ones you mark <b>Still hard</b> come back first.</p><p class="hint">Swipe left ←</p>`;
   const steps = [[n ? "Your words" : "All your words", intro]].concat(words.map((x, k) => prWordStep(x, "pr" + part + "_" + k)));
   return `<section class="fcard prcard">${stepFrame(id, "", steps)}</section>`;
@@ -3011,7 +2432,7 @@ async function toggleRec(k, game) {
   REC.rec.onstop = () => {
     REC.urls[k] = URL.createObjectURL(new Blob(chunks, { type: REC.rec.mimeType || "audio/webm" }));
     btn.classList.remove("on"); btn.textContent = "🎙️ Record"; const pb = $("#pb" + k); if (pb) pb.disabled = false;
-    addPts(1, null, game || "sounds"); if (game !== "spin") playMine(k);
+    addPts(1, null, game || "sounds"); playMine(k);
     if (["spin", "board", "scene", "compliment"].includes(game)) saveLink(btn, k, game, REC.rec.mimeType || "audio/webm");
   };
   REC.rec.start(); btn.classList.add("on"); btn.textContent = "⏹ Stop";
@@ -3094,8 +2515,6 @@ function settingsOpen() {
   $("#stSheet") && $("#stSheet").remove();
   const hid = S.hid || [];
   document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="stSheet"><div class="sheet"><h3>⚙️ Settings</h3>
-    <div class="lbl">Activities</div><p class="hint">Turn off the activities you don't want to see. You can turn them on again at any time.</p>
-    <div class="gm-list">${allActivities().map(g => `<button class="gm-r ${isOff(g) ? "" : "on"}" role="switch" aria-checked="${!isOff(g)}" data-g="${g}"><span>${G(g).icon} ${G(g).name}</span><i></i></button>`).join("")}</div>
     <div class="lbl">Words I know (hidden)</div>
     ${hid.length ? `<div class="hid-list">${hid.map((w, k) => `<div class="hid-r"><span>${esc(w)}</span><button class="ghost" data-k="${k}">↺ Bring back</button></div>`).join("")}</div>`
       : `<p class="hint">No hidden words yet. In a Vocabulary game, tap 🙈 to hide a word you know well.</p>`}
@@ -3105,7 +2524,6 @@ function settingsOpen() {
     <div class="row center"><button class="primary" id="stX">Close</button></div></div></div>`);
   document.querySelectorAll("#stSheet button[data-d]").forEach(b => b.onclick = () => { S.disc.splice(+b.dataset.d, 1); save(); settingsOpen(); });
   document.querySelectorAll("#stSheet button[data-k]").forEach(b => b.onclick = () => { S.hid.splice(+b.dataset.k, 1); save(); applyHidden(); settingsOpen(); });
-  document.querySelectorAll("#stSheet .gm-r").forEach(b => b.onclick = () => { if (toggleGame(b.dataset.g)) { const on = !isOff(b.dataset.g); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); } });
   $("#stX").onclick = () => $("#stSheet").remove();
   $("#stSheet").onclick = e => { if (e.target.id === "stSheet") $("#stSheet").remove(); };
 }
@@ -3172,7 +2590,7 @@ Days: ${daysPlayed.join(", ") || "—"}
 Level ${levelOf(totalPts())} (${totalPts()} points in total) · Stars (weeks with the goal): ${starCount()}
 Mistakes fixed: ${live().filter(m => S.fixed[m.id]).length} / ${live().length}
 Points by topic (all time): ${top.map(x => x[0] + " " + x[1]).join(", ") || "—"}
-Sounds: ${S.games.sounds || 0} points${(S.off || []).length ? "\nActivities turned off: " + S.off.map(g => (G(g) || {}).name || g).join(", ") : ""}${oldLog(ws, we)}${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\nMistakes to discuss with Kate:\n" + S.disc.map(x => "- " + x.s + (x.why ? " (" + x.why + ")" : "")).join("\n") : ""}${weekFb(ws, we)}${weekAnswers(ws, we)}`;
+Sounds: ${S.games.sounds || 0} points${oldLog(ws, we)}${(S.hid || []).length ? "\nWords I know (hidden): " + S.hid.join(", ") : ""}${(S.disc || []).length ? "\n\nMistakes to discuss with Kate:\n" + S.disc.map(x => "- " + x.s + (x.why ? " (" + x.why + ")" : "")).join("\n") : ""}${weekFb(ws, we)}${weekAnswers(ws, we)}`;
   app().innerHTML = header("📋 My report") + `<section class="card"><p>Show this at the lesson or copy it and send it to Kate.</p><pre class="rep">${esc(txt)}</pre>
   <div class="row"><button class="primary" id="cp">Copy</button></div></section>`;
   $("#cp").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied!")).catch(() => toast("Select the text and copy it.")); };
@@ -3236,7 +2654,78 @@ function fits(gid, id) {
 
 /* the old games (games.html) that train a grammar topic are offered there too */
 /* words worth using: chosen for each speaking question (not random topic words) */
-
+const SPEAK_WORDS = {
+"What is your best friend like?": ["kind","funny","friendly","clever","to be honest","because"],
+"Are you tired after school?": ["tired","busy","a lot of homework","to get some rest","because","usually"],
+"Where is your favourite place in your town?": ["a park","a shopping mall","quiet","lovely","near my house","because"],
+"What is there in your town?": ["There is …","There are …","a river","a bridge","a shopping mall","a forest"],
+"Is there a park near your house?": ["Yes, there is.","No, there isn't.","near","far from","quiet","lovely"],
+"What is there in your room?": ["There is …","There are …","a desk","a bed","a computer","tidy"],
+"What time do you usually go to bed in the evening?": ["usually","at … o'clock","on weekdays","at the weekend","a night owl","an early bird"],
+"Who usually does the shopping in your family?": ["usually","to go shopping","once a week","my mum","sometimes","at the weekend"],
+"What do you usually do after lessons?": ["usually","to get home","to have lunch","to do my homework","to go out","to listen to music"],
+"How often do you go to the cinema?": ["once a month","twice a month","rarely","sometimes","with my friends","to watch a film"],
+"Ask me three questions about my weekend.": ["What did you do …?","Where did you go …?","Who did you …?","Did you …?","at the weekend"],
+"Ask your friend about his family.": ["Do you have …?","How old is …?","What does your … do?","Where does …?","an elder brother","relatives"],
+"Do you like sport? Answer and say why.": ["Yes, I do.","No, I don't.","because","healthy","to play football","to go skating"],
+"Does your mum work? Tell me about it.": ["Yes, she does.","No, she doesn't.","to work long hours","days off","a responsible job","busy"],
+"What do you usually do on Saturdays? What are you doing now?": ["usually","at the weekend","right now","at the moment","I'm …ing","to go out"],
+"What is your family doing at the moment?": ["at the moment","right now","is …ing","are …ing","at home","to watch TV"],
+"How often do you play computer games?": ["every day","twice a week","rarely","sometimes","a waste of time","to be honest"],
+"What do you always do in the morning?": ["always","to get up","to have breakfast","to brush my teeth","then","after that"],
+"What do you enjoy doing at the weekend?": ["I enjoy …ing","I like …ing","to go skating","to meet my friends","to lie in bed","at the weekend"],
+"What would you like to learn?": ["I'd like to learn …","a foreign language","to play the guitar","to drive","because","one day"],
+"What do you need to do this week?": ["I need to …","to prepare for the exam","to do my homework","to buy presents","this week","because"],
+"What place in your town would you recommend to a tourist?": ["I'd recommend …","I'd recommend visiting …","famous for","a bridge","lovely","because"],
+"What film would you recommend? Why?": ["I'd recommend …","I'd recommend watching …","funny","interesting","the meaning","because"],
+"What would you recommend to a student who wants to spend less time on homework?": ["I'd recommend …ing","to do it at the same time every day","to turn off the phone","to avoid","without","because"],
+"What are you doing this weekend?": ["I'm …ing","on Saturday","on Sunday","with my friends","to go skating","I'm not sure yet"],
+"What are you doing for New Year?": ["I'm …ing","to celebrate","with my family","grandparents","presents","at my place"],
+"Are you meeting your friends tomorrow?": ["Yes, I am.","No, I'm not.","tomorrow","in the evening","to go out","a skating rink"],
+"Who do you call most often? Why do you call them?": ["I call him / her / them","most often","because","to ask","my mum","my friend"],
+"What do you buy for your mum and dad? Why do you buy it for them?": ["I buy him / her / them …","perfume","a scarf","a mug","because","for New Year"],
+"How much homework do you usually have?": ["a lot of","too much","not much","some","every day","usually"],
+"How many lessons do you have on Monday?": ["… lessons","too many","not many","on Monday","a school subject","my favourite"],
+"Is there any milk in your fridge now?": ["Yes, there is some.","No, there isn't any.","There is a lot of …","sausages","honey","fresh"],
+"What does your mum look like?": ["She has … hair","tall","short","slim","appearance","pretty"],
+"What does your dad like?": ["He likes …ing","to watch football","to read","in his free time","usually","because"],
+"Describe your hometown. What is there?": ["a hometown","There is …","There are …","in the north","a river","the countryside"],
+"Is your town noisy or quiet? Why?": ["noisy","quiet","a lot of cars","rubbish","dirty","because"],
+"What would you recommend to a tourist in your town?": ["I'd recommend …","famous for","a tourist","modern","a shopping mall","lovely"],
+"Which country would you like to visit? Why?": ["I'd like to visit …","in the south","an island","mountains","famous for","because"],
+"What is your town famous for?": ["famous for","to be called","a capital","similar to","modern","a bridge"],
+"What do your parents do?": ["My mum is a …","My dad works as a …","to work long hours","to earn money","a responsible job","customers"],
+"Which job would you like to do? Why?": ["I'd like to be a …","a programmer","to earn money","dangerous","a responsible job","because"],
+"Which jobs are dangerous?": ["dangerous","a firefighter","a police officer","a pilot","a builder","because"],
+"Would you like a job with long hours and a lot of money? Why?": ["to work long hours","to earn money","days off","busy","I'd rather …","because"],
+"What does a nurse do?": ["a nurse","patients","to look after","a hospital","a responsible job","to work long hours"],
+"What time do you usually get up?": ["to get up","usually","at … o'clock","on weekdays","an early bird","a.m."],
+"What do you do at the weekend?": ["at the weekend","to lie in bed","to go out","to go shopping","to meet my friends","to sleep well"],
+"How often do you go shopping?": ["to go shopping","once a week","twice a week","rarely","a shopping mall","with my mum"],
+"Are you an early bird or a night owl?": ["an early bird","a night owl","to get up","to go to bed","to sleep well","because"],
+"What do you usually do after school?": ["to get home","to have lunch","to do my homework","to go out","most of the time","usually"],
+"What would you like for breakfast at a hotel?": ["I'd like …","porridge","pancakes","an omelette","a croissant","honey"],
+"What gifts are you buying for your family this year?": ["I'm buying …","perfume","a scarf","warm socks","a board game","a mug"],
+"What is in your fridge now?": ["There is …","There are …","sausages","some","any","fresh"],
+"What would you like to get for New Year?": ["I'd like to get …","a hoodie","a board game","warm socks","presents","because"],
+"What is your favourite school subject? Why?": ["my favourite subject is …","an elective","interesting","the teacher explains …","a mark","because"],
+"Is your teacher strict?": ["strict","fair","to explain","to be allowed","homework","because"],
+"How much time do you spend on homework?": ["I spend … on homework","an hour","too much","not much","every day","homework"],
+"Do you take part in competitions?": ["to take part in a competition","our team","to win","sometimes","last year","because"],
+"How do you prepare for the ОГЭ?": ["to prepare for the exam","to memorise","an online course","a dictionary","every week","I need to …"],
+"Do you prefer watching films at home or at the cinema? Why?": ["I prefer watching …","at the cinema","at home","awful","with my friends","because"],
+"What do you need to do to prepare for the ОГЭ?": ["I need to …","to prepare for the exam","knowledge","to memorise","the rest","a term"],
+"Which relatives would you like to visit this winter?": ["I'd like to visit …","relatives","grandparents","to stay","in the countryside","because"],
+"What do you and your classmates usually do after school?": ["classmates","usually","to go out","to go skating","sometimes","to get home"],
+"What would you like to do the rest of the day?": ["the rest of the day","I'd like to …","to stay in bed","to get some rest","to go skating","because"],
+"Is there anything you try to avoid at school?": ["to avoid","I try to avoid …ing","awful","extra homework","Don't get me wrong.","because"],
+"What are you interested in?": ["I'm interested in …","because","for example","in my free time","to be honest","still"],
+"Do you still play the games you played as a child?": ["Yes, I still …","No, I don't … any more","when I was a child","board games","sometimes","because"],
+"Have you ever slept in a tent? Would you like to?": ["a tent","Yes, I have. / No, I haven't.","in the forest","in the mountains","I'd like to …","because"],
+"Do you ever mix up English words? Which ones?": ["Yes, I sometimes mix up …","interesting and interested","much and many","to remember","the meaning","because"],
+"What was an unforgettable day for you this year?": ["unforgettable","It was …","I went …","with my family","awful","because"],
+"When did you last get something wrong? What happened?": ["I got it wrong.","Did you get it?","I got it.","last week","It was …","then"]
+};
 
 const BEORDO = [{"s": "He ___ tired today. (–)", "o": ["isn't", "doesn't"], "k": "adj", "why": "tired = adjective → be"}, {"s": "He ___ play tennis. (–)", "o": ["doesn't", "isn't"], "k": "verb", "why": "play = action verb → do / does"}, {"s": "My parents ___ at home now. (–)", "o": ["aren't", "don't"], "k": "adj", "why": "at home = place → be"}, {"s": "My parents ___ work on Sundays. (–)", "o": ["don't", "aren't"], "k": "verb", "why": "work = action verb → do / does"}, {"s": "I ___ free on Monday. (–)", "o": ["'m not", "don't"], "k": "adj", "why": "free = adjective → be"}, {"s": "I ___ drink coffee. (–)", "o": ["don't", "'m not"], "k": "verb", "why": "drink = action verb → do / does"}, {"s": "My sister ___ a student. (–)", "o": ["isn't", "doesn't"], "k": "adj", "why": "a student = noun → be"}, {"s": "My sister ___ like cold weather. (–)", "o": ["doesn't", "isn't"], "k": "verb", "why": "like = verb → do / does"}, {"s": "The room ___ dirty. (–)", "o": ["isn't", "doesn't"], "k": "adj", "why": "dirty = adjective → be"}, {"s": "My father ___ working now. (–)", "o": ["isn't", "doesn't"], "k": "ing", "why": "working, now = be + -ing"}, {"s": "___ she busy?", "o": ["Is", "Does"], "k": "adj", "why": "busy = adjective → be"}, {"s": "___ she live here?", "o": ["Does", "Is"], "k": "verb", "why": "live = action verb → do / does"}, {"s": "___ they hungry?", "o": ["Are", "Do"], "k": "adj", "why": "hungry = adjective → be"}, {"s": "___ they speak English?", "o": ["Do", "Are"], "k": "verb", "why": "speak = action verb → do / does"}, {"s": "My mother ___ cooking now. (+)", "o": ["is", "does"], "k": "ing", "why": "cooking, now = be + -ing"}];
 const BEORDO_THERE = [{"s": "Is there any pants in the wardrobe?", "a": "Are there any pants in the wardrobe?"}, {"s": "Is there any apples on the table?", "a": "Are there any apples on the table?"}, {"s": "Are there any milk in the fridge?", "a": "Is there any milk in the fridge?"}, {"s": "Is there any books in your bag?", "a": "Are there any books in your bag?"}, {"s": "Are there any juice in the fridge?", "a": "Is there any juice in the fridge?"}];
@@ -3245,27 +2734,6 @@ const LEGACY_TOPICS = {"bird": ["be", "thereis", "ps", "q", "short", "psc", "fre
 Object.entries(LEGACY_TOPICS).forEach(([g, ts]) => { const L = LEGACY.find(x => x.id === g); if (!L) return;
   GAMES.push({ id: "L_" + g, name: L.name, icon: L.icon, desc: L.desc });
   ts.forEach(t => { if (TOPIC_GAMES[t]) TOPIC_GAMES[t].push("L_" + g); }); });
-
-/* ---------- ACTIVITIES ON / OFF (⚙️ Settings) ---------- */
-const TG_ALL = Object.fromEntries(Object.entries(TOPIC_GAMES).map(([id, g]) => [id, g.slice()]));
-function isOff(g) { return (S.off || CONFIG.off || []).includes(g); }
-function applyOff() { Object.keys(TG_ALL).forEach(id => { TOPIC_GAMES[id] = TG_ALL[id].filter(g => !isOff(g)); }); }
-function sectionGames() {
-  const all = ids => [...new Set(ids.flatMap(id => TG_ALL[id] || []))].filter(g => g !== "tower");
-  return [["Grammar", all(KINDS.gram.ids)], ["Vocabulary", all(KINDS.voc.ids)], ["Speaking", SPEAK.slice()]];
-}
-const allActivities = () => { const used = [...new Set(Object.values(TG_ALL).flat().concat(SPEAK, typeof STORY !== "undefined" ? Object.keys(STORY) : []))]; return GAMES.map(g => g.id).filter(g => g !== "tower" && used.includes(g)); };
-function toggleGame(g) {
-  const off = new Set(S.off || CONFIG.off || []);
-  if (off.has(g)) off.delete(g);
-  else {
-    off.add(g);
-    const empty = sectionGames().find(([, gs]) => gs.includes(g) && gs.every(x => off.has(x)));
-    if (empty) { toast("Keep at least one activity in " + empty[0] + "."); return false; }
-  }
-  S.off = [...off]; save(); applyOff(); return true;
-}
-applyOff();
 
 (function moveProgress() {
   if (!S.st) return;
@@ -3444,11 +2912,11 @@ function skyjumpFairy(ids) {
     S.ans = (S.ans || []).concat({ d: today(), g: "🧚 Sky jump", q: it.q, a: raw.trim().slice(0, 300), r: (good ? "✓ " : "✗ ") + it.a[0] }).slice(-400); save();
     if (good) {
       if (!(n in JG.first)) JG.first[n] = true; JG.ok++; JG.q.shift(); addPts(1, it.topic, "skyjump");
-      msg = '<span style="color:var(--good)">✓ ' + full + "</span>" + (it.w ? exLine(it.w) : "");
+      msg = '<span style="color:var(--good)">✓ ' + full + "</span>";
       move(JG.lv + 1);
     } else {
       if (!(n in JG.first)) JG.first[n] = false; JG.q.push(JG.q.shift());
-      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "") + (it.w ? exLine(it.w) : "");
+      msg = '<span style="color:var(--bad)">✗ ' + full + "</span> · it comes back later" + (it.e ? '<div class="hint">' + esc(it.e) + "</div>" : "");
       jgPlat(JG.lv).broken = true; move(Math.max(0, JG.lv - 1), true);
     }
   };
@@ -3639,7 +3107,7 @@ function alias(ids) {
       <div class="row"><button class="primary" id="alGo">Show the definition</button></div><div id="fb"></div></section>`;
     $("#alGo").onclick = () => {
       $("#alGo").remove();
-      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div>${exLine(it.w)}</div>
+      $("#fb").innerHTML = `<div class="sc-models"><span class="lbl">Our definition</span><div class="sc-m">${esc(it.d)}</div></div>
         <p class="hint">Was your explanation close?</p><div class="opts two"><button class="opt" data-v="1">👍 Close</button><button class="opt" data-v="0">🔁 Not yet</button></div>`;
       document.querySelectorAll("#fb .opt").forEach(b => b.onclick = () => {
         const ok = b.dataset.v === "1"; mark(it, ok); if (ok) { close++; addPts(1, it.topic, "alias"); } else tpMark(it.topic, false);
@@ -4037,13 +3505,13 @@ function tfGame(ids) {
       if ($("#fb").innerHTML) return; const ok = (b.dataset.v === "1") === it.t;
       b.classList.add(ok ? "right" : "wrong"); mark(it, ok); if (ok) { score++; addPts(1, it.topic, "tf"); } else tpMark(it.topic, false);
       const ow = it.ow.replace(/^to /, "");
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}${exLine(it.w)}</div>
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "No."} <b>${esc(it.w)}</b>: ${esc(it.d)}</div>
         ${true ? `<div class="tf-bonus"><div class="lbl">⭐ Extra point</div><div>Which word means “${esc(it.show)}”?</div>
         <div class="typed"><input id="bw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ow.split(" ").map(x => x[0] + "…").join(" "))}"><button class="ghost" id="bgo">Check</button></div><div id="bfb"></div></div>` : ""}
         <div class="row"><button class="primary" id="nx">Next →</button></div>`;
       const bcheck = () => { if ($("#bfb").innerHTML) return; const good = isRight($("#bw").value, [it.ow, ow]);
         if (good) { addPts(1, it.topic, "tf"); }
-        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b>${it.ow === it.w ? "" : exLine(it.ow)}</div>`; };
+        $("#bfb").innerHTML = `<div class="${good ? "good" : "bad"}">${good ? "+1 extra point!" : "It's"} <b>${esc(it.ow)}</b></div>`; };
       if ($("#bgo")) $("#bgo").onclick = bcheck; if ($("#bw")) $("#bw").onkeydown = e => { if (e.key === "Enter") { if ($("#bfb").innerHTML) $("#nx").click(); else bcheck(); } };
       $("#nx").onclick = () => { if (alive) { i++; draw(); } };
     });
@@ -4066,7 +3534,7 @@ function guess(ids) {
     const check = () => {
       if ($("#fb").innerHTML) return; const ok = isRight(inp.value, [w, target]);
       if (ok) { score++; addPts(1, "wd", "guess"); } else tpMark("wd", false);
-      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b>${exLine(w)}</div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
+      $("#fb").innerHTML = `<div class="${ok ? "good" : "bad"}">${ok ? "Yes!" : "It's"} <b>${esc(w)}</b></div><div class="row"><button class="primary" id="nx">Next →</button></div>`;
       $("#nx").onclick = () => { i++; draw(); };
     };
     $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") { if ($("#nx")) $("#nx").click(); else check(); } };
@@ -4075,7 +3543,7 @@ function guess(ids) {
 }
 
 /* ---------- BOARD GAME "By 26 I have …" ---------- */
-/* What we hoped to hear: grammar from the topic and the question, plus words you can use */
+/* What we hoped to hear: grammar from the topic and the question, plus words worth using */
 function boardExpect(c) {
   const q = c.q, g = [];
   if (/^have you ever|you've ever|have you been/i.test(q)) g.push("Have you ever …? → Yes, I have / No, I haven't. Then the details in the Past Simple: It was … I went …");
@@ -4084,14 +3552,14 @@ function boardExpect(c) {
   if (/^(would you|where would you)/i.test(q)) g.push("would + verb: I'd love to … because … · I wouldn't … because …");
   if (/planning|going to|next year|this winter/i.test(q)) g.push("Plans: I'm going to … · I'm planning to … · I've decided to …");
   (BOARD_EXPECT[c.key || c.topic] || []).forEach(x => { if (!g.includes(x)) g.push(x); });
-  const words = wordsYouCanUse(c.q);
+  const words = c.key === "life" ? shuffle(BINGO).slice(0, 6) : wordsFor(c.topic, 6, c.q);
   return { g, words };
 }
 function expectCard(c) {
   const E = boardExpect(c);
   return `<div class="expect"><div class="lbl">What we hoped to hear</div>
     ${E.g.map(x => `<p>🧩 ${esc(x)}</p>`).join("")}
-    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words you can use</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+    ${E.words.length ? `<div class="lbl" style="margin-top:8px">Words worth using</div><div class="wchips">${E.words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
     <p class="hint">Did you use some of these? If not, try the answer once more with them.</p></div>`;
 }
 function boardPool() {
@@ -4128,6 +3596,31 @@ function board() {
   };
   draw();
 }
+
+/* ---------- BINGO ---------- */
+function bingo() {
+  const cells = shuffle(BINGO).slice(0, 9); const hit = new Set(); let lines = 0;
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const draw = () => {
+    app().innerHTML = header("🎯 Bingo", BACK) + `<section class="card"><p class="hint">Tap a square, write a sentence about your life with that phrase, and the square is yours. Get three in a row!</p>
+    <div class="bingo">${cells.map((c, k) => `<button class="bcell2 ${hit.has(k) ? "hit" : ""}" data-k="${k}">${esc(c)}</button>`).join("")}</div><div id="bw"></div></section>`;
+    document.querySelectorAll(".bcell2").forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; if (hit.has(k)) return;
+      $("#bw").innerHTML = `<div class="lbl">Your sentence with “${esc(cells[k])}”</div><textarea id="bs" rows="2"></textarea><div class="row"><button class="primary" id="bok">Done ✓</button></div>`;
+      $("#bs").focus();
+      $("#bok").onclick = () => {
+        const v = $("#bs").value.trim(); const key = cells[k].toLowerCase().replace(/[…?.]/g, " ").split(/\s+/).filter(x => x.length > 2);
+        if (v.split(/\s+/).length < 4) return toast("Write a full sentence, please.");
+        if (key.length && !key.some(x => v.toLowerCase().includes(x.replace(/['’]/g, "'")))) return toast("Use the phrase in your sentence.");
+        hit.add(k); addPts(1, "tm", "bingo");
+        const nl = LINES.filter(L => L.every(x => hit.has(x))).length;
+        if (nl > lines) { addPts(3 * (nl - lines), null, "bingo"); lines = nl; draw(); $("#bw").innerHTML = `<div class="good">🎉 BINGO! +3</div>`; } else draw();
+      };
+    });
+  };
+  draw();
+}
+go("home");
 
 /* ---------- WORD SEARCH ---------- */
 function wordsearch(ids) {
@@ -4188,89 +3681,4 @@ function wordsearch(ids) {
   draw();
 }
 
-</script>
-<script>
-const EX = {"unforgettable": "Our trip to the sea was unforgettable.", "knowledge": "My knowledge of English is getting better.", "attitude": "He has a good attitude to school.", "a.m.": "The lessons start at 9 a.m.", "awful": "The weather was awful yesterday.", "the rest": "I did the rest of my homework on Sunday.", "extra": "I need an extra pen.", "classmates": "My classmates are friendly.", "to stay": "I want to stay at home today.", "to stand": "Please stand next to the window.", "in the hallway": "My boots are in the hallway.", "to go skating": "Let's go skating on Saturday.", "a way": "Is there another way to do it?", "salt / salty": "This soup is too salty.", "to avoid": "I try to avoid junk food.", "Don't get me wrong.": "Don't get me wrong, I like school.", "I got it.": "OK, I got it.", "Did you get it?": "Did you get it? Say yes or no.", "I got it wrong.": "Sorry, I got it wrong.", "brackets": "Put the word in brackets.", "a sauna": "We went to the sauna after skiing.", "in the north": "It is cold in the north.", "in the south": "The sea is in the south.", "in the east": "The sun comes up in the east.", "in the west": "The sun goes down in the west.", "an island": "I want to visit an island.", "the countryside": "My grandparents live in the countryside.", "mountains": "We saw high mountains in summer.", "a capital": "Moscow is the capital of Russia.", "a hometown": "My hometown is small and green.", "a bridge": "There is an old bridge over the river.", "a river": "We swim in the river in summer.", "rubbish": "Don't leave rubbish in the park.", "noisy": "Our class is very noisy.", "quiet": "The library is very quiet.", "lovely": "What a lovely place!", "dirty": "My shoes are dirty after football.", "a tourist": "A tourist asked me the way.", "a shopping mall": "We went to the shopping mall.", "modern": "Our school is very modern.", "expensive": "This phone is too expensive.", "cheap": "The tickets were cheap.", "a forest": "We walked in the forest.", "to be called": "My dog is called Max.", "famous for": "My town is famous for its old church.", "similar to": "Your hoodie is similar to mine.", "a nurse": "The nurse helps sick people.", "a mechanic": "The mechanic repaired our car.", "a baker": "The baker makes fresh bread.", "a pilot": "The pilot flies to many countries.", "a farmer": "The farmer gets up very early.", "a waiter": "The waiter brought our soup.", "a postman": "The postman comes in the morning.", "a photographer": "The photographer took our class photo.", "a vet": "We took our cat to the vet.", "a dentist": "I'm not afraid of the dentist.", "a firefighter": "A firefighter has a brave job.", "a hairdresser": "The hairdresser cut my hair.", "a builder": "The builder is making a new house.", "a tour guide": "Our tour guide spoke English.", "a shop assistant": "The shop assistant helped me.", "a police officer": "The police officer showed us the way.", "a programmer": "My uncle is a programmer.", "customers": "The shop has a lot of customers.", "patients": "The doctor sees ten patients a day.", "dangerous": "Skiing fast is dangerous.", "a responsible job": "A doctor has a responsible job.", "to work long hours": "My dad has to work long hours.", "to earn money": "I want to earn money in summer.", "days off": "My mum has two days off.", "to look after": "I look after my little cousin.", "to get up": "I get up at seven on weekdays.", "to have breakfast": "I have breakfast with my mum.", "to get home": "I get home at three o'clock.", "to go to bed": "I go to bed at ten.", "most of the time": "I am at school most of the time.", "once a week": "I play football once a week.", "twice a week": "I have English twice a week.", "at the weekend": "We visit relatives at the weekend.", "at my place": "Come and watch a film at my place.", "to go shopping": "We go shopping on Saturdays.", "to go out": "I want to go out with my friends.", "to listen to music": "I listen to music on the bus.", "to be ready": "Are you ready for the test?", "to lie in bed": "On Sunday I like to lie in bed.", "an early bird": "My sister is an early bird.", "a night owl": "I am a night owl.", "to sleep well": "I sleep well after sport.", "to take sb to school": "My mum takes my brother to school.", "at the same time": "We all arrived at the same time.", "junk food": "Too much junk food is bad for you.", "porridge": "I have porridge for breakfast.", "pancakes": "My granny makes great pancakes.", "a croissant": "I ate a croissant at the café.", "honey": "I like tea with honey.", "sausages": "We fried sausages for dinner.", "tangerines": "Tangerines smell like New Year.", "sour": "This apple is very sour.", "sweet": "The cake is too sweet.", "fresh": "I like fresh bread.", "an omelette": "I'd like an omelette, please.", "a scarf": "My mum wants a warm scarf.", "perfume": "I'm buying perfume for my mum.", "a mug": "My dad drinks from his big mug.", "a candle": "There is a candle on the table.", "warm socks": "Warm socks are a nice gift.", "a hoodie": "I wear my hoodie at home.", "a board game": "We play a board game in the evening.", "a photo album": "There are old pictures in the photo album.", "an umbrella": "Take an umbrella, it's raining.", "biscuits": "We had tea with biscuits.", "homework": "I do my homework after lunch.", "a mark": "I got a good mark in Maths.", "an elective": "I chose an elective in biology.", "a dictionary": "I looked up the word in a dictionary.", "pronunciation": "Her English pronunciation is very good.", "an online course": "I'm doing an online course.", "to borrow books": "I borrow books from the library.", "a library": "The school library is on the second floor.", "strict": "Our maths teacher is strict.", "fair": "Our teacher is strict but fair.", "to explain": "Can you explain this rule?", "to be allowed": "We are not allowed to use phones.", "to take part in a competition": "I want to take part in a competition.", "a term": "The second term starts in November.", "to stay for the last lessons": "I stayed for the last lessons.", "to memorise": "I need to memorise these words.", "to remember": "Do you remember his name?", "the meaning of a word": "What is the meaning of this word?", "to prepare for the exam": "I am preparing for the exam.", "a school subject": "History is my favourite school subject.", "in two weeks": "The holidays start in two weeks.", "to bring": "Don't forget to bring your notebook.", "weekdays": "I get up early on weekdays.", "several": "I have several friends at school.", "to act like a child": "Stop acting like a child!", "independent": "He is very independent for his age.", "to celebrate": "We celebrate New Year at home.", "to graduate from university": "My sister will graduate from university soon.", "to arrive": "The train arrives at six.", "to guess": "Can you guess the word?", "a tense": "Which tense is it?", "a skating rink": "There is a skating rink in the park.", "to watch series": "I like to watch series in the evening.", "a foreign language": "I want to learn a foreign language.", "to circle": "Circle the right answer.", "to organise": "We are organising a school party.", "Red Square": "We walked across Red Square.", "our team": "Our team won the match.", "to take part in": "I take part in school concerts.", "a competition": "The competition was very hard.", "relatives": "Our relatives are coming for New Year.", "to remind sb of sth": "This song reminds me of summer.", "to remind sb to do sth": "Remind me to call my granny.", "don't mind": "I don't mind washing the dishes.", "an aim": "My aim is to pass the exam.", "the meaning": "I don't know the meaning of this phrase.", "a pronoun": "\"She\" is a pronoun.", "a channel": "I watch this channel every day.", "It sounds interesting.": "It sounds interesting.", "almost": "I am almost ready.", "appearance": "His appearance changed a lot.", "feelings": "He doesn't like to talk about feelings.", "similar": "Our phones are similar.", "to enjoy": "I enjoy playing volleyball.", "a young couple": "A young couple lives next door.", "to bring food": "Guests often bring food to the party.", "pleasant": "It was a pleasant evening.", "without": "I can't study without breaks.", "to show": "Can you show me your photo?", "whole": "I spent the whole day at home.", "busy": "I am busy this evening.", "to be ill": "He is ill, so he is at home.", "to allow": "My parents allow me to go out late.", "between": "The shop is between the school and the park.", "crafting": "My sister likes crafting.", "a coffee shop": "There is a coffee shop near my school.", "because of": "We stayed in because of the rain.", "noise": "I can't sleep because of the noise.", "an opinion": "In my opinion, this film is great.", "duties": "I have some duties at home.", "a church": "There is an old church in our town.", "a roof": "There is snow on the roof.", "yellow leaves": "There are yellow leaves in the park.", "to be bored": "I am never bored with my friends.", "from abroad": "My uncle came from abroad.", "tidy": "My desk is tidy today.", "alone": "I don't like being alone.", "a waste of time": "Too much TV is a waste of time.", "to build a snowman": "We love to build a snowman.", "to make snowballs": "We make snowballs after school.", "an elder brother": "My elder brother is eighteen.", "to turn on": "Can you turn on the light?", "a separate room": "I have a separate room.", "a shared room": "I have a shared room with my brother.", "to congratulate": "I want to congratulate you!", "to imagine": "Imagine you are on an island.", "to introduce yourself": "Let me introduce myself.", "a mood": "I am in a good mood today.", "to be in a good mood": "She is in a good mood after the holidays.", "to get some rest": "I need to get some rest.", "grandparents": "My grandparents live in a village.", "to put": "Put your bag on the chair.", "outside": "The children are playing outside.", "rarely": "I rarely eat sweets."};
-const PR_EX = {"sauna": "The sauna is very hot.", "castle": "We visited an old castle.", "suggest": "What do you suggest?", "cinema": "Let's go to the cinema.", "guide": "Our guide was very funny.", "hotel": "The hotel is near the river.", "relatives": "My relatives live in Kazan.", "a.m.": "School starts at 9 a.m.", "math": "Math is my first lesson.", "much": "How much is it?", "attitude": "He has a positive attitude.", "knowledge": "Knowledge is important.", "unforgettable": "It was an unforgettable day.", "sausages": "We had sausages for breakfast.", "croissant": "I'd like a croissant, please.", "grandparents": "My grandparents live in the countryside.", "pancakes": "I love pancakes with honey.", "perfume": "This perfume smells nice.", "scarf": "My scarf is very long.", "warm": "It is warm today.", "write": "Please write your name.", "wrong": "This answer is wrong.", "library": "I study in the library.", "honey": "Would you like some honey?", "ask": "Can I ask a question?", "biscuit": "Take a biscuit.", "guess": "Guess what I did!", "theatre": "We went to the theatre.", "tournament": "Our team won the tournament.", "arrive": "The guests arrive at six.", "elective": "I chose a new elective.", "everything": "Everything is ready.", "think": "I think it's a good idea.", "study": "I study English twice a week.", "waiting": "I am waiting for the bus.", "foreign": "I want to learn a foreign language.", "series": "This series is great.", "ride": "Can I ride your bike?", "read": "I read before bed.", "guitar": "My friend plays the guitar.", "clothes": "I need new clothes.", "science": "Science is interesting.", "fiction": "I like science fiction.", "comfortable": "This chair is comfortable.", "pause": "Let's pause the film.", "something": "I want to eat something.", "competition": "The competition is on Friday.", "parents": "My parents are at work.", "early": "I get up early.", "hate": "I hate rainy days.", "knit": "My granny can knit socks.", "eat": "I eat porridge in the morning.", "hear": "I can't hear you.", "per cent": "Ten per cent is not much.", "main": "This is the main idea.", "sometimes": "I sometimes walk to school.", "put": "Put it on the table.", "bad": "The weather is bad.", "fan": "I am a fan of football.", "cycling": "Cycling is good for health.", "bicycle": "I have a new bicycle.", "waiter": "The waiter was polite.", "daughter": "Their daughter is six.", "ready": "I am ready to start.", "fun": "Skating is fun.", "unhealthy": "Junk food is unhealthy.", "nurse": "The nurse was very kind.", "does": "Does he play chess?", "come": "Come to my place.", "mechanic": "The mechanic is busy.", "patient": "The patient is waiting.", "photographer": "The photographer is here.", "pilot": "The pilot landed the plane.", "builder": "The builder works outside.", "busy": "I'm busy today.", "earn": "They earn good money.", "hour": "I waited for an hour.", "ocean": "The ocean is very deep.", "live": "I live in a small town.", "life": "Life in a village is quiet.", "tour agent": "The tour agent sold us tickets.", "clean": "My room is clean.", "close": "Close the door, please.", "fact": "It is a fact.", "fridge": "Put the milk in the fridge.", "grass": "Don't walk on the grass.", "mountains": "We climbed the mountains.", "it's called": "It's called a bridge.", "river": "The river is wide.", "rainy": "It is a rainy day.", "here": "Come here, please.", "natural": "This juice is natural.", "near": "I live near the school.", "rubbish": "Take the rubbish out.", "tourists": "There are many tourists here.", "lovely": "What a lovely garden!", "windy": "It is windy today.", "feature": "This is a useful feature.", "hundred": "A hundred people came.", "thousand": "A thousand roubles is enough.", "Europe": "Italy is in Europe.", "Africa": "Egypt is in Africa.", "south": "Sochi is in the south.", "north": "Murmansk is in the north.", "battery": "My phone battery is low.", "Asia": "China is in Asia.", "rarely": "I rarely drink coffee.", "young": "My aunt is very young.", "walk": "Let's go for a walk.", "Japan": "Sushi comes from Japan.", "Thailand": "Thailand is warm in winter.", "quality": "The quality is very good.", "against": "I am not against it.", "more": "I need more time.", "congratulate": "We congratulate you!", "us": "Tell us a story.", "know": "I know the answer.", "visit": "I want to visit Kazan.", "sentence": "Write one sentence.", "false": "Is it true or false?", "Canada": "Canada is very big.", "quite": "The test was quite easy.", "heavy": "This box is heavy.", "café": "We had lunch at a café.", "new": "I have a new hoodie.", "purpose": "What is the purpose of this game?", "because": "I stayed at home because it rained."};
-/* ---------- EXAMPLES with the word (after the answer and on "Your words" cards) ---------- */
-const EX_FORMS = { make: "made", take: "took|taken", break: "broke|broken", get: "got", fall: "fell|fallen", run: "ran", keep: "kept", find: "found", leave: "left", lose: "lost", build: "built", catch: "caught", go: "went|gone|goes", pay: "paid", buy: "bought", wear: "wore", eat: "ate", choose: "chose", grow: "grew", hang: "hung", fly: "flew|flies" };
-function exMark(w, s) {
-  const skip = ["to", "a", "an", "the", "sb", "sth", "do", "be", "of", "your", "my"], all = String(w).replace(/\([^)]*\)/g, "").toLowerCase().split(/[^a-z'-]+/).filter(Boolean);
-  let ks = all.filter(x => !skip.includes(x)); if (!ks.length) ks = all;
-  if (!ks.length) return esc(s);
-  const alt = ks.flatMap(k => [k.length > 4 ? k.slice(0, -1) + "[a-z]*" : k + "(?:s|es|ed|ing)?"].concat(EX_FORMS[k] ? EX_FORMS[k].split("|") : []));
-  return esc(s).replace(new RegExp("(?<![a-z])(" + alt.join("|") + ")(?![a-z])", "gi"), "<b>$1</b>");
-}
-const exLine = w => EX[w] ? `<div class="ex-l">📝 ${exMark(w, EX[w])}</div>` : "";
-const prEx = w => PR_EX[w] ? `<p class="pr-ex">📝 ${exMark(w, PR_EX[w])} <button class="link" aria-label="Listen to the example" data-exsay="${esc(PR_EX[w]).replace(/"/g, "&quot;")}">🔊</button></p>` : "";
-document.addEventListener("click", e => { const b = e.target.closest("[data-exsay]"); if (b) say(b.dataset.exsay, 0.85); });
-/* ---------- BLITZ: look through the answers at the end ---------- */
-const BLOG = [];
-function blitzReview() {
-  const card = document.querySelector("#app section.card"); if (!card || !BLOG.length) return;
-  const put = (q, a) => { const s = "<b>" + esc(a) + "</b>"; return /_{2,}/.test(q) ? esc(q).replace(/_{2,}/, s) : esc(q) + " " + s; };
-  const bad = BLOG.filter(x => !x.ok), good = BLOG.filter(x => x.ok);
-  const box = document.createElement("div"); box.className = "brev";
-  box.innerHTML = (bad.length ? `<div class="lbl">✗ Mistakes: ${bad.length}</div>` + bad.map(x => `<div class="br-r br-bad">${put(x.q, x.right)}<div>Your answer: <s>${esc(x.a)}</s> · Right: <b>${esc(x.right)}</b></div></div>`).join("") : `<p>No mistakes! 🎉</p>`)
-    + (good.length ? `<div class="lbl">✔ Right: ${good.length}</div>` + good.map(x => `<div class="br-r br-ok">${put(x.q, x.a)}</div>`).join("") : "");
-  card.insertBefore(box, card.querySelector(".row"));
-}
-const ASKQ = {"q": [["I went to the countryside **at the weekend**.", "When did you go to the countryside?"], ["I live **in a small town**.", "Where do you live?"], ["I play football **twice a week**.", "How often do you play football?"], ["My brother is **eighteen**.", "How old is your brother?"], ["I go to school **by bus**.", "How do you go to school?"], ["My mum works **in a hospital**.", "Where does your mum work?"], ["I stayed at home **because it rained**.", "Why did you stay at home?"], ["We visited **our grandparents**.", "Who did you visit?;Who did you visit"], ["I got up **at ten** on Sunday.", "What time did you get up on Sunday?;When did you get up on Sunday?"], ["I bought **a scarf** for my mum.", "What did you buy for your mum?"]], "short": [["Yes, I do. I like sport.", "Do you like sport?"], ["No, she doesn't. My mum doesn't work on Sundays.", "Does your mum work on Sundays?"], ["Yes, he does. He plays the guitar.", "Does he play the guitar?"], ["No, they don't. They don't live in Moscow.", "Do they live in Moscow?"], ["Yes, I am. I'm tired after school.", "Are you tired after school?"], ["No, it isn't. My town isn't noisy.", "Is your town noisy?"], ["Yes, there is. There is a park near my house.", "Is there a park near your house?"], ["No, there aren't. There aren't any shops here.", "Are there any shops here?"], ["Yes, she is. She is doing her homework.", "Is she doing her homework?"], ["Yes, I did. I went skating yesterday.", "Did you go skating yesterday?"]], "t2": [["My best friend is **kind and funny**.", "What is your best friend like?"], ["My mum is **tall and slim**.", "What does your mum look like?"], ["My dad likes **watching football**.", "What does your dad like doing?;What does your dad like?"], ["I usually do my homework **in my room**.", "Where do you usually do your homework?"], ["My favourite subject is **History**.", "What is your favourite subject?;What's your favourite subject?"], ["I spend **an hour** on homework.", "How much time do you spend on homework?;How long do you spend on homework?"], ["I'd like to visit **an island**.", "What would you like to visit?;Where would you like to go?;What would you like to see?"], ["I go to the cinema **once a month**.", "How often do you go to the cinema?"], ["I celebrate New Year **with my family**.", "Who do you celebrate New Year with?"], ["I want to be **a programmer**.", "What do you want to be?"]]};
-/* ---------- ASK THE QUESTION: see the answer, type the question ---------- */
-const askNorm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\bwhat's\b/g, "what is").replace(/\bwhere's\b/g, "where is").replace(/\bwho's\b/g, "who is").replace(/\bhow's\b/g, "how is").replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
-function askHint(input, q) {
-  const a = askNorm(input).split(" "), r = askNorm(q).split(" "), has = w => a.includes(w), aux = ["do", "does", "did", "am", "is", "are", "was", "were", "can", "could", "have", "has", "will", "would", "might", "may"];
-  const need = r.find(w => aux.includes(w));
-  const wh = ["what", "where", "when", "why", "who", "whose", "how"];
-  if (wh.includes(r[0]) && a[0] !== r[0]) return "Check the question word at the start. What is the bold part about: a place, a time, a reason, a person, a thing?";
-  if (r[0] === "how" && ["much", "many", "old", "often", "long"].includes(r[1]) && a[1] !== r[1]) return "How …? Choose: how much, how many, how old, how often, how long.";
-  if (need && !has(need)) {
-    if ((need === "do" && has("does")) || (need === "does" && has("do"))) return "do or does? Look at the person: he / she / it → does.";
-    if ((need === "is" && has("are")) || (need === "are" && has("is")) || (need === "am" && (has("is") || has("are")))) return "am, is or are? Look at the person.";
-    if ((need === "have" && has("has")) || (need === "has" && has("have"))) return "have or has? he / she / it → has.";
-    if (["do", "does", "did"].includes(need) && (has("is") || has("are") || has("am"))) return "This question has an action verb: use do / does / did, not am / is / are.";
-    return "One helping word is missing or different. Which tense is the answer in?";
-  }
-  if (need && a.indexOf(need) !== r.indexOf(need)) return "Check the word order: (question word) + helping verb + who + verb?";
-  if (has("i") && r.includes("you")) return "You are asking another person: I → you, my → your.";
-  if (has("my") && r.includes("your")) return "You are asking another person: my → your.";
-  if (has("does") && a.some(w => w.length > 3 && /s$/.test(w) && !r.includes(w))) return "After does the verb has no -s.";
-  return "Almost. Check every word of the question against the answer.";
-}
-function askGame(ids) {
-  const all = ids.filter(id => ASKQ[id]).flatMap(id => ASKQ[id].map(x => ({ id, a: x[0], q: x[1].split(";") })));
-  if (!all.length) return toast("No questions here yet.");
-  const pool = shuffle(all).slice(0, 10), done = []; let i = 0, score = 0;
-  const show = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b class=\"askb\">$1</b>");
-  const draw = () => {
-    if (i >= pool.length) {
-      if (score >= 14) addPts(3, null, "ask");
-      return endScreen("Ask the question", `<h2>${done.filter(d => d.st !== "bad").length} / ${pool.length} questions</h2><p>${score >= 14 ? "+3 bonus!" : "Get 14 points or more for a bonus."}</p><div class="brev">${done.map(d => `<div class="br-r ${d.st === "ok" ? "br-ok" : d.st === "mid" ? "br-mid" : "br-bad"}">${show(d.it.a)}<div>→ <b>${esc(d.it.q[0])}</b></div>${d.st === "mid" ? `<div>First try: <s>${esc(d.first)}</s></div>` : ""}</div>`).join("")}</div>`, "ask", ids);
-    }
-    const it = pool[i]; let tries = 0, first = "", over = false;
-    const part = /\*\*/.test(it.a);
-    app().innerHTML = header("❓ Ask the question", BACK) + `<section class="card"><div class="lbl">${i + 1} of ${pool.length} · ${T(it.id).icon} ${esc(T(it.id).name)}</div>
-      <p class="hint">${part ? "Ask about the bold part." : "Ask the question for this answer."}</p><div class="q">${show(it.a)}</div>
-      <div class="typed"><input id="ans" autocomplete="off" spellcheck="false" placeholder="Write the question"><button class="primary" id="go">Check</button></div><div id="fb"></div></section>`;
-    const inp = $("#ans"); inp.focus();
-    const end = st => { over = true; done.push({ it, st, first }); $("#fb").innerHTML += `<div class="row center"><button class="primary" id="nx">Next →</button></div>`; $("#nx").onclick = () => { i++; draw(); }; };
-    const check = () => {
-      if (over) return; const v = inp.value.trim(); if (!v) return;
-      const ok = it.q.some(q => askNorm(q) === askNorm(v));
-      tries++; if (tries === 1) first = v;
-      mark({ q: it.a, topic: it.id }, ok);
-      if (ok) {
-        const p = tries === 1 ? 2 : 1; score += p; addPts(p, it.id, "ask");
-        const tip = !/\?$/.test(v) ? " Don't forget the question mark ?" : v[0] !== v[0].toUpperCase() ? " Start with a capital letter." : "";
-        $("#fb").innerHTML = `<div class="good">✓ Yes! +${p}${tip}</div>`; end(tries === 1 ? "ok" : "mid");
-      } else if (tries >= 4) { $("#fb").innerHTML = `<div class="bad">The question is: <b>${esc(it.q[0])}</b></div>`; end("bad"); }
-      else $("#fb").innerHTML = `<div class="bad">${esc(askHint(v, it.q[0]))}</div>`;
-    };
-    $("#go").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
-  };
-  draw();
-}
-GAMES.push({ id: "ask", name: "Ask the question", icon: "❓", desc: "You see the answer. Write the question." });
-Object.keys(ASKQ).forEach(id => { if (!T(id)) return; [TOPIC_GAMES, typeof TG_ALL !== "undefined" ? TG_ALL : null].forEach(m => { if (m) m[id] = ["ask"].concat((m[id] || []).filter(g => g !== "ask")); }); });
-if (typeof applyOff === "function") applyOff();
-</script><script>go("home");</script></body></html>
+</script></body></html>
