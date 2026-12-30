@@ -817,6 +817,7 @@ body::before{background:
 body.legacy-on{overflow:hidden}
 .legacy-pv{display:block}.legacy-pv svg{width:100%;height:auto;display:block;border-radius:12px}
 .card.lvl{cursor:pointer}
+.catch-fb{position:absolute;inset:0;z-index:5;display:flex;padding:6px;overflow:auto;background:rgba(252,252,253,.6)}.catch-fb-in{margin:auto;width:100%;max-width:440px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 8px 28px rgba(22,22,32,.16);text-align:center;line-height:1.45}.catch-full{margin:8px 0;font-size:1.1rem}.catch-full b{background:#E9F9A8;border-radius:5px;padding:0 4px}.catch-fb p{margin:0 0 12px}
 </style></head><body><div id="app"></div>
 <script>
 /* =====================================================================
@@ -890,11 +891,11 @@ const VOC_TOPICS = [
       ["to organise","организовывать"],["Red Square","Красная площадь"],["our team","наша команда"],["to take part in","принимать участие в"],["a competition","соревнование"],
       ["relatives","родственники"],["sour","кислый"],["to remind sb of sth","напоминать кому-то о чём-то"],["to remind sb to do sth","напомнить кому-то что-то сделать"],
       ["don't mind","не против"],["an aim","цель"],["the meaning","значение"],["to go out","выходить гулять"],["to explain","объяснять"],["a pronoun","местоимение"],
-      ["to be allowed","быть разрешённым"],["porridge","каша"],["a channel","канал"],["at my place","у меня дома"],["twice a week","два раза в неделю"],
+      ["to be allowed","можно, разрешается"],["porridge","каша"],["a channel","канал"],["at my place","у меня дома"],["twice a week","два раза в неделю"],
       ["an elective","предмет по выбору"],["It sounds interesting.","Звучит интересно."],["almost","почти"],["appearance","внешность"],["strict","строгий"],["fair","справедливый"],
-      ["feelings","чувства"],["similar","похожий"],["to enjoy","наслаждаться, получать удовольствие"],["a young couple","молодая пара"],["to bring food","разносить еду"],
+      ["feelings","чувства"],["similar","похожий"],["to enjoy","наслаждаться, получать удовольствие"],["a young couple","молодая пара"],["to bring food","приносить еду"],
       ["to get home","добраться домой"],["junk food","вредная еда"],["to be ready","быть готовым"],["pleasant","приятный"],["without","без"],["to show","показывать"],
-      ["whole","целый"],["busy","занятой"],["to be ill","быть больным"],["to allow","разрешать"],["between","между"],["to earn money","зарабатывать деньги"],
+      ["whole","целый"],["busy","занятый, занят"],["to be ill","быть больным"],["to allow","разрешать"],["between","между"],["to earn money","зарабатывать деньги"],
       ["at the same time","в одно и то же время"],["crafting","рукоделие"],["a coffee shop","кофейня"],["because of","из-за"],["noise","шум"],["an opinion","мнение"],
       ["duties","обязанности"],["days off","выходные"],["a church","церковь"],["a roof","крыша"],["to sleep well","выспаться"],["yellow leaves","жёлтые листья"],
       ["to be called","называться"],["to avoid","избегать"],["a forest","лес"],["to be bored","скучать"],["from abroad","из-за границы"],["the countryside","сельская местность"],
@@ -1746,41 +1747,48 @@ function catchGame(ids) {
   app().innerHTML = header("🧺 Catch", BACK) + `
   <section class="card catch-wrap"><div class="catch-hud"><span id="cq"></span><span>❤️ <b id="lives">3</b> · ✔ <b id="cs">0</b></span></div>
   <div class="sky" id="sky"></div><div class="hint">Tap the right word before it hits the ground.</div></section>`;
-  const sky = $("#sky"); let lives = 3, score = 0, qi = 0, speed = 0.55, raf = null, items = [], cur = null, alive = true, pause = false;
+  const sky = $("#sky"); let lives = 3, score = 0, qi = 0, speed = 0.55, raf = null, items = [], cur = null, alive = true, pause = false, last = 0;
   const next = () => {
     if (!alive) return;
     if (qi >= pool.length) qi = 0;
     cur = pool[qi++];
     $("#cq").textContent = cur.q;
     sky.innerHTML = ""; items = [];
-    const opts = shuffle(cur.o); const W = sky.clientWidth;
+    const opts = shuffle(cur.o); const W = sky.clientWidth, rows = shuffle(opts.map((_, k) => k)); last = 0;
     opts.forEach((o, k) => {
       const el = document.createElement("button"); el.className = "drop"; el.textContent = o;
       sky.appendChild(el);
       const slot = W / opts.length; const x = Math.max(4, Math.min(W - el.offsetWidth - 4, slot * k + (slot - el.offsetWidth) / 2));
-      const it = { el, y: -40 - Math.random() * 90, x, o };
+      const it = { el, y: 6 - rows[k] * 46, x, o };
       el.style.left = x + "px"; el.style.top = it.y + "px";
       el.onclick = () => tap(it); items.push(it);
     });
   };
   const correct = o => o === cur.o[0] || (cur.ok && cur.ok.includes(o));
+  const explain = said => {
+    pause = true; $("#lives").textContent = lives;
+    const full = /_{2,}/.test(cur.q) ? esc(cur.q).replace(/_{2,}/, "<b>" + esc(cur.o[0]) + "</b>") : esc(cur.q) + " <b>" + esc(cur.o[0]) + "</b>";
+    sky.insertAdjacentHTML("beforeend", `<div class="catch-fb"><div class="catch-fb-in"><div class="lbl">${said ? "Not this one" : "Missed!"}</div>${said ? `<div>Your answer: <s>${esc(said)}</s></div>` : ""}<div class="catch-full">${full}</div>${cur.e ? `<p>${esc(cur.e)}</p>` : ""}<button class="primary" id="cgo" disabled>${lives <= 0 ? "See my result →" : "Continue →"}</button></div></div>`);
+    const b = $("#cgo"); b.onclick = () => { pause = false; if (lives <= 0) return end(); next(); };
+    setTimeout(() => { b.disabled = false; try { b.focus({ preventScroll: true }); } catch (e) {} }, 400);   /* a second quick tap must not close it */
+  };
   const tap = it => {
     if (pause) return;
     mark(cur, correct(it.o));
     if (correct(it.o)) { score++; addPts(1, cur.topic, "catch"); it.el.classList.add("right"); speed = Math.min(1.6, speed + 0.05); }
-    else { lives--; it.el.classList.add("wrong"); items.forEach(x => { if (correct(x.o)) x.el.classList.add("right"); }); toast(cur.e || ("Answer: " + cur.o[0])); }
-    $("#lives").textContent = lives; $("#cs").textContent = score;
-    pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, correct(it.o) ? 450 : 1500);
+    else { lives--; it.el.classList.add("wrong"); items.forEach(x => { if (correct(x.o)) x.el.classList.add("right"); }); return explain(it.o); }
+    $("#cs").textContent = score;
+    pause = true; setTimeout(() => { pause = false; next(); }, 450);
   };
-  const loop = () => {
+  const loop = now => {
     if (!alive) return;
+    const step = last && now ? Math.min(4, (now - last) / 16.7) : 1; last = now || 0;
     if (!pause) {
       const H = sky.clientHeight;
       for (const it of items) {
-        it.y += speed; it.el.style.top = it.y + "px";
+        it.y += speed * step; it.el.style.top = it.y + "px";
         if (it.y > H - 30 && correct(it.o)) {
-          lives--; mark(cur, false); $("#lives").textContent = lives; it.el.classList.add("right"); toast("Missed! " + (cur.e || cur.o[0]));
-          pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, 1500); break;
+          lives--; mark(cur, false); $("#lives").textContent = lives; it.el.classList.add("right"); explain(""); break;
         }
       }
     }
