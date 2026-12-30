@@ -71,7 +71,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label+textarea{margin-top:
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}.tags span{background:rgba(255,255,255,.75);border-radius:20px;padding:7px 14px;font-weight:600;font-size:16px;overflow-wrap:anywhere}
 .top{display:grid;gap:10px;margin-block:20px}
 .top button{width:100%;background:#fff;border:0;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:18px;box-shadow:0 8px 20px rgba(28,29,51,.1);color:#1C1D33}
-.top b{font:800 34px/1 Jost,sans-serif;color:#345EEB}.top small{display:block;font:500 15.5px/1.35 Manrope,sans-serif;color:var(--muted);margin-top:3px}.top span{overflow-wrap:anywhere}
+.top b{font:800 34px/1 Jost,sans-serif;color:#345EEB}.top small{display:block;font:500 15.5px/1.35 Manrope,sans-serif;color:var(--muted);margin-top:3px}.top span{overflow-wrap:anywhere}.top .mean{color:#1C1D33;margin-top:6px}.top .ex{color:#2447C4;font-weight:600}
 .top em{display:block;font:700 19px/1.2 Jost,sans-serif;margin-bottom:4px}.top em~.x{font-size:16.5px;font-weight:500}.top span span{display:block}.top .r{display:none;color:#1F6B0C}.top .o .r{display:block}.top .o .x{text-decoration:line-through;color:var(--muted);font-size:16px;font-weight:500}.top .o small{display:none}
 .top svg{width:26px;height:26px;fill:#345EEB}
 .say{background:#fff;color:#1C1D33;border-radius:22px 22px 22px 5px;padding:16px 20px;margin-block:8px 20px;font-size:20px!important;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}.say.me{border-radius:22px 22px 5px 22px;background:#345EEB;color:#fff}
@@ -155,7 +155,7 @@ const pack=o=>{const b=[];for(const ch of JSON.stringify(KEYS.map(k=>o[k])))for(
   return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unpack=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));let t='';for(let i=0;i<b.length;i++){const c=b.charCodeAt(i);
   t+=String.fromCharCode(c<128?c:c<255?c+0x380:b.charCodeAt(++i)*256+b.charCodeAt(++i))}
-  const r=JSON.parse(t),o=E(),str=(v,n)=>String(v??'').slice(0,n),prs=v=>(Array.isArray(v)?v:[]).slice(0,6).map(z=>[0,1,2].map(i=>str(z?.[i],120)).slice(0,z?.[2]?3:2));
+  const r=JSON.parse(t),o=E(),str=(v,n)=>String(v??'').slice(0,n),prs=v=>(Array.isArray(v)?v:[]).slice(0,6).map(z=>[0,1,2].map(i=>str(z?.[i],i>1?300:120)).slice(0,z?.[2]?3:2));
   KEYS.forEach((k,i)=>o[k]=k==='v'?(r[i]?1:0):k==='m'||k==='s'?prs(r[i]):str(r[i],k==='q'?2000:600));return o};
 const MON='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
 const when=o=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(o.d);return m?`${+m[3]} ${MON[m[2]-1]}${o.t?', '+o.t:''}`:''};
@@ -244,7 +244,7 @@ function cards(){
   if(T.length)add('#FFD0A8',`<div class="big">${T.length}</div><h2>${plu(T.length,'тема','темы','тем')} позади</h2><div class="tags">${T.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
   if(+o.N>0)add('#345EEB',`<div class="big">${+o.N}</div><h2>${plu(o.N,'слово','слова','слов')} в ${w?'вашей':'твоей'} копилке</h2><p>Вместе с фразами, которые появились на наших уроках.</p>`,1);
   if(o.m.length)add('#C9D6FF',`<h2>${w?'Ваши':'Твои'} самые любимые ошибки</h2><p>${w?'Помните, как правильно? Нажмите и проверьте.':'Помнишь, как правильно? Нажми и проверь.'}</p><div class="top" data-k="m">${o.m.map((x,i)=>`<button aria-expanded="false"><b>${i+1}</b><span>${x[2]?`<em>${esc(x[2])}</em>`:''}<span class="x">${esc(x[0])}</span><span class="r">${esc(x[1])}</span>${x[2]?'':'<small>Нажать, чтобы исправить</small>'}</span></button>`).join('')}</div>`);
-  if(o.s.length)add('#FF9F5E',`<h2>${w?'Ваши':'Твои'} любимые слова для произношения</h2><p>${TTS?(w?'Нажмите, чтобы послушать, и повторите вслух.':'Нажми, чтобы послушать, и повтори вслух.'):'Самое время повторить их вслух.'}</p><div class="top" data-k="s">${o.s.map((x,i)=>`<button data-w="${esc(x[0])}"><b>${i+1}</b><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span>${TTS?SPK:''}</button>`).join('')}</div>`);
+  if(o.s.length)add('#FF9F5E',`<h2>${w?'Ваши':'Твои'} любимые слова для произношения</h2><p>${TTS?(w?'Нажмите, чтобы послушать, и повторите вслух.':'Нажми, чтобы послушать, и повтори вслух.'):'Самое время повторить их вслух.'}</p><div class="top" data-k="s">${o.s.map((x,i)=>`<button data-w="${esc(x[0])}"><b>${i+1}</b><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}${x[2]?x[2].split('\n').map(l=>`<small class="${/[а-я]/i.test(l)?'mean':'ex'}">${esc(l)}</small>`).join(''):''}</span>${TTS?SPK:''}</button>`).join('')}</div>`);
   if(o.M)add('#C6F432',`<h2>Момент года</h2><p class="say">${esc(o.M)}</p><p>Я очень горжусь ${w?'вами':'тобой'}!</p>`);
   if(o.Y)add('#345EEB',`<h2>${w?'Желаю вам':'Желаю тебе'} в 2027 году</h2><p class="say">${esc(o.Y)}</p>`,1);
   add('linear-gradient(160deg,#DDFB7E,#C6F432 45%,#9FE6F5)',`<div class="garland" aria-hidden="true">${'<i></i>'.repeat(14)}</div><h2 class="ty">Спасибо за этот год вместе!</h2><p>${esc(o.Z||HOPE[w])}</p><p class="ask">А для меня самым прекрасным подарком будет ${w?'ваш':'твой'} отзыв.</p>${$('art').outerHTML}`);
