@@ -812,6 +812,7 @@ body::before{background:
 .hubhero,.hubhero.voc,.hubhero.spk,.hubhero.mis{background:rgba(255,255,255,.76)!important;box-shadow:0 14px 34px -16px rgba(20,20,26,.18)!important}
 .day.on{background:#CEF932!important}
 .chip.on{background:#6952EB!important}
+.catch-fb{position:absolute;inset:0;z-index:5;display:flex;padding:6px;overflow:auto;background:rgba(252,252,253,.6)}.catch-fb-in{margin:auto;width:100%;max-width:440px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 8px 28px rgba(22,22,32,.16);text-align:center;line-height:1.45}.catch-full{margin:8px 0;font-size:1.1rem}.catch-full b{background:#E9F9A8;border-radius:5px;padding:0 4px}.catch-fb p{margin:0 0 12px}
 .model{text-align:left;margin-top:12px}.model summary{cursor:pointer;font-weight:600}.model mark{background:#EAF9B0;border-radius:5px;padding:0 3px}
 .kick-svg{display:block;width:100%;max-width:420px;margin:0 auto 10px}.diff-img{display:block;max-width:100%;max-height:78vh;margin:10px auto;border-radius:14px}
 .ex-l{margin-top:6px;font-weight:400;font-size:.95rem;color:#4A4A5E}.clock-list .ex-l{margin:2px 0 6px}.pr-ex{margin:8px auto;max-width:420px;line-height:1.45}.rule-end{margin-top:12px}
@@ -2341,13 +2342,20 @@ function catchGame(ids) {
     });
   };
   const correct = o => o === cur.o[0] || (cur.ok && cur.ok.includes(o));
+  const explain = said => {
+    pause = true; $("#lives").textContent = lives;
+    const full = /_{2,}/.test(cur.q) ? esc(cur.q).replace(/_{2,}/, "<b>" + esc(cur.o[0]) + "</b>") : esc(cur.q) + " <b>" + esc(cur.o[0]) + "</b>";
+    sky.insertAdjacentHTML("beforeend", `<div class="catch-fb"><div class="catch-fb-in"><div class="lbl">${said ? "Not this one" : "Missed!"}</div>${said ? `<div>Your answer: <s>${esc(said)}</s></div>` : ""}<div class="catch-full">${full}</div>${cur.e ? `<p>${esc(cur.e)}</p>` : ""}<button class="primary" id="cgo" disabled>${lives <= 0 ? "See my result →" : "Continue →"}</button></div></div>`);
+    const b = $("#cgo"); b.onclick = () => { pause = false; if (lives <= 0) return end(); next(); };
+    setTimeout(() => { b.disabled = false; try { b.focus({ preventScroll: true }); } catch (e) {} }, 400);   /* a second quick tap must not close it */
+  };
   const tap = it => {
     if (pause) return;
     mark(cur, correct(it.o));
     if (correct(it.o)) { score++; addPts(1, cur.topic, "catch"); it.el.classList.add("right"); speed = Math.min(1.6, speed + 0.05); }
-    else { lives--; it.el.classList.add("wrong"); items.forEach(x => { if (correct(x.o)) x.el.classList.add("right"); }); toast(cur.e || ("Answer: " + cur.o[0])); }
-    $("#lives").textContent = lives; $("#cs").textContent = score;
-    pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, correct(it.o) ? 450 : 1500);
+    else { lives--; it.el.classList.add("wrong"); items.forEach(x => { if (correct(x.o)) x.el.classList.add("right"); }); return explain(it.o); }
+    $("#cs").textContent = score;
+    pause = true; setTimeout(() => { pause = false; next(); }, 450);
   };
   const loop = now => {
     if (!alive) return;
@@ -2357,8 +2365,7 @@ function catchGame(ids) {
       for (const it of items) {
         it.y += speed * step; it.el.style.top = it.y + "px";
         if (it.y > H - 30 && correct(it.o)) {
-          lives--; mark(cur, false); $("#lives").textContent = lives; it.el.classList.add("right"); toast("Missed! " + (cur.e || cur.o[0]));
-          pause = true; setTimeout(() => { pause = false; if (lives <= 0) return end(); next(); }, 1500); break;
+          lives--; mark(cur, false); $("#lives").textContent = lives; it.el.classList.add("right"); explain(""); break;
         }
       }
     }
